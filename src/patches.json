@@ -1,5 +1,19 @@
 [
   {
+    "v": "0.3.4",
+    "at": "2026-12-23T22:42Z",
+    "en": [
+      "A small window shows what you earned while the game was closed or in the background",
+      "Everybody now earns 10% while away, for up to 8 hours. Night shift adds 25% per level",
+      "Sound pauses while the window is not in use"
+    ],
+    "de": [
+      "Ein kleines Fenster zeigt, was du verdient hast, während das Spiel geschlossen oder im Hintergrund war",
+      "Alle verdienen jetzt 10%, während sie weg sind, bis zu 8 Stunden lang. Die Nachtschicht gibt pro Stufe 25% dazu",
+      "Der Sound pausiert, solange das Fenster nicht benutzt wird"
+    ]
+  },
+  {
     "v": "0.3.3",
     "at": "2026-12-23T22:33Z",
     "en": [
