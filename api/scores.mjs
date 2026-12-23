@@ -30,12 +30,15 @@ export const POST = guard(async req => {
   if (!Number.isFinite(total) || !Number.isInteger(stage) || !Number.isFinite(t) || total < 0 || t < 0 || stage < 0 || stage > 60 || total > 1e21 * 1000 ** stage) return no(400, 'odd');
   if (await tooFast(req)) return no(429, 'slow');
   const low = b.name.toLowerCase();
-  const [[owner], old, list] = await redis(['HMGET', 'names', low], ['HGET', 'rows', me], ['LRANGE', 'cmd:' + me, '0', '-1']);
+  const [[owner], old, list, out] = await redis(['HMGET', 'names', low], ['HGET', 'rows', me], ['LRANGE', 'cmd:' + me, '0', '-1'], ['HGET', 'out', me]);
+  // taken off the board by the admin: only pressing Join brings a player back
+  if (out && b.join !== true) return no(410, 'removed');
   if (owner && owner !== me) return no(409, 'taken');
   const was = read(old), ack = whole(b.ack, 1e12), now = Date.now();
   // orders from the admin page: drop those the game has carried out, hand over the rest
   const done = list.filter(c => read(c).n <= ack), cmds = list.map(read).filter(c => c.n > ack);
   if (done.length) await redis(...done.map(c => ['LREM', 'cmd:' + me, '1', typeof c === 'string' ? c : JSON.stringify(c)]));
+  if (out) await redis(['HDEL', 'out', me]);
   if (!owner) { const [mine] = await redis(['HSETNX', 'names', low, me]); if (!mine) return no(409, 'taken') }
   if (was && was.name.toLowerCase() !== low) await redis(['HDEL', 'names', was.name.toLowerCase()]);
   // starting over never lowers a score, and until the game has carried out a reset its old score does not count

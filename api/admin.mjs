@@ -1,5 +1,5 @@
 // The admin page talks to this. Every request needs the password from the ADMIN_KEY setting in Vercel.
-// GET: all players.  GET ?player=: one player's days and waiting orders.  POST: add money, reset, undo a reset, or cancel an order.
+// GET: all players.  GET ?player=: one player's days and waiting orders.  POST: add money, reset, undo a reset, cancel an order, or remove the player from the leaderboard.
 import {timingSafeEqual} from 'node:crypto';
 import {say, no, redis, guard, body, sha, ipOf, read} from './_lib.mjs';
 
@@ -38,6 +38,11 @@ export const POST = locked(async req => {
     const c = list.find(x => read(x).n === b.n);
     if (!c) return no(404, 'late');
     await redis(['LREM', 'cmd:' + b.player, '1', typeof c === 'string' ? c : JSON.stringify(c)], note({do: 'cancel'}), trim);
+    return say(200, {});
+  }
+  // open games keep sending their score, so the removed player is remembered until they join again by hand
+  if (b.do === 'remove') {
+    await redis(['HSET', 'out', b.player, String(Date.now())], ['HDEL', 'names', row.name.toLowerCase()], ['HDEL', 'rows', b.player], ['ZREM', 'board', b.player], ['DEL', 'cmd:' + b.player], ['DEL', 'days:' + b.player], note({do: 'remove'}), trim);
     return say(200, {});
   }
   if (!['add', 'reset', 'undo'].includes(b.do)) return no(400, 'odd');

@@ -1,5 +1,23 @@
 [
   {
+    "v": "0.4.0",
+    "at": "2026-12-23T23:30Z",
+    "en": [
+      "Cat View: press C to follow the cat through the room",
+      "Drive the cat yourself with W A S D or the arrow keys. Leave it alone and it drives on its own",
+      "Music player at the bottom right with four songs, each over three minutes long",
+      "Previous, pause and skip with J, K and L. P opens the playlist, where you can pick a song or shuffle",
+      "Sounds no longer start with a tiny click"
+    ],
+    "de": [
+      "Katzen-Ansicht: Mit C folgst du der Katze durch den Raum",
+      "Fahr selbst mit W A S D oder den Pfeiltasten. Lässt du los, fährt sie allein weiter",
+      "Musik-Player unten rechts mit vier Songs, jeder über drei Minuten lang",
+      "Zurück, Pause und Überspringen mit J, K und L. P öffnet die Playlist, dort kannst du Songs auswählen oder mischen",
+      "Sounds beginnen nicht mehr mit einem kleinen Klick"
+    ]
+  },
+  {
     "v": "0.3.9",
     "at": "2026-12-23T23:13Z",
     "en": [
