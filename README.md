@@ -5,6 +5,7 @@ An incremental game about messy cables. Play it at https://crosstalk-tangled.ver
 - `src/index.html`: the game
 - `src/patches.json`: version number and patch notes, newest first
 - `api/scores.mjs`: the leaderboard, runs on Vercel
+- `src/admin.html`, `api/admin.mjs`: the admin page and its server side
 - `vendor/`: three.js and the fonts, so nothing loads from other sites
 - `build.mjs`: puts it all together in `dist/` (needs Node, nothing to install)
 
@@ -27,6 +28,10 @@ Players who have the game open get an "update" button. Their progress stays.
 ## Switching on the leaderboard
 
 In Vercel, open the project, then Storage, and create an Upstash Redis database connected to it. Then redeploy once. The game finds the connection by itself.
+
+## The admin page
+
+`/admin` lists every player, shows their progress and can add money, reset a room or bring it back. In Vercel, open Settings, then Environment Variables, and add `ADMIN_KEY` with a long random password (at least 12 characters, marked as sensitive). Then redeploy. Never put the password into this repository.
 
 ## Undoing a bad patch
 

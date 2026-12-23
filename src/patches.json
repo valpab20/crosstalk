@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.3.0",
+    "date": "2026-12-23",
+    "en": [
+      "The admin of the leaderboard can now see players' progress, send money and reset a room",
+      "The leaderboard sends your blends and current money too, so the admin sees how far you are"
+    ],
+    "de": [
+      "Der Admin der Bestenliste kann jetzt den Fortschritt der Spieler sehen, Geld schicken und Zimmer zurücksetzen",
+      "Die Bestenliste sendet auch deine Blends und dein aktuelles Geld, damit der Admin sieht, wie weit du bist"
+    ]
+  },
+  {
     "v": "0.2.0",
     "date": "2026-12-23",
     "en": [

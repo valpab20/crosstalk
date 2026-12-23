@@ -4,7 +4,44 @@
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
   "headers": [
-    {"source": "/version.json", "headers": [{"key": "cache-control", "value": "no-store"}]},
-    {"source": "/vendor/(.*)", "headers": [{"key": "cache-control", "value": "public, max-age=604800"}]}
+    {
+      "source": "/version.json",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/vendor/(.*)",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "x-frame-options",
+          "value": "DENY"
+        },
+        {
+          "key": "x-robots-tag",
+          "value": "noindex"
+        },
+        {
+          "key": "cache-control",
+          "value": "no-store"
+        },
+        {
+          "key": "content-security-policy",
+          "value": "default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+        }
+      ]
+    }
   ]
 }
