@@ -1,0 +1,24 @@
+[
+  {
+    "v": "0.1.0",
+    "date": "2026-12-23",
+    "en": [
+      "First version on the web",
+      "German language option, including everything the gadgets say",
+      "Skill descriptions show the value now and after the upgrade",
+      "Five new packet sounds that play when a packet arrives",
+      "Relaxing background music with its own volume slider",
+      "Patch notes, and a message when a new version is ready",
+      "Your save is backed up before every update"
+    ],
+    "de": [
+      "Erste Version im Web",
+      "Deutsch als Sprache, auch für alles, was die Gadgets sagen",
+      "Skill-Beschreibungen zeigen den Wert vor und nach dem Upgrade",
+      "Fünf neue Paket-Sounds, die beim Ankommen eines Pakets spielen",
+      "Entspannte Hintergrundmusik mit eigenem Lautstärkeregler",
+      "Patch Notes und eine Meldung, wenn eine neue Version da ist",
+      "Dein Spielstand wird vor jedem Update gesichert"
+    ]
+  }
+]

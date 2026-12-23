@@ -1,0 +1,46 @@
+# Every push to main builds the game, puts it online and marks the version (v0.1.0, v0.1.1, ...)
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Stop if the game changed but the version did not
+        run: |
+          V=v$(node build.mjs --version)
+          if git rev-parse -q --verify "refs/tags/$V" >/dev/null && ! git diff --quiet "$V" -- src vendor; then
+            echo "::error::The game changed since $V. Add a new patch at the top of src/patches.json."
+            exit 1
+          fi
+      - run: node build.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Mark the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=v$(node build.mjs --version)
+          if ! git rev-parse -q --verify "refs/tags/$V" >/dev/null; then
+            (cd dist && zip -qr "../crosstalk-$V.zip" .)
+            node build.mjs --notes > notes.md
+            gh release create "$V" "crosstalk-$V.zip" --target "$GITHUB_SHA" --title "Crosstalk $V" --notes-file notes.md
+          fi
