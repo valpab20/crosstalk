@@ -14,7 +14,7 @@ Try it locally with a pretend leaderboard: `node build.mjs && node test/server.m
 ## Releasing a patch
 
 1. Change the game.
-2. Add an entry at the top of `src/patches.json` with a new number, the date and notes in English and German.
+2. Add an entry at the top of `src/patches.json` with a new number, the date and time in UTC (`"at": "2026-12-23T22:31Z"`) and notes in English and German. The game shows the time in each player's own time zone.
 3. Push to `main`. Vercel updates the site, and GitHub keeps the version under Releases with its own zip.
 
 Players who have the game open get an "update" button. Their progress stays.

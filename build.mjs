@@ -6,7 +6,7 @@ const at = p => new URL(p, import.meta.url), patches = JSON.parse(read(at('src/p
 const stop = t => { console.error('Build stopped: ' + t); process.exit(1) }, num = v => v.split('.').map(Number);
 for (const [i, p] of patches.entries()) {
   if (!/^\d+\.\d+\.\d+$/.test(p.v)) stop(`"${p.v}" is not a version like 0.2.1`);
-  if (!/^\d{4}-\d\d-\d\d$/.test(p.date) || !p.en?.length || !p.de?.length) stop(`patch ${p.v} needs a date and notes in en and de`);
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\dZ$/.test(p.at) || !p.en?.length || !p.de?.length) stop(`patch ${p.v} needs "at" (date and time in UTC, like 2026-12-23T22:31Z) and notes in en and de`);
   const o = patches[i + 1]; if (o) { const a = num(p.v), b = num(o.v), k = a.findIndex((x, j) => x !== b[j]); if (k < 0 || a[k] < b[k]) stop(`${p.v} has to be higher than ${o.v}. The newest patch goes first`) }
 }
 const arg = process.argv[2];

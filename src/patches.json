@@ -1,7 +1,17 @@
 [
   {
+    "v": "0.3.3",
+    "at": "2026-12-23T22:33Z",
+    "en": [
+      "The version list shows the time of each update"
+    ],
+    "de": [
+      "Die Versionsliste zeigt die Uhrzeit jedes Updates"
+    ]
+  },
+  {
     "v": "0.3.2",
-    "date": "2026-12-23",
+    "at": "2026-12-23T22:31Z",
     "en": [
       "The +$ labels appear exactly when a packet arrives"
     ],
@@ -11,7 +21,7 @@
   },
   {
     "v": "0.3.1",
-    "date": "2026-12-23",
+    "at": "2026-12-23T22:21Z",
     "en": [
       "Changes from the admin arrive as soon as you come back to the game's tab, otherwise within 2 minutes",
       "The leaderboard shows a new place right away"
@@ -23,7 +33,7 @@
   },
   {
     "v": "0.3.0",
-    "date": "2026-12-23",
+    "at": "2026-12-23T21:58Z",
     "en": [
       "The admin of the leaderboard can now see players' progress, send money and reset a room",
       "The leaderboard sends your blends and current money too, so the admin sees how far you are"
@@ -35,7 +45,7 @@
   },
   {
     "v": "0.2.0",
-    "date": "2026-12-23",
+    "at": "2026-12-23T21:44Z",
     "en": [
       "The Big Pull: find every blend, then pull the whole room into one small knot and start again somewhere new",
       "Two new places: the space station, where cables drift, and the deep-sea lab, where a current pushes them",
@@ -55,7 +65,7 @@
   },
   {
     "v": "0.1.0",
-    "date": "2026-12-23",
+    "at": "2026-12-23T20:59Z",
     "en": [
       "First version on the web",
       "German language option, including everything the gadgets say",

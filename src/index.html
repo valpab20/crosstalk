@@ -1449,7 +1449,9 @@ const PAGES={
 let tab='Sound';const unit={};
 const btns=(l,at)=>l.map(([n,v])=>`<button data-${at}="${v}">${L(n)}</button>`).join('');
 const safe=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const news=()=>`<div id="news">${PATCHES.map(p=>`<h3>Version ${p.v}<small>${new Date(p.date+'T12:00').toLocaleDateString(de()?'de-AT':'en-GB',{day:'numeric',month:'long',year:'numeric'})}</small></h3><ul>${(p[P.lang]||p.en).map(t=>`<li>${safe(t)}</li>`).join('')}</ul>`).join('')}</div>`;
+// release times are kept in UTC and shown in the player's own time zone
+const when=t=>{const d=new Date(t),l=de()?'de-AT':'en-GB';return d.toLocaleDateString(l,{day:'numeric',month:'long',year:'numeric'})+', '+d.toLocaleTimeString(l,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})};
+const news=()=>`<div id="news">${PATCHES.map(p=>`<h3>Version ${p.v}<small>${when(p.at)}</small></h3><ul>${(p[P.lang]||p.en).map(t=>`<li>${safe(t)}</li>`).join('')}</ul>`).join('')}</div>`;
 function page(){put('ver',L('Version {0}, patch notes',VER));$('tabs').innerHTML=Object.keys(PAGES).map(t=>`<button role="tab" id="tab-${t}" data-t="${t}" aria-selected="${t===tab}">${L(t)}</button>`).join('');
  $('page').innerHTML=tab==='Versions'?news():PAGES[tab].map(([k,id,label,o])=>{
   if(k==='h')return`<h3>${L(id)}</h3>`;if(k==='acts')return`<div class="seg">${btns(id,'act')}</div>`;
