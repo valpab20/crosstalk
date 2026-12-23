@@ -1,4 +1,4 @@
-# Every push to main builds the game, puts it online and marks the version (v0.1.0, v0.1.1, ...)
+# Vercel puts every push to main online. This checks the build and keeps each version under Releases (v0.2.0, ...)
 name: Release
 on:
   push:
@@ -6,16 +6,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: release
 jobs:
   release:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,13 +23,7 @@ jobs:
             exit 1
           fi
       - run: node build.mjs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Mark the version
+      - name: Keep the version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
