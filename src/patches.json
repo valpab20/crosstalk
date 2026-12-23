@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.4.3",
+    "at": "2026-12-23T23:51Z",
+    "en": [
+      "On touch screens, one finger moves the view now. Two fingers turn and zoom",
+      "The game and its music keep running while the tab is open, even when you click into another window"
+    ],
+    "de": [
+      "Auf Touchscreens verschiebt ein Finger jetzt die Ansicht. Zwei Finger drehen und zoomen",
+      "Spiel und Musik laufen weiter, solange der Tab offen ist, auch wenn du in ein anderes Fenster klickst"
+    ]
+  },
+  {
     "v": "0.4.2",
     "at": "2026-12-23T23:44Z",
     "en": [
