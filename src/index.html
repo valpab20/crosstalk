@@ -1357,24 +1357,42 @@ const play=(k,q,n,v)=>{const b=baked[k]?.l?.[q%8];if(!b)return;const o=ac.create
 function blip(to){const v=P.sigVol/60;if(P.sig==='old')return snd(860,1060,.05,.025*v);if(!v||!P.vol||!P.fx||!ac||document.hidden||!SIG[P.sig])return;const n=ac.currentTime,d=n-sigAt;if(d<.06)return;sigAt=n;notes(P.sig);play(P.sig,to,n+.012,v*P.vol/70*Math.min(1,.4+d*1.2))}
 // a short taste when picking one in the menu
 const taste=()=>{if(!ac||!P.fx||!P.vol||!P.sigVol)return;if(P.sig==='old'){for(let i=0;i<4;i++)setTimeout(()=>blip(0),i*220);return}const k=P.sig;sigAt=ac.currentTime+1.4;notes(k).then(()=>{if(P.sig===k)[0,2,4,3,5].forEach((q,i)=>play(k,q,ac.currentTime+.05+i*.24,P.sigVol/60*P.vol/70))})};
-// ---- background music: slow chords, a soft bass and a few piano notes, made up as it goes, so it never loops. Same key as the packet notes.
-const CH={C:[48,[55,64,67,71,74],'AFE'],A:[45,[57,60,64,67,71],'FFGD'],F:[41,[57,60,64,67,72],'CCGD'],G:[43,[55,59,62,64,69],'CAA'],E:[40,[55,59,62,67,71],'FA'],D:[38,[57,60,62,65,69],'GF']},MEL=[60,62,64,67,69,72,74,76,79],HZ=m=>440*2**((m-69)/12),BAR=11;
+// ---- background music: a written piano tune over slow chords, at 66 beats a minute. Same key as the packet notes.
+// chord: [bass, notes, cello]
+const muCh={C:[36,[52,55,62,64],52],A:[45,[52,55,60,64],48],F:[41,[53,57,60,64],53],G:[43,[50,57,59,62],50],E:[40,[52,55,59,62],55],D:[38,[53,57,60,65],53]},muHz=m=>440*2**((m-69)/12),muBeat=60/66,muBar=muBeat*16;
+// tune: [beat, note, length]. Each part is four bars
+const muTune={theme:['FEAG',[[0,76,1.5],[1.5,74,.5],[2,72,1],[3,69,1],[4,71,1.5],[5.5,74,.5],[6,67,2],[8,72,1.5],[9.5,74,.5],[10,76,1],[11,79,1],[12,74,3]]],
+ answer:['FGCC',[[0,76,1.5],[1.5,74,.5],[2,72,1],[3,69,1],[4,71,1.5],[5.5,74,.5],[6,79,2],[8,76,1],[9,74,1],[10,72,2.5],[13,67,.5],[13.5,69,.5],[14,72,2]]],
+ high:['AEFG',[[0,81,1],[1,79,1],[2,76,2],[4,79,1.5],[5.5,76,.5],[6,74,2],[8,81,1],[9,79,1],[10,76,1],[11,72,1],[12,71,1.5],[13.5,72,.5],[14,74,2]]],
+ rest:['DAFG',[]]},muForm=['theme','answer','high','answer','rest','theme','high','answer','rest'];
+// left hand: [beat, which chord note], 0 is the bass
+const muHand=[[[0,0],[1,1],[2,3],[3,2]],[[0,0],[1,2],[1.5,3],[2.5,2]],[[0,0],[.5,1],[1,2],[2,4],[3,3]],[[0,0],[1.5,2],[2,3]]];
 let echo=null;
 const mkBand=c=>{const out=c.createGain(),lp=c.createBiquadFilter(),rv=c.createConvolver(),wet=c.createGain(),lfo=c.createOscillator(),dep=c.createGain(),L0=c.sampleRate*4.5|0,ir=echo?.sampleRate===c.sampleRate?echo:c.createBuffer(2,L0,c.sampleRate);if(ir!==echo)for(let q=0;q<2;q++){const d=ir.getChannelData(q);let y=0;for(let i=0;i<L0;i++){y+=(Math.random()*2-1-y)*.22;d[i]=y*Math.exp(-i/L0*6)*Math.min(1,i/900)}}rv.buffer=echo=ir;
- lp.frequency.value=1100;lfo.frequency.value=.045;dep.gain.value=380;lfo.connect(dep).connect(lp.frequency);lfo.start();const pad=c.createGain(),keys=c.createGain();pad.connect(lp);lp.connect(out);lp.connect(rv);keys.connect(out);keys.connect(rv);wet.gain.value=.8;rv.connect(wet).connect(out);return{c,out,pad,keys,at:0,ch:'C',m:3,rest:0}};
+ out.gain.value=.7;lp.frequency.value=1100;lfo.frequency.value=.045;dep.gain.value=380;lfo.connect(dep).connect(lp.frequency);lfo.start();const pad=c.createGain(),keys=c.createGain();pad.connect(lp);lp.connect(out);lp.connect(rv);keys.connect(out);keys.connect(rv);wet.gain.value=.8;rv.connect(wet).connect(out);return{c,out,pad,keys}};
 const pan=(c,x)=>{if(!c.createStereoPanner)return c.createGain();const p=c.createStereoPanner();p.pan.value=x;return p};
 function voice0(b,to,type,hz,n,a,hold,rel,v,x=0,det=0){const c=b.c,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=hz;o.detune.value=det;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+a);g.gain.setValueAtTime(v,n+a+hold);g.gain.setTargetAtTime(0,n+a+hold,rel/4);o.connect(g).connect(pan(c,x)).connect(to);o.start(n);o.stop(n+a+hold+rel*1.6)}
-function bar(b){const n=b.at,[bass,notes,next]=CH[b.ch];notes.forEach((m,i)=>{const x=(i/4-.5)*1.1;voice0(b,b.pad,'triangle',HZ(m),n+i*.12,3.6,BAR-4.4,4.6,.016,x,-5);voice0(b,b.pad,'sine',HZ(m),n+i*.12,4.2,BAR-5,5,.018,-x,6)});voice0(b,b.pad,'sine',HZ(bass),n,2.4,BAR-4,4,.05);voice0(b,b.pad,'sine',HZ(bass+12),n,3,BAR-5,4,.014);
- // the piano wanders up and down the scale and often says nothing
- if(b.rest>0)b.rest--;else{for(let k=0;k<6;k++)if(Math.random()<(k%2?.35:.7)){b.m=Math.max(0,Math.min(MEL.length-1,b.m+[-2,-1,-1,1,1,2][Math.random()*6|0]));const t=n+1.2+k*1.55+Math.random()*.09,f=HZ(MEL[b.m]),v=.026+Math.random()*.014,x=Math.random()*.7-.35;for(const[r,g,d]of[[1,1,2.6],[2,.26,1.3],[3,.07,.6]])voice0(b,b.keys,'sine',f*r,t,.012,0,d,v*g,x)}if(Math.random()<.3)b.rest=1}
- b.at+=BAR;b.ch=next[Math.random()*next.length|0]}
+// soft felt piano: overtones that die away faster the higher they are, and a gentle hammer
+function muPiano(b,m,n,v,x){const c=b.c,f=muHz(m),to=pan(c,x),ring=2.1*2**((60-m)/22);to.connect(b.keys);n=Math.max(n,0);
+ [[1,1],[1.001,.35],[2.002,.34],[3.006,.13],[4.014,.06],[5.03,.025]].forEach(([h,g],i)=>{const o=c.createOscillator(),e=c.createGain(),d=ring/(i<2?1:h*.8);o.frequency.value=f*h;e.gain.setValueAtTime(0,n);e.gain.linearRampToValueAtTime(v*g,n+.009);e.gain.setTargetAtTime(v*g*.35,n+.009,d*.12);e.gain.setTargetAtTime(0,n+.009+d*.4,d*.45);o.connect(e).connect(to);o.start(n);o.stop(n+d*4)})}
+const muBell=(b,m,n,v,x)=>{voice0(b,b.keys,'sine',muHz(m),n,.02,0,2.8,v,x);voice0(b,b.keys,'sine',muHz(m)*3.01,n,.01,0,.9,v*.16,x)};
+function muPart(b,k){const part=muForm[k%muForm.length],[chords,tune]=muTune[part],R=Math.random,any=a=>a[R()*a.length|0],loose=()=>.02+R()*.022;
+ [...chords].forEach((q,i)=>{const n=i*4*muBeat,[bass,nn,cello]=muCh[q],T=4*muBeat;
+  nn.forEach((m,w)=>{const x=(w/3-.5)*1.1;voice0(b,b.pad,'triangle',muHz(m),n+w*.05,1.3,T-1.5,2.6,.011,x,-5);voice0(b,b.pad,'sine',muHz(m),n+w*.05,1.6,T-1.8,2.8,.012,-x,6)});
+  voice0(b,b.pad,'sine',muHz(bass<40?bass+12:bass),n,.5,T-1.1,1.6,.05);
+  // a cello joins where the tune climbs
+  if(part==='high'||(part==='answer'&&k%muForm.length>2))for(const d of[-6,5])voice0(b,b.pad,'sawtooth',muHz(cello),n+.05,1.1,T-1.5,1.6,.011,d*.03,d);
+  const low=[bass+12<53?bass+12:bass,...nn],h=part==='rest'?muHand[2]:any(muHand);for(const[t,w]of h)muPiano(b,low[w],n+t*muBeat+loose(),(w?.017:.023)*(.85+R()*.3),-.22)});
+ // the tune, with a quiet bell answering its long notes
+ for(const[t,m,l]of tune){const n=t*muBeat+loose();muPiano(b,m,n,(t%4?.06:.068)*(.9+R()*.2),.14);if(l>=1.5&&t%4+.75<4&&R()<.6)muBell(b,m+12,n+.75*muBeat,.007,-.45)}
+ if(!tune.length)for(let t=1;t<15;t+=2)if(R()<.55){const c=muCh[chords[t/4|0]][1];muBell(b,any(c)+12,(t+any([0,.5]))*muBeat,.011,R()-.5)}}
 let band;
-// the next eleven seconds plus their echo, worked out in the background. Chord, melody position and rests carry over from passage to passage
-async function passage(){const O=window.OfflineAudioContext||webkitOfflineAudioContext,R=32000,c=new O(2,R*(BAR+10),R),b=mkBand(c);Object.assign(b,{ch:band.ch,m:band.m,rest:band.rest});b.out.connect(c.destination);bar(b);Object.assign(band,{ch:b.ch,m:b.m,rest:b.rest});return c.startRendering()}
-function music(){if(!ac||(!band&&!P.music))return;if(!band){const g=ac.createGain();g.gain.value=0;g.connect(master);band={out:g,at:0,ch:'C',m:3,rest:0,lv:-1,next:null,busy:false}}
+// the next part of the tune plus its echo, worked out in the background
+async function passage(){const O=window.OfflineAudioContext||webkitOfflineAudioContext,R=32000,c=new O(2,Math.ceil(R*(muBar+9)),R),b=mkBand(c);b.out.connect(c.destination);muPart(b,band.k++);return c.startRendering()}
+function music(){if(!ac||(!band&&!P.music))return;if(!band){const g=ac.createGain();g.gain.value=0;g.connect(master);band={out:g,at:0,k:0,lv:-1,next:null,busy:false}}
  const lv=P.music/100*P.vol/70,n=ac.currentTime;if(lv!==band.lv){band.lv=lv;band.out.gain.cancelScheduledValues(n);band.out.gain.setTargetAtTime(lv,n,lv?.8:.25)}if(!lv)return;
  if(!band.next&&!band.busy){band.busy=true;passage().then(b=>{band.next=b;band.busy=false;music()}).catch(()=>{})}
- if(band.next&&band.at<n+2){const o=ac.createBufferSource(),t=Math.max(band.at,n+.08);o.buffer=band.next;o.connect(band.out);o.start(t);band.next=null;band.at=t+BAR}}
+ if(band.next&&band.at<n+2){const o=ac.createBufferSource(),t=Math.max(band.at,n+.08);o.buffer=band.next;o.connect(band.out);o.start(t);band.next=null;band.at=t+muBar}}
 setInterval(()=>{if(ac?.state==='running')music()},700);
 // quiet mains hum with a slow drift
 function hum(){if(!ac)return;if(!humG){if(!P.hum)return;humG=ac.createGain();humG.gain.value=0;const lp=ac.createBiquadFilter();lp.frequency.value=260;for(const[h,g]of[[55,.5],[110.4,.3],[165,.12]]){const o=ac.createOscillator(),k=ac.createGain();o.type='sawtooth';o.frequency.value=h;k.gain.value=g;o.connect(k).connect(lp);o.start()}lp.connect(humG).connect(master)}humG.gain.setTargetAtTime(P.hum/100*P.vol/100*.16,ac.currentTime,.2)}
@@ -2294,7 +2312,7 @@ const watch=()=>{const look=async()=>{if(document.hidden)return;try{const v=(awa
 $('upd').onclick=()=>{save();location.replace(location.pathname+'?v='+encodeURIComponent($('upd').dataset.v))};
 setInterval(save,3000);addEventListener('pagehide',save);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-window.crosstalk={baked,music,snd,blip,get master(){return master},passage,SPRINT,away,AWAY,get noteT(){return noteT},get view(){return view},PL,PERK,knotOf,perks3,doPull,pullCard,board,clean,CS,VS,get pulling(){return pulling},mkBand,bar,get band(){return band},SIG,mkBus,note:tone,P,get ac(){return ac},get sigAt(){return sigAt},noDE,FORMS,MK,ORDER,formCost,upgrade,undo,own,get S(){return S},get cross(){return cross},get rt(){return rt},gRate,DEV,TREE,step,solve,connect,unplug,bend,buyCable,buyDev,buySkill,level,gCost,cCost,skCost,skOpen,skMax,form,plugsOf,rate,stock,used,COOL,K,GAD,MIX,tree,mark(){dirty=true}};
+window.crosstalk={baked,music,snd,blip,get master(){return master},passage,SPRINT,away,AWAY,get noteT(){return noteT},get view(){return view},PL,PERK,knotOf,perks3,doPull,pullCard,board,clean,CS,VS,get pulling(){return pulling},mkBand,get band(){return band},SIG,mkBus,note:tone,P,get ac(){return ac},get sigAt(){return sigAt},noDE,FORMS,MK,ORDER,formCost,upgrade,undo,own,get S(){return S},get cross(){return cross},get rt(){return rt},gRate,DEV,TREE,step,solve,connect,unplug,bend,buyCable,buyDev,buySkill,level,gCost,cCost,skCost,skOpen,skMax,form,plugsOf,rate,stock,used,COOL,K,GAD,MIX,tree,mark(){dirty=true}};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
