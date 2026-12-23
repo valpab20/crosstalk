@@ -1196,7 +1196,7 @@ const PLACE=()=>S.stage%3,VS=()=>1e3**S.stage,HARD=[1,3,7],CS=()=>VS()*(HARD[S.s
 const PERK={rich:['Tight knot','25% more income from everything'],fast:['Short fuse','Signals leave 15% more often'],cool:['Cool head','5 more crossings before things overheat'],leak:['Leaky by nature','Crossings leak 20% more data'],cheap:['Haggler','Gadget upgrades cost 10% less'],start:['Packed lunch','Start with a third gadget, 2 more cables and some money'],tap:['Strong fingers','Tapped signals pay 3× more on top'],gold:['Gold thread','3% more of your signals are golden'],nose:['Good nose','Every blend adds 4% more income']};
 const PK=k=>S.knots.reduce((t,q)=>t+(q.k===k),0),KNOT=x=>.4+.025*x,knotPay=()=>S.knots.reduce((t,k)=>t+KNOT(k.x),1)*1.25**PK('rich');
 // away from the game everybody earns a little; Night shift makes it more
-const AWAY=()=>.25+.25*K('night'),AWAYMAX=36000;
+const AWAY=()=>.5+.25*K('night'),AWAYMAX=36000;
 const GLD=()=>.04*K('gold')+.03*PK('gold'),TAP=()=>1+4*K('tap')+3*PK('tap'),BLD=()=>10+K('bl1')*3+4*PK('nose');
 const mixOf=l=>{const o={};let i=0;for(let a=0;a<8;a++)for(let b=a+1;b<8;b++)o[a+'-'+b]=l[i++];return o};
 const PL=[{n:'Bedroom',rule:'The cables stay where you put them.',dev:DEV.map(d=>({n:d.n,q:d.q,say:d.say})),forms:FORMS.map(a=>[...a]),mix:{...MIX}},
