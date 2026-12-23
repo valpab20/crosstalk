@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.4.4",
+    "at": "2026-12-23T23:53Z",
+    "en": [
+      "Click or drag on the music progress bar to jump to any part of the song",
+      "On phones, opening the playlist shows the whole music player"
+    ],
+    "de": [
+      "Klick oder zieh auf dem Fortschrittsbalken der Musik, um an eine beliebige Stelle im Song zu springen",
+      "Auf dem Handy zeigt die geöffnete Playlist jetzt den ganzen Musik-Player"
+    ]
+  },
+  {
     "v": "0.4.3",
     "at": "2026-12-23T23:51Z",
     "en": [
