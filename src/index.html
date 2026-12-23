@@ -244,10 +244,10 @@ const keep=()=>{try{localStorage.setItem('crosstalk-settings',JSON.stringify(P))
 const DE={"While you were away":"Während du weg warst",
 "Thanks, Kevin":"Danke, Kevin",
 "Kevin kept everything running at {0}% for {1}.":"Kevin hat {1} lang alles mit {0}% weiterlaufen lassen.",
-"He stops after 8 hours.":"Nach 8 Stunden macht er Schluss.",
+"He stops after 10 hours.":"Nach 10 Stunden macht er Schluss.",
 "{0} min":"{0} min",
 "{0} h {1} min":"{0} h {1} min",
-"Earn more while you are away, for up to 8 hours":"Verdiene mehr, während du weg bist, bis zu 8 Stunden lang",
+"Earn more while you are away, for up to 10 hours":"Verdiene mehr, während du weg bist, bis zu 10 Stunden lang",
 "A present from the admin: ${0}!":"Ein Geschenk vom Admin: ${0}!",
 "The admin reset your progress. You start again in the bedroom.":"Der Admin hat deinen Fortschritt zurückgesetzt. Du fängst wieder im Schlafzimmer an.",
 "The admin brought your old progress back.":"Der Admin hat deinen alten Fortschritt zurückgeholt.",
@@ -1172,7 +1172,7 @@ const TREE=[
  ['cat',-2.5,2.1,['ham'],'Cat tax','cat',1,53000,1,()=>'Tap the cat for 20 seconds of income, once a minute','She set the rate herself.'],
  ['duck',-3.15,.8,['ham'],'Duck debugging','duck',3,410000,9,()=>'Gadget upgrades get cheaper','You explain. It judges.'],
  ['pot',-3.85,2.1,['duck','cat'],'Potato battery','potato',1,13000000,1,()=>'Your main machine is worth twice as much','Runs on starch and spite.'],
- ['night',-4.5,.8,['duck'],'Night shift','moon',2,1300000,18,()=>'Earn more while you are away, for up to 8 hours','Kevin gets overtime.'],
+ ['night',-4.5,.8,['duck'],'Night shift','moon',2,1300000,18,()=>'Earn more while you are away, for up to 10 hours','Kevin gets overtime.'],
  ['co1',-1.8,-.75,['core'],'Bigger fan','fan',4,35,3.6,()=>'More crossings before things overheat','Your biggest fan.'],
  ['hot',-2.5,-2.05,['co1'],'Run it hot','flame',1,250000,1,()=>PLACE()===2?'Fewer crossings short out when it gets too hot':'Overheating slows signals down less','This is fine.'],
  ['co2',-3.15,-.75,['co1'],'Liquid cooling','drop',5,110000,4.14,()=>'Many more crossings before things overheat','Mostly not lemonade.'],
@@ -1196,7 +1196,7 @@ const PLACE=()=>S.stage%3,VS=()=>1e3**S.stage,HARD=[1,3,7],CS=()=>VS()*(HARD[S.s
 const PERK={rich:['Tight knot','25% more income from everything'],fast:['Short fuse','Signals leave 15% more often'],cool:['Cool head','5 more crossings before things overheat'],leak:['Leaky by nature','Crossings leak 20% more data'],cheap:['Haggler','Gadget upgrades cost 10% less'],start:['Packed lunch','Start with a third gadget, 2 more cables and some money'],tap:['Strong fingers','Tapped signals pay 3× more on top'],gold:['Gold thread','3% more of your signals are golden'],nose:['Good nose','Every blend adds 4% more income']};
 const PK=k=>S.knots.reduce((t,q)=>t+(q.k===k),0),KNOT=x=>.4+.025*x,knotPay=()=>S.knots.reduce((t,k)=>t+KNOT(k.x),1)*1.25**PK('rich');
 // away from the game everybody earns a little; Night shift makes it more
-const AWAY=()=>.1+.25*K('night'),AWAYMAX=28800;
+const AWAY=()=>.25+.25*K('night'),AWAYMAX=36000;
 const GLD=()=>.04*K('gold')+.03*PK('gold'),TAP=()=>1+4*K('tap')+3*PK('tap'),BLD=()=>10+K('bl1')*3+4*PK('nose');
 const mixOf=l=>{const o={};let i=0;for(let a=0;a<8;a++)for(let b=a+1;b<8;b++)o[a+'-'+b]=l[i++];return o};
 const PL=[{n:'Bedroom',rule:'The cables stay where you put them.',dev:DEV.map(d=>({n:d.n,q:d.q,say:d.say})),forms:FORMS.map(a=>[...a]),mix:{...MIX}},
@@ -2256,7 +2256,7 @@ let fpsN=0,fpsT=0,draw=null,prev=0,acc=0,tick=0;
 // A closed page, a tab in the background or a sleeping computer all look the same from here: time went by and the game did not run
 let awayV=0,awayT=0;function away(ms){seenAt=Date.now();if(ms<5e3||locked||pulling)return;const sec=Math.min(AWAYMAX,ms/1000);if(dirty)solve();const v=rate()*AWAY()*sec;if(!(v>0))return;gain(v);if(ms<6e4)return;
  const e=$('back');if(e.hidden)awayV=awayT=0;awayV+=v;awayT+=ms/1000;put('backV','$'+f(awayV));const m=Math.round(awayT/60),t=m<60?L('{0} min',m):L('{0} h {1} min',Math.floor(m/60),m%60);
- put('backP',L('Kevin kept everything running at {0}% for {1}.',Math.round(100*AWAY()),t)+(ms/1000>AWAYMAX?' '+L('He stops after 8 hours.'):''));e.hidden=false}
+ put('backP',L('Kevin kept everything running at {0}% for {1}.',Math.round(100*AWAY()),t)+(ms/1000>AWAYMAX?' '+L('He stops after 10 hours.'):''));e.hidden=false}
 const backShut=()=>{$('back').hidden=true};$('backX').onclick=backShut;addEventListener('pointerdown',e=>{if(!$('back').hidden&&!e.target.closest?.('#back'))backShut()},true);
 function frame(now){{const g=Date.now()-seenAt;if(g>=5e3)away(g);else seenAt=Date.now()}const dt=Math.min(.25,(now-prev)/1000||0);prev=now;acc+=dt;const idle=P.pause&&!$('menu').hidden;while(acc>=1/60){if(!idle)step(1/60);acc-=1/60}if(P.fps&&(fpsN++,(fpsT+=dt)>.5)){put('fps',Math.round(fpsN/fpsT)+' fps');fpsN=fpsT=0}if(draw&&$('tree').hidden)draw(dt);noteT-=dt;if((foundT-=dt)<0)$('found').hidden=true;if((tick+=dt)>.1){tick=0;hud()}requestAnimationFrame(frame)}
 const start=d=>{let o=d&&d.v&&d.run===RUN?d:null; // raising RUN and KEY starts everyone on a fresh save
