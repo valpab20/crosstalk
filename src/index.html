@@ -1525,7 +1525,9 @@ const obey=j=>{sentR=j;rankMe=j.rank;if(!j.cmds?.length||pulling||locked)return 
   if(t){note=t;noteT=14}}keep();save();shop(true);if(!$('menu').hidden)page();return any};
 // a joined player's score goes up every few minutes while the page is open. Even an unchanged one is sent, because the answer can carry orders
 let sentAt=0;const send0=async()=>{if(!P.user||!SITE||locked)return;const t=Math.floor(S.total);if(t===sentV&&Date.now()-sentAt<3000)return;sentAt=Date.now();try{sentV=t;if(obey(await ask('POST',card()))){obey(await ask('POST',card()));sentV=-1}}catch(e){sentV=-1}};
-setInterval(()=>{if(!document.hidden&&!pulling)send0()},24e4);setTimeout(send0,5000); // once soon after opening, too
+setInterval(()=>{if(!document.hidden&&!pulling)send0()},12e4);
+// coming back to the tab checks in at once, so a change made on the admin page in another tab arrives straight away
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pulling&&Date.now()-sentAt>3000)send0()});setTimeout(send0,5000); // once soon after opening, too
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const placeOf=s=>L(PL[s%3].n)+(s>2?' '+L('(round {0})',Math.floor(s/3)+1):'');
 function topDraw(){$('topN').value=document.activeElement===$('topN')?$('topN').value:P.user;$('topJ').textContent=L(P.user?'Save name':'Join');$('topOut').hidden=!P.user;const l=topRows;$('topL').innerHTML=!l?'':l.length?l.map((r,i)=>`<li class="${r.name.toLowerCase()===P.user.toLowerCase()&&P.user?'me':''}"><i>${i+1}</i><b>${esc(r.name)}</b><small>${placeOf(r.stage)}</small><em>$${f(r.total)}</em></li>`).join('')+(P.user&&rankMe>l.length&&sentR?`<li class="gap">…</li><li class="me"><i>${rankMe}</i><b>${esc(P.user)}</b><small>${placeOf(sentR.stage)}</small><em>$${f(sentR.total)}</em></li>`:''):`<li class="gap">${L('Nobody here yet. Be the first!')}</li>`}

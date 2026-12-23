@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.3.1",
+    "date": "2026-12-23",
+    "en": [
+      "Changes from the admin arrive as soon as you come back to the game's tab, otherwise within 2 minutes",
+      "The leaderboard shows a new place right away"
+    ],
+    "de": [
+      "Änderungen vom Admin kommen an, sobald du zum Tab des Spiels zurückkehrst, sonst innerhalb von 2 Minuten",
+      "Die Bestenliste zeigt einen neuen Ort sofort an"
+    ]
+  },
+  {
     "v": "0.3.0",
     "date": "2026-12-23",
     "en": [
