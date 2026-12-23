@@ -1,5 +1,19 @@
 [
   {
+    "v": "0.3.7",
+    "at": "2026-12-23T22:51Z",
+    "en": [
+      "New skill: Espresso for Kevin. Once a minute he sprints, and all signals leave twice as often for 10 seconds, or 20 at level 2",
+      "It replaces Night shift. If you had that, you now have the espresso at the same level",
+      "Everybody earns 10% while away, for up to 10 hours"
+    ],
+    "de": [
+      "Neuer Skill: Espresso für Kevin. Einmal pro Minute sprintet er, und alle Signale starten 10 Sekunden lang doppelt so oft, auf Stufe 2 sogar 20",
+      "Er ersetzt die Nachtschicht. Wer sie hatte, hat jetzt den Espresso auf derselben Stufe",
+      "Alle verdienen 10%, während sie weg sind, bis zu 10 Stunden lang"
+    ]
+  },
+  {
     "v": "0.3.6",
     "at": "2026-12-23T22:48Z",
     "en": [
