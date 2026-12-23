@@ -88,6 +88,9 @@ const d=document.createElement('div');d.append(de?'Der Raum konnte nicht starten
 <span class="hud" id="fps" style="right:16px;top:66px;color:var(--mint);font-size:14px" hidden></span>
 <div class="hud" id="found" role="status" hidden></div>
 <div id="gtag" hidden><b id="gtA"></b><span id="gtB"></span></div><div id="cab" hidden><b id="cabT"></b><button id="pinB" hidden>Pin</button><button id="unplug">Unplug</button></div>
+<section id="player" aria-label="Music"><div id="plM" hidden><header><b>Playlist</b><button id="plZ" aria-label="Close playlist">✕</button></header><ol id="plL"></ol><div class="seg" id="plO"><button data-o="0">In order</button><button data-o="1">Shuffle <kbd>O</kbd></button></div></div>
+<div id="plR"><span class="eq"><i></i><i></i><i></i></span><b id="plN"></b><span id="plT"></span></div><div id="plG"><i id="plB"></i></div>
+<div id="plK"><button id="plV" aria-label="Previous song"><svg class="i" viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></svg><kbd>J</kbd></button><button id="plP" aria-label="Pause"><svg class="i" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><kbd>K</kbd></button><button id="plS" aria-label="Skip song"><svg class="i" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg><kbd>L</kbd></button><button id="plQ" aria-label="Mute" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.500 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg><kbd>M</kbd></button><button id="plX" aria-label="Playlist" aria-expanded="false" aria-controls="plM"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/></svg><kbd>P</kbd></button></div></section>
 <div class="rv" id="rvRow"><button id="rvRoom">Reset View <span>(R)</span></button><i>/</i><button id="rvCat" aria-pressed="false">Cat View <span>(C)</span></button></div>
 <div class="hud" id="low"><p id="hint" aria-live="polite" hidden></p><div id="sel" hidden><span id="selT"></span><button id="lvl" hidden></button></div>
 <div id="dock"><div id="heat"><span>Crossings cooled</span><b id="heatT"></b><div id="heatB"><i></i></div></div><div><span>Speed</span><b id="speedT"></b></div><div><span>Cables left</span><b id="spareT"></b></div></div></div>
@@ -113,24 +116,21 @@ aside{background:var(--sun);border-left:1px solid var(--edge);padding:16px 14px;
 @media(max-width:899px){aside{border:0;border-top:1px solid var(--edge);padding:8px 0}#shopH{padding:0 14px 6px}#shopH h2{font-size:19px}#shop{display:flex;gap:8px;overflow-x:auto;padding:0 14px 4px}#shop h3{display:none}#shop button{flex:0 0 250px;margin:0}}
 </style>
 <aside aria-label="Workshop"><button id="treeB"><svg class="i" viewBox="0 0 24 24"><path d="M12 21v-5M12 16l-6-4V8M12 16l6-4V8M12 16V7M4 4h4v4H4zM10 3h4v4h-4zM16 4h4v4h-4zM10 19h4v3h-4z"/></svg><span><b>Skill tree</b><span id="treeN"></span></span><kbd>T</kbd></button><div id="shopH"><h2>Workshop</h2><div id="qty" role="group" aria-label="How many to buy"><button data-q="one">×1</button><button data-q="form">Next form</button><button data-q="max">Max</button></div></div><button id="pullB" hidden><svg viewBox="0 0 24 24" class="i"><path d="M6 18C0 10 10 2 14 8s-8 12-8 4 14-8 14 0-8 10-12 6"/></svg><span><b>The Big Pull</b><span>Leave for a new place</span></span></button><div id="shop"></div></aside>
-<section id="player" aria-label="Music"><div id="plM" hidden><header><b>Playlist</b><button id="plZ" aria-label="Close playlist">✕</button></header><ol id="plL"></ol><div class="seg" id="plO"><button data-o="0">In order</button><button data-o="1">Shuffle <kbd>O</kbd></button></div></div>
-<div id="plR"><span class="eq"><i></i><i></i><i></i></span><b id="plN"></b><span id="plT"></span></div><div id="plG"><i id="plB"></i></div>
-<div id="plK"><button id="plV" aria-label="Previous song"><svg class="i" viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></svg><kbd>J</kbd></button><button id="plP" aria-label="Pause"><svg class="i" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><kbd>K</kbd></button><button id="plS" aria-label="Skip song"><svg class="i" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg><kbd>L</kbd></button><button id="plX" aria-label="Playlist" aria-expanded="false" aria-controls="plM"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/></svg><kbd>P</kbd></button></div></section>
 <style>
 #tree{position:fixed;inset:0;z-index:8;background:#06231f;display:grid;outline:0;animation:pop .18s ease-out}
 .rv,.rv:hover{position:absolute;z-index:2;left:20px;bottom:16px;border:0;background:none;box-shadow:none;padding:4px 0;color:#aca5d8;font:400 24px/1 "VT323",monospace;text-shadow:0 0 6px #07050f,0 0 3px #07050f}.rv:hover{color:#fff}#rvTree{z-index:3;left:26px;color:#ffd98a}#rvTree span{color:#9fc9bb}
-@media(max-width:1240px){#rvRow{bottom:8px;left:14px}.hud#low{bottom:46px}}@media(max-width:1400px){:lang(de) #rvRow{bottom:8px;left:14px}:lang(de) .hud#low{bottom:46px}}@media(pointer:coarse){.rv span{display:none}}@media(max-width:599px){#rvRow{font-size:20px}#rvTree{bottom:auto!important;top:56px}}
-body{grid-template:minmax(0,1fr) auto/minmax(0,1fr) 352px}main{grid-area:1/1/3/2}aside{grid-area:1/2}#player{grid-area:2/2;position:relative;z-index:3;background:#0e0a1f;border-left:3px solid #6a5cba;border-top:2px solid #6a5cba;padding:10px 14px 12px}
+@media(pointer:coarse){.rv span{display:none}}@media(max-width:599px){#rvRow{font-size:20px}#rvTree{bottom:auto!important;top:56px}}
+#player{position:absolute;right:14px;bottom:14px;z-index:3;width:324px;background:#0e0a1ff2;border:2px solid #6a5cba;box-shadow:0 6px 22px #05030cb0;padding:10px 12px 12px}
 #plR{display:flex;align-items:center;gap:10px;font-size:16px}#plR b{flex:1;font:400 24px/1 "VT323",monospace;color:#ff8ec2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#plT{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
 .eq{display:flex;align-items:flex-end;gap:2px;width:16px;height:16px}.eq i{flex:1;height:3px;background:var(--mint)}.go .eq i{height:100%;transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}.go .eq i:nth-child(2){animation-duration:.65s}.go .eq i:nth-child(3){animation-duration:1.15s}@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
 #plG{height:4px;margin:9px 0 10px;background:#2b2450;overflow:hidden}#plB{display:block;height:100%;background:var(--mint);transform:scaleX(0);transform-origin:left}
-#plK{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#plK button{display:flex;align-items:center;justify-content:center;gap:7px;padding:4px;min-height:42px}#plK svg{width:20px;height:20px}#plP svg{fill:currentColor}#plX[aria-expanded=true]{border-color:#ff8ec2;color:#ff8ec2}
+#plK{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#plK button{display:flex;align-items:center;justify-content:center;gap:5px;padding:4px;min-height:42px}#plK svg{width:20px;height:20px}#plP svg{fill:currentColor}#plX[aria-expanded=true]{border-color:#ff8ec2;color:#ff8ec2}
 #player kbd{font:400 18px/1 "VT323",monospace;color:var(--dim);border:1px solid #5a52a0;border-radius:3px;padding:1px 5px}@media(pointer:coarse){#player kbd{display:none}}
-#plM{position:absolute;right:0;left:-3px;bottom:100%;background:#120d28;border:2px solid #6a5cba;border-right:0;padding:12px 14px 14px;box-shadow:0 -14px 30px #05030ccc}#plM header{display:flex;align-items:center;justify-content:space-between}#plM header b{font:400 28px/1 "VT323",monospace;color:#ff8ec2}#plZ{min-width:40px;min-height:40px;padding:0;border:0;background:none}
+#plQ .off,#plQ[aria-pressed=true] .on{display:none}#plQ[aria-pressed=true] .off{display:inline}#plQ[aria-pressed=true]{border-color:#ff6b5c;color:#ff8a7d}#plM{position:absolute;right:-2px;left:-2px;bottom:calc(100% + 8px);max-height:60vh;overflow:auto;background:#120d28f7;border:2px solid #6a5cba;padding:12px 14px 14px;box-shadow:0 6px 22px #05030cb0}#plM header{display:flex;align-items:center;justify-content:space-between}#plM header b{font:400 28px/1 "VT323",monospace;color:#ff8ec2}#plZ{min-width:40px;min-height:40px;padding:0;border:0;background:none}
 #plL{list-style:none;margin:6px 0 12px;padding:0}#plL button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;border:0;border-top:1px solid #2b2450;border-radius:0;background:none;padding:4px 6px}#plL button:hover{background:#231b48}#plL b{flex:1;font-weight:500}#plL span{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}#plL i{width:8px;height:8px;border-radius:50%;background:#3a3268;flex:none}#plL [aria-current=true]{color:var(--mint)}#plL [aria-current=true] i{background:var(--mint)}
 #plO{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}#plO button[aria-pressed=true]{background:#1d6b5c;border-color:var(--mint)}
-@media(max-width:899px){body{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}main{grid-area:1/1}aside{grid-area:2/1}#player{grid-area:3/1;display:flex;align-items:center;gap:10px;border-left:0;padding:6px 14px 8px}#plR{flex:1}#plG{position:absolute;inset:0 0 auto;margin:0;height:3px}#plK{display:flex;gap:6px}#plK button{min-width:44px;min-height:44px}#plM{left:0;border-left:0}}@media(max-width:599px){#plT,#player .eq{display:none}#player>#plM .eq{display:flex}}
-@media(max-width:1600px){#rvRow{bottom:8px;left:14px}.hud#low{bottom:46px}}
+@media(max-width:1660px){#rvRow{bottom:8px;left:14px}.hud#low{bottom:46px;right:352px}}@media(max-width:1260px){.hud#low{right:14px;bottom:142px}}
+@media(max-width:899px){#player{right:10px;bottom:8px}.hud#low{bottom:132px}}@media(max-width:699px){#player{width:auto;padding:6px}#plR,#plG,#plV,#plS,#plQ{display:none!important}#plK{grid-template-columns:repeat(2,46px)}#plM{left:auto;width:min(320px,calc(100vw - 24px))}.hud#low{bottom:74px}}
 #rvRow{white-space:nowrap}#rvRow i{font-style:normal;margin:0 .35em;opacity:.6}#rvRow:hover{color:#aca5d8}#rvRow button,#rvRow button:hover{border:0;background:none;box-shadow:none;padding:4px 0;color:inherit;font:inherit;text-shadow:inherit}#rvRow button:hover{color:#fff}#rvCat[aria-pressed=true],#rvCat[aria-pressed=true]:hover{color:#ff9ab8}
 #ttop{position:absolute;z-index:3;inset:0 0 auto;padding:16px 26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;pointer-events:none}
 #treeX{pointer-events:auto;justify-self:end;border:0;background:none;color:#ffd98a;font:400 30px/1 "VT323",monospace;padding:4px 0;text-shadow:0 0 14px #ff9a2e88}#treeX span{color:#9fc9bb;font-size:23px}#treeX:hover{color:#fff}
@@ -261,8 +261,8 @@ aside{background:radial-gradient(circle at 9px 11px,#05030c 0 3.4px,#0000 4px) 0
 const $=i=>document.getElementById(i),T=window.THREE;
 let still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ================= SETTINGS (kept apart from the save) =================
-const DEF={vol:70,fx:true,hum:0,auto:false,fov:36,turn:100,zoom:100,invT:false,leftTurn:false,invZ:false,quality:innerWidth<700?'mid':'high',bright:100,glow:true,nums:true,talk:'some',knobs:true,calm:still,fps:false,hints:true,pause:false,fmt:'short',qty:'one',lang:'en',sig:'keys',sigVol:60,music:50,musWas:50,song:0,shuf:false,hold:false,seen:'',user:'',uid:'',adm:0};
-let P={...DEF};try{const o=JSON.parse(localStorage.getItem('crosstalk-settings'))||{};for(const k in DEF)if(typeof o[k]===typeof DEF[k])P[k]=o[k]}catch(e){}
+const DEF={vol:70,fx:true,hum:0,auto:false,fov:36,turn:100,zoom:100,invT:false,leftTurn:false,invZ:false,quality:innerWidth<700?'mid':'high',bright:100,glow:true,nums:true,talk:'some',knobs:true,calm:still,fps:false,hints:true,pause:false,fmt:'short',qty:'one',lang:'en',sig:'keys',sigVol:60,music:50,musWas:50,song:0,shuf:false,hold:false,mute:false,seen:'',user:'',uid:'',adm:0};
+let P={...DEF};try{const o=JSON.parse(localStorage.getItem('crosstalk-settings'))||{};for(const k in DEF)if(typeof o[k]===typeof DEF[k])P[k]=o[k];if(o.mute===undefined&&o.fx===false)P.fx=true;if(o.mute===undefined&&o.music===0)P.music=P.musWas||50}catch(e){}
 const keep=()=>{try{localStorage.setItem('crosstalk-settings',JSON.stringify(P))}catch(e){}};
 // ================= LANGUAGE =================
 // English is the key. Signs and screens in the room stay English on purpose.
@@ -766,7 +766,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Blends":"Blends",
 "Blend book":"Blend-Buch",
 "Unplug":"Ausstecken",
-"Reset View":"Ansicht-Reset","Cat View":"Katzen-Ansicht","The admin took you off the leaderboard. You can join again with the trophy button.":"Der Admin hat dich aus der Bestenliste genommen. Mit dem Pokal-Knopf kannst du wieder mitmachen.","Cat View: follow the cat and drive it with WASD":"Katzen-Ansicht: der Katze folgen und sie mit WASD fahren","Previous song, pause, skip":"Voriger Song, Pause, Überspringen","Open the playlist, turn shuffle on or off":"Playlist öffnen, Shuffle an oder aus","Music":"Musik","Playlist":"Playlist","Close playlist":"Playlist schließen","In order":"Der Reihe nach","Shuffle":"Shuffle","Previous song":"Voriger Song","Skip song":"Song überspringen","Pause":"Pause","Play":"Abspielen","Drive with W A S D or the arrow keys. Drag to look around, scroll to zoom.":"Fahr mit W A S D oder den Pfeiltasten. Ziehen zum Umschauen, Scrollen zum Zoomen.","Drag to look around.":"Ziehen zum Umschauen.",
+"Reset View":"Ansicht-Reset","Cat View":"Katzen-Ansicht","The admin took you off the leaderboard. You can join again with the trophy button.":"Der Admin hat dich aus der Bestenliste genommen. Mit dem Pokal-Knopf kannst du wieder mitmachen.","Cat View: follow the cat and drive it with WASD":"Katzen-Ansicht: der Katze folgen und sie mit WASD fahren","Previous song, pause, skip":"Voriger Song, Pause, Überspringen","Open the playlist, turn shuffle on or off":"Playlist öffnen, Shuffle an oder aus","Music":"Musik","Playlist":"Playlist","Close playlist":"Playlist schließen","In order":"Der Reihe nach","Shuffle":"Shuffle","Previous song":"Voriger Song","Skip song":"Song überspringen","Turn sound on":"Ton an","Mute":"Stumm","Pause":"Pause","Play":"Abspielen","Drive with W A S D or the arrow keys. Drag to look around, scroll to zoom.":"Fahr mit W A S D oder den Pfeiltasten. Ziehen zum Umschauen, Scrollen zum Zoomen.","Drag to look around.":"Ziehen zum Umschauen.",
 "Crossings cooled":"Gekühlte Kreuzungen",
 "Speed":"Tempo",
 "Cables left":"Kabel übrig",
@@ -1151,7 +1151,7 @@ for(const k of['Language / Sprache','English','Deutsch','Gameplay'])DE[k]=k;
 const L=(t,...v)=>{let s=t;if(de()&&t){if(Object.hasOwn(DE,t))s=DE[t];else noDE.add(t)}return v.length?s.replace(/\{(\d)\}/g,(_,i)=>v[i]):s};
 const dec=s=>de()?String(s).replace(/[.,]/g,c=>c==='.'?',':'.'):String(s); // 1,234.5 becomes 1.234,5
 // text that sits in the page from the start: remember the English, then swap
-const fixed=[],labels=[];for(const root of document.querySelectorAll('main,aside,#tree,#player')){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const t=n.data.trim();if(Object.hasOwn(DE,t))fixed.push([n,n.data,t])}for(const e of[root,...root.querySelectorAll('[aria-label]')])if(e.hasAttribute('aria-label'))labels.push([e,e.getAttribute('aria-label')])}
+const fixed=[],labels=[];for(const root of document.querySelectorAll('main,aside,#tree')){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const t=n.data.trim();if(Object.hasOwn(DE,t))fixed.push([n,n.data,t])}for(const e of[root,...root.querySelectorAll('[aria-label]')])if(e.hasAttribute('aria-label'))labels.push([e,e.getAttribute('aria-label')])}
 const relabel=()=>{document.documentElement.lang=P.lang;for(const[n,raw,t]of fixed)n.data=raw.replace(t,()=>L(t));for(const[e,t]of labels)e.setAttribute('aria-label',L(t))};relabel();
 const fEN=n=>P.fmt==='full'&&n>=10&&n<1e15?Math.floor(n).toLocaleString('en'):P.fmt!=='short'&&n>=1e4?n.toExponential(2).replace('+',''):n<10&&n%1>.05?n.toFixed(1):n<1e4?Math.floor(n).toLocaleString('en'):n<1e6?(n/1e3).toFixed(1)+'k':n<1e9?(n/1e6).toFixed(2)+'M':n<1e12?(n/1e9).toFixed(2)+'B':n<1e15?(n/1e12).toFixed(2)+'T':n<1e27?(e=>(n/10**e).toFixed(2)+{15:'Qa',18:'Qi',21:'Sx',24:'Sp'}[e])(Math.floor(Math.log10(n)/3+1e-9)*3):n.toExponential(2).replace('+','');
 const f=n=>dec(fEN(n));
@@ -1466,18 +1466,19 @@ const piece=(i,k)=>{const s=SONGS[i],O=window.OfflineAudioContext||webkitOffline
 
 // ---- the player. `live` holds the pieces that are ready, `t0` is when the song began on the sound clock, `pos` is where it stopped
 const pl={i:0,pos:0,on:false,t0:null,live:[],g:null,busy:false,gen:0,first:{},hist:[],bag:[],lv:-1,out:null};
-const wanted=()=>!P.hold&&P.music>0&&P.vol>0,posNow=()=>pl.on&&pl.t0!==null?Math.max(0,ac.currentTime-pl.t0):pl.pos;
+const wanted=()=>!P.hold&&!P.mute&&P.music>0&&P.vol>0,posNow=()=>pl.on&&pl.t0!==null?Math.max(0,ac.currentTime-pl.t0):pl.pos;
 const cue=l=>{const n=ac.currentTime+.02,at=pl.t0+l.k*BARS4(SONGS[pl.i]),off=Math.max(0,n-at);if(off>=l.b.duration)return;const o=ac.createBufferSource();o.buffer=l.b;o.connect(pl.g);o.start(Math.max(n,at),off);l.o=o};
 const halt=()=>{if(!pl.on)return;pl.pos=posNow();pl.on=false;pl.t0=null;const g=pl.g,l=pl.live.map(x=>x.o).filter(Boolean),n=ac.currentTime;g.gain.cancelScheduledValues(n);g.gain.setTargetAtTime(0,n,.06);for(const o of l)try{o.stop(n+.4)}catch(e){}};
 const track=i=>{if(ac)halt();pl.gen++;pl.live=[];pl.pos=0;P.song=pl.i=i;keep();music();player()};
 const nextUp=()=>{if(!P.shuf)return(pl.i+1)%SONGS.length;pl.bag=pl.bag.filter(x=>x!==pl.i);if(!pl.bag.length)pl.bag=SONGS.map((_,i)=>i).filter(x=>x!==pl.i);return some(pl.bag)};
 const skip=()=>{const i=nextUp();pl.hist.push(pl.i);if(pl.hist.length>50)pl.hist.shift();track(i)};
 const songBack=()=>track(posNow()>3?pl.i:P.shuf?pl.hist.pop()??pl.i:(pl.i+SONGS.length-1)%SONGS.length);
-const pause=()=>{if(wanted())P.hold=true;else{P.hold=false;if(!P.music)P.music=P.musWas||50;if(!P.vol)P.vol=70}keep();music();player();if(!$('menu').hidden)page()};
+const quiet=()=>{P.mute=!P.mute;say(L(P.mute?'Sound off':'Sound on'));keep();if(ac)hear(!P.mute||undefined);music();player()};
+const pause=()=>{if(wanted())P.hold=true;else{P.hold=P.mute=false;if(!P.music)P.music=P.musWas||50;if(!P.vol)P.vol=70}keep();if(ac)hear(true);music();player();if(!$('menu').hidden)page()};
 function music(){if(!ac)return;const n=ac.currentTime;if(!pl.out){pl.out=ac.createGain();pl.out.gain.value=0;pl.out.connect(master);pl.i=SONGS[P.song]?P.song:0}
  const lv=P.music/100*P.vol/70;if(lv!==pl.lv){pl.lv=lv;pl.out.gain.cancelScheduledValues(n);pl.out.gain.setTargetAtTime(lv,n,.15)}
  if(!wanted())return halt();const s=SONGS[pl.i],D=BARS4(s);
- if(!pl.on){pl.on=true;pl.t0=null;pl.g=ac.createGain();pl.g.gain.value=0;g.gain.setValueAtTime(0,n);pl.g.gain.setTargetAtTime(1,n,.05);pl.g.connect(pl.out)}
+ if(!pl.on){pl.on=true;pl.t0=null;pl.g=ac.createGain();pl.g.gain.value=0;pl.g.gain.setTargetAtTime(1,n,.05);pl.g.connect(pl.out)}
  if(posNow()>songLen(s)+1.5)return skip();
  const at=Math.min(s.form.length-1,Math.floor(posNow()/D)),has=k=>pl.live.find(l=>l.k===k);pl.live=pl.live.filter(l=>l.k*D+l.b.duration>posNow());
  if(!has(at)&&at===0&&pl.first[pl.i])pl.live.push({k:0,b:pl.first[pl.i]});
@@ -1488,7 +1489,7 @@ function music(){if(!ac)return;const n=ac.currentTime;if(!pl.out){pl.out=ac.crea
    if(pl.t0!==null){pl.t0=Math.max(pl.t0,ac.currentTime+.03-k*D);cue(l)}}music()}).catch(()=>{setTimeout(()=>pl.busy=false,4000)})}
 const clockT=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 let plSeen='';function player(){const i=ac&&pl.out?pl.i:SONGS[P.song]?P.song:0,s=SONGS[i],t=Math.min(posNow(),songLen(s)),go=wanted();put('plN',s.n);put('plT',clockT(t)+' / '+clockT(songLen(s)));$('plB').style.transform=`scaleX(${(t/songLen(s)).toFixed(4)})`;
- const key=[i,go,P.shuf,P.lang].join();if(key===plSeen)return;plSeen=key;$('player').classList.toggle('go',go);$('plP').setAttribute('aria-label',L(go?'Pause':'Play'));$('plP').querySelector('path').setAttribute('d',go?'M7 5h3v14H7zM14 5h3v14h-3z':'M7 4l13 8-13 8z');
+ const key=[i,go,P.shuf,P.lang,P.mute].join();if(key===plSeen)return;plSeen=key;$('player').classList.toggle('go',go);$('plQ').setAttribute('aria-pressed',P.mute);$('plQ').setAttribute('aria-label',L(P.mute?'Turn sound on':'Mute'));$('plP').setAttribute('aria-label',L(go?'Pause':'Play'));$('plP').querySelector('path').setAttribute('d',go?'M7 5h3v14H7zM14 5h3v14h-3z':'M7 4l13 8-13 8z');
  $('plL').innerHTML=SONGS.map((q,k)=>`<li><button data-song="${k}" aria-current="${k===i}"><i></i><b>${q.n}</b><span>${clockT(songLen(q))}</span></button></li>`).join('');for(const b of $('plO').children)b.setAttribute('aria-pressed',(b.dataset.o==='1')===P.shuf)}
 const listing=(o=$('plM').hidden)=>{$('plM').hidden=!o;$('plX').setAttribute('aria-expanded',o)},shuffle=v=>{P.shuf=v;pl.bag=[];keep();player()};
 setInterval(()=>{if(ac?.state==='running')music();player()},400);
@@ -1497,8 +1498,8 @@ function hum(){if(!ac)return;if(!humG){if(!P.hum)return;humG=ac.createGain();hum
 // a slightly bigger safety buffer than the browser's default, and everything goes through one volume knob
 const wake=()=>{try{if(!ac){const A=window.AudioContext||webkitAudioContext;try{ac=new A({latencyHint:.06})}catch(e){ac=new A()}master=ac.createGain();master.connect(ac.destination);notes(P.sig)}hear(true);hum();music()}catch(e){}};for(const n of['pointerdown','pointerup','keydown'])addEventListener(n,wake,true);
 // sound only while this window is the one in use
-const hear=on=>{if(!ac)return;if(on!==true)on=!document.hidden&&document.hasFocus();clearTimeout(quietT);const n=ac.currentTime;
- if(on){if(ac.state!=='running')ac.resume();if(!master.on){master.on=true;master.gain.cancelScheduledValues(n);master.gain.setTargetAtTime(1,n,.04)}}
+const hear=on=>{if(!ac)return;if(on!==true)on=!document.hidden&&document.hasFocus();if(P.mute)on=false;clearTimeout(quietT);const n=ac.currentTime;
+ if(on){if(ac.state!=='running')ac.resume();if(!master.on){master.on=true;master.gain.cancelScheduledValues(n);master.gain.setTargetAtTime(1.6,n,.04)}}
  // fade out first: stopping in the middle of a tone clicks
  else{master.on=false;master.gain.cancelScheduledValues(n);master.gain.setTargetAtTime(0,n,.03);quietT=setTimeout(()=>{if(!master.on)ac.suspend()},180)}};document.addEventListener('visibilitychange',()=>hear());addEventListener('blur',()=>hear());addEventListener('focus',()=>hear());
 
@@ -1611,7 +1612,7 @@ function page(){put('ver',L('Version {0}, patch notes',VER));$('tabs').innerHTML
   return`<div class="row"><label for="s-${id}">${L(label)}</label><input type="checkbox" role="switch" id="s-${id}" data-s="${id}" ${P[id]?'checked':''} style="grid-row:1/3;grid-column:2">${o?`<small>${L(o)}</small>`:''}</div>`}).join('')}
 const apply=()=>{still=P.calm;$('fps').hidden=!P.fps;qty();hum();music();player();view.apply();shop(true);dirty=true};
 function menu(o=$('menu').hidden){const was=!$('menu').hidden;if(o===was)return;$('menu').hidden=!o;$('menuB').setAttribute('aria-expanded',o);if(o){$('book').hidden=$('top').hidden=$('pull').hidden=true;page();$('menuX').focus()}else $('menuB').focus()}
-for(const[b,fn]of[['plV',()=>songBack()],['plP',()=>pause()],['plS',()=>skip()],['plX',()=>listing()],['plZ',()=>listing(false)]])$(b).onclick=e=>{fn();if(e.detail)$(b).blur()};
+for(const[b,fn]of[['plV',()=>songBack()],['plP',()=>pause()],['plS',()=>skip()],['plQ',()=>quiet()],['plX',()=>listing()],['plZ',()=>listing(false)]])$(b).onclick=e=>{fn();if(e.detail)$(b).blur()};
 $('plL').onclick=e=>{const b=e.target.closest('[data-song]');if(!b)return;pl.hist.push(pl.i);if(!wanted())pause();track(+b.dataset.song)};$('plO').onclick=e=>{const b=e.target.closest('[data-o]');if(b)shuffle(b.dataset.o==='1')};
 addEventListener('pointerdown',e=>{if(!$('plM').hidden&&!e.target.closest?.('#player'))listing(false)},true);
 $('menuB').onclick=()=>menu();$('menuX').onclick=()=>menu(false);
@@ -1636,7 +1637,7 @@ const typing=e=>e.target.matches?.('input,textarea');
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!typing(e)&&gone.length){e.preventDefault();return undo()}if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(pulling)return;if(e.key==='Escape'&&!$('back').hidden)return backShut();if(e.key==='Escape'&&!$('plM').hidden)return listing(false);if(e.key==='Escape'){if(!$('top').hidden)return board(false);if(!$('pull').hidden)return pullCard(false);if(!$('tree').hidden)return tree(false);if(!$('book').hidden)shut();else if(!$('menu').hidden)menu(false);else if(sel>=0)sel=-1;else menu(true);return}
  if(typing(e)||e.repeat)return;const k=e.key.toLowerCase();
- if(k==='m'){P.fx=!P.fx;if(!P.fx){P.humWas=P.hum;P.hum=0;P.musWas=P.music;P.music=0}else{P.hum=P.humWas||0;P.music=P.music||P.musWas}say(L(P.fx?'Sound on':'Sound off'));apply();keep();if(!$('menu').hidden)page()}
+ if(k==='m')quiet();
  else if(k==='b')$('book').hidden?book():shut();
  else if(k==='t')tree();else if(k==='r')resetView();else if(k==='c'&&!covered())view.cat();else if(k==='j')songBack();else if(k==='k')pause();else if(k==='l')skip();else if(k==='p')listing();else if(k==='o')shuffle(!P.shuf);else if($('tree').hidden&&+k>=1&&+k<=9)$('shop').querySelectorAll('button')[k-1+(S.devs>=GAD&&k>1?-1:0)]?.click();
  else if((e.key==='Delete'||e.key==='Backspace')&&sel>=0)remove(sel)});

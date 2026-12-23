@@ -1,5 +1,19 @@
 [
   {
+    "v": "0.4.2",
+    "at": "2026-12-23T23:44Z",
+    "en": [
+      "Fixed the music, which had stopped playing since 0.4.0",
+      "The music player floats in the main view now, with its own mute button",
+      "Everything is a bit louder"
+    ],
+    "de": [
+      "Die Musik läuft wieder, sie war seit 0.4.0 kaputt",
+      "Der Musik-Player schwebt jetzt in der Hauptansicht und hat einen eigenen Stumm-Knopf",
+      "Alles ist etwas lauter"
+    ]
+  },
+  {
     "v": "0.4.1",
     "at": "2026-12-23T23:40Z",
     "en": [
