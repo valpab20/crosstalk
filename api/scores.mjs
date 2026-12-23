@@ -26,8 +26,8 @@ export const POST = guard(async req => {
   if (!nameOk(b.name)) return no(400, 'name');
   if (RUDE.test(plain(b.name))) return no(400, 'word');
   const {total, stage, t} = b, whole = (v, m) => Number.isFinite(v) ? Math.max(0, Math.min(m, Math.floor(v))) : 0;
-  // limits a real game can never reach: money per place, and at least ten minutes for every place left behind
-  if (!Number.isFinite(total) || !Number.isInteger(stage) || !Number.isFinite(t) || total < 0 || stage < 0 || stage > 60 || t < stage * 600 || total > 1e21 * 1000 ** stage) return no(400, 'odd');
+  // a limit that no real game can reach: money per place
+  if (!Number.isFinite(total) || !Number.isInteger(stage) || !Number.isFinite(t) || total < 0 || t < 0 || stage < 0 || stage > 60 || total > 1e21 * 1000 ** stage) return no(400, 'odd');
   if (await tooFast(req)) return no(429, 'slow');
   const low = b.name.toLowerCase();
   const [[owner], old, list] = await redis(['HMGET', 'names', low], ['HGET', 'rows', me], ['LRANGE', 'cmd:' + me, '0', '-1']);
