@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.4.1",
+    "at": "2026-12-23T23:40Z",
+    "en": [
+      "If the room gets stuck while loading, the game tries again by itself and then says what went wrong"
+    ],
+    "de": [
+      "Bleibt der Raum beim Laden hängen, versucht es das Spiel selbst noch einmal und sagt dann, woran es liegt"
+    ]
+  },
+  {
     "v": "0.4.0",
     "at": "2026-12-23T23:30Z",
     "en": [

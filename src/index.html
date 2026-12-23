@@ -73,6 +73,16 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline
 @media(max-width:599px){#tools .t{display:none}#dock>div{padding:6px 10px 8px}#hint{font-size:15px}}
 </style>
 <button id="upd" hidden></button><main id="stage" aria-label="A 3D room full of gadgets and cables"><p id="wait">Setting up the room…</p>
+<script>
+// if the room does not start: try once more by itself, then say why instead of waiting forever
+(()=>{const w=document.getElementById('wait'),bad=[];let n=0,de=false,tried=false;try{de=JSON.parse(localStorage.getItem('crosstalk-settings')).lang==='de'}catch(e){}try{tried=!!sessionStorage.getItem('ct-again')}catch(e){tried=true}
+addEventListener('error',x=>{const t=x.target;if(t&&t.src)bad.push(t.src.split('/').pop().split('?')[0]);else if(x.message)bad.push(x.message+(x.lineno?' ('+x.lineno+')':''))},true);
+const c=setInterval(()=>{if(!w.isConnected||w.dataset.told){clearInterval(c);try{sessionStorage.removeItem('ct-again')}catch(e){}return}if(++n<(bad.length?3:12))return;clearInterval(c);
+if(!tried&&top===self){try{sessionStorage.setItem('ct-again','1');return location.replace(location.pathname+'?again='+Date.now())}catch(e){}}
+const got=new Set(performance.getEntriesByType('resource').map(q=>q.name)),q=[...document.scripts].filter(q=>q.src&&!got.has(q.src)).map(q=>q.src.split('/').pop().split('?')[0]);
+const why=bad.length?bad.slice(0,2).join(', '):q.length?q[0]:window.THREE?'start':'three.min.js',b=document.createElement('button');b.textContent=de?'Neu laden':'Reload';b.onclick=()=>{try{sessionStorage.removeItem('ct-again')}catch(e){}location.reload()};
+const d=document.createElement('div');d.append(de?'Der Raum konnte nicht starten. Dein Spielstand ist sicher.':'The room could not start. Your save is safe.',document.createElement('br'),Object.assign(document.createElement('small'),{textContent:(de?'Hängt bei: ':'Stuck at: ')+why}),document.createElement('br'),b);b.style.marginTop='14px';w.replaceChildren(d)},1000)})();
+</script>
 <div class="hud" id="cash"><b id="money">$0</b><span id="rate"></span></div>
 <div class="hud" id="tools"><button id="bookB" aria-label="Blend book"><svg class="i" viewBox="0 0 24 24"><path d="M4 7c8 0 8 10 16 10M4 17c8 0 8-10 16-10"/></svg><span class="t">Blends</span><b id="bookN"></b></button><button id="menuB" aria-expanded="false" aria-controls="menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><button id="topB" aria-label="Leaderboard"><svg class="i" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v4M8 20h8"/></svg></button></div>
 <span class="hud" id="fps" style="right:16px;top:66px;color:var(--mint);font-size:14px" hidden></span>
@@ -2423,7 +2433,7 @@ const start=d=>{let o=d&&d.v&&d.run===RUN?d:null; // raising RUN and KEY starts 
  if(raw&&o?.v>SAVEV){locked=true;news=L('This room was saved by a newer version of the game. Reload the page to get it. Nothing is saved until then.')}
  else if(raw){const ok=!!clean(o);if(!ok||P.seen!==VER)try{localStorage.setItem(ok?BACKUP():KEY+'-broken',raw)}catch(e){}}
  if(!locked&&P.seen!==VER){if(raw&&P.seen)news=L('Updated to version {0}. The menu shows what is new.',VER);P.seen=VER;keep()}
- try{if(!T||!T.OrbitControls)throw 0;draw=world()}catch(e){console.error(e);const w=$('wait');if(w)w.textContent=L('The 3D room could not start. This needs a browser with WebGL and an internet connection.');return}
+ try{if(!T||!T.OrbitControls)throw 0;draw=world()}catch(e){console.error(e);const w=$('wait');if(w)w.dataset.told=1,w.textContent=L('The 3D room could not start. This needs a browser with WebGL and an internet connection.');return}
  solve();apply();if(refund){noteT=10;note=L('Cables and ports are scarcer now. What no longer fits was unplugged and you got ${0} back.',f(refund))}else if(S.last)away(Date.now()-S.last);if(news){note=note&&noteT>0&&!locked?news+' '+note:news;noteT=locked?1e9:10}hud();requestAnimationFrame(frame);if(SITE)watch()};
 // the website looks for a newer version now and then, and offers it instead of reloading by itself
 const watch=()=>{const look=async()=>{if(document.hidden)return;try{const v=(await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v;if(newer(v,VER)){$('upd').dataset.v=v;$('upd').textContent=L('Version {0} is ready. Click to update.',v);$('upd').hidden=false}}catch(e){}};look();setInterval(look,3e5);document.addEventListener('visibilitychange',look);if(location.search.startsWith('?v='))history.replaceState(null,'',location.pathname)};

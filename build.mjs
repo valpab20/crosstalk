@@ -20,6 +20,7 @@ swap('/*SITE*/false/*END*/', String(!single));
 rmSync(at(out), {recursive: true, force: true}); mkdirSync(at(out));
 if (!single) {
   page = page.replaceAll('https://cdn.jsdelivr.net/npm/three@0.147.0/', 'vendor/three/')
+    .replace(/(<script src="vendor\/[^"]+\.js)"/g, `$1?v=${now.v}"`) // a new version never waits for an old copy
     .replace(/<link[^>]*fonts\.googleapis[^>]*>/, '<link rel="stylesheet" href="vendor/fonts/fonts.css">')
     .replace(/<meta name="claude:search"[^>]*>\n?/, '')
     .replace('<title>Crosstalk prototype</title>', `<title>Crosstalk</title>
