@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.4.5",
+    "at": "2026-12-23T23:58Z",
+    "en": [
+      "Speech bubbles now scale with the screen, so they are much smaller on phones",
+      "Hints, blend messages and the stats bar are more compact on phones too"
+    ],
+    "de": [
+      "Sprechblasen passen sich jetzt der Bildschirmgröße an und sind auf dem Handy viel kleiner",
+      "Auch Hinweise, Mix-Meldungen und die Statusleiste sind auf dem Handy kompakter"
+    ]
+  },
+  {
     "v": "0.4.4",
     "at": "2026-12-23T23:53Z",
     "en": [
