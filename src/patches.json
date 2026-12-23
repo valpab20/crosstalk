@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.3.8",
+    "at": "2026-12-23T23:08Z",
+    "en": [
+      "Fixed the static in the music and sounds: both are now prepared in the background and only played back",
+      "Sound fades out and in when you leave and come back, instead of cutting off"
+    ],
+    "de": [
+      "Das Rauschen in Musik und Sounds ist behoben: Beides wird jetzt im Hintergrund vorbereitet und nur noch abgespielt",
+      "Der Sound blendet aus und ein, wenn du gehst und wiederkommst, statt abzubrechen"
+    ]
+  },
+  {
     "v": "0.3.7",
     "at": "2026-12-23T22:51Z",
     "en": [
