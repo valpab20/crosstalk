@@ -1,5 +1,19 @@
 [
   {
+    "v": "0.4.7",
+    "at": "2026-12-24T00:50Z",
+    "en": [
+      "The start now shows what it is doing instead of only \"Setting up the room\"",
+      "If the browser is not using the graphics card, the game switches to lighter graphics and tells you",
+      "The menu shows under Graphics how long the last start took"
+    ],
+    "de": [
+      "Der Start zeigt jetzt, was gerade passiert, statt nur \"Das Zimmer wird eingerichtet\"",
+      "Nutzt der Browser die Grafikkarte nicht, wechselt das Spiel zu leichterer Grafik und sagt dir Bescheid",
+      "Im Menü unter Grafik steht, wie lange der letzte Start gedauert hat"
+    ]
+  },
+  {
     "v": "0.4.6",
     "at": "2026-12-24T00:08Z",
     "en": [

@@ -73,9 +73,9 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline
 <button id="upd" hidden></button><main id="stage" aria-label="A 3D room full of gadgets and cables"><p id="wait">Setting up the room…</p>
 <script>
 // if the room does not start: try once more by itself, then say why instead of waiting forever
-(()=>{const w=document.getElementById('wait'),bad=[];let n=0,de=false,tried=false;try{de=JSON.parse(localStorage.getItem('crosstalk-settings')).lang==='de'}catch(e){}try{tried=!!sessionStorage.getItem('ct-again')}catch(e){tried=true}
-addEventListener('error',x=>{const t=x.target;if(t&&t.src)bad.push(t.src.split('/').pop().split('?')[0]);else if(x.message)bad.push(x.message+(x.lineno?' ('+x.lineno+')':''))},true);
-const c=setInterval(()=>{if(!w.isConnected||w.dataset.told){clearInterval(c);try{sessionStorage.removeItem('ct-again')}catch(e){}return}if(++n<(bad.length?3:12))return;clearInterval(c);
+(()=>{const w=document.getElementById('wait'),bad=[];let n=0,seen='',de=false,tried=false;try{de=JSON.parse(localStorage.getItem('crosstalk-settings')).lang==='de'}catch(e){}try{tried=!!sessionStorage.getItem('ct-again')}catch(e){tried=true}
+addEventListener('error',x=>{const t=x.target;if(t&&t.src)bad.push(t.src.split('/').pop().split('?')[0]);else if(x.message&&!/ResizeObserver/.test(x.message)&&String(x.filename).startsWith(location.origin))bad.push(x.message+(x.lineno?' ('+x.lineno+')':''))},true);
+const c=setInterval(()=>{if(!w.isConnected||w.dataset.told){clearInterval(c);try{sessionStorage.removeItem('ct-again')}catch(e){}return}const now=w.textContent+performance.getEntriesByType('resource').length;if(now!==seen){seen=now;n=0}if(++n<(bad.length?4:20))return;clearInterval(c);
 if(!tried&&top===self){try{sessionStorage.setItem('ct-again','1');return location.replace(location.pathname+'?again='+Date.now())}catch(e){}}
 const got=new Set(performance.getEntriesByType('resource').map(q=>q.name)),q=[...document.scripts].filter(q=>q.src&&!got.has(q.src)).map(q=>q.src.split('/').pop().split('?')[0]);
 const why=bad.length?bad.slice(0,2).join(', '):q.length?q[0]:window.THREE?'start':'three.min.js',b=document.createElement('button');b.textContent=de?'Neu laden':'Reload';b.onclick=()=>{try{sessionStorage.removeItem('ct-again')}catch(e){}location.reload()};
@@ -784,7 +784,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Not available here":"Hier nicht verfügbar",
 "Exit":"Zurück",
 "A 3D bedroom full of gadgets and cables":"Ein 3D-Zimmer voller Gadgets und Kabel",
-"Setting up the room…":"Das Zimmer wird eingerichtet…",
+"Setting up the room…":"Das Zimmer wird eingerichtet…","Building the room…":"Das Zimmer wird gebaut…","Waking up the graphics card…":"Die Grafikkarte wird geweckt…","Last start":"Letzter Start","Files {0}, room {1}, first picture {2}":"Dateien {0}, Zimmer {1}, erstes Bild {2}","Your browser is not using the graphics card, so the room runs slowly. Turn on hardware acceleration in the browser settings.":"Dein Browser nutzt die Grafikkarte nicht, deshalb läuft das Zimmer langsam. Schalte in den Browser-Einstellungen die Hardwarebeschleunigung ein.",
 "The 3D room could not start. This needs a browser with WebGL and an internet connection.":"Das 3D-Zimmer konnte nicht starten. Dafür brauchst du einen Browser mit WebGL und eine Internetverbindung.",
 "Modem":"Modem",
 "Computer":"Computer",
@@ -1599,7 +1599,7 @@ $('lvl').onclick=()=>{const i=gsel;if(i>=0)upgrade(i)};let SHOW=0;
 const PAGES={
  Sound:[['range','vol','Volume',[0,100,5,'%']],['check','fx','Sound effects','Blips for signals, blends and purchases'],['h','Packet sound'],['seg','sig',[['keys','Soft keys'],['drops','Water drops'],['box','Music box'],['wood','Wooden taps'],['pad','Warm pad'],['old','Old blips']]],['range','sigVol','Packet volume',[0,100,5,'%']],['h','Background'],['range','music','Music',[0,100,5,'%']],['range','hum','Room hum',[0,100,5,'%']]],
  View:[['h','Camera'],['acts',[['Default','cam:home'],['Top','cam:top'],['Front','cam:front'],['Corner','cam:corner'],['Zoom in','zoom:.8'],['Zoom out','zoom:1.25']]],['check','auto','Slow auto-turn','The room rotates by itself'],['range','fov','Field of view',[20,70,1,'°']],['h','Mouse and touch'],['range','turn','Turn and pan speed',[20,250,10,'%']],['range','zoom','Zoom speed',[20,250,10,'%']],['check','leftTurn','Turn with the left button','Off: left drag moves, right drag turns. On: the other way round.'],['check','invT','Invert turning'],['check','invZ','Invert zoom']],
- Graphics:[['h','Quality'],['seg','quality',[['low','Low'],['mid','Medium'],['high','High']]],['range','bright','Room brightness',[50,200,10,'%']],['check','glow','Signal glow','Neon bloom and light around signals. Needs medium or high quality.'],['h','On screen'],['check','nums','Income pop-ups','Shows +$ when a signal arrives'],['h','How chatty are the gadgets?'],['seg','talk',[['off','Silent'],['some','Now and then'],['lots','Nonstop']]],['check','knobs','Bend handles','The white dots on cables. You can still bend without them.'],['check','calm','Reduce motion','Stops idle movement and camera drift'],['check','fps','Frame rate']],
+ Graphics:[['h','Quality'],['seg','quality',[['low','Low'],['mid','Medium'],['high','High']]],['range','bright','Room brightness',[50,200,10,'%']],['check','glow','Signal glow','Neon bloom and light around signals. Needs medium or high quality.'],['h','On screen'],['check','nums','Income pop-ups','Shows +$ when a signal arrives'],['h','How chatty are the gadgets?'],['seg','talk',[['off','Silent'],['some','Now and then'],['lots','Nonstop']]],['check','knobs','Bend handles','The white dots on cables. You can still bend without them.'],['check','calm','Reduce motion','Stops idle movement and camera drift'],['check','fps','Frame rate'],['h','Last start'],['info']],
  Game:[['h','Language / Sprache'],['seg','lang',[['en','English'],['de','Deutsch']]],['h','Gameplay'],['check','hints','Hints','Tips at the bottom of the room'],['check','pause','Pause while the menu is open'],['h','Large numbers'],['seg','fmt',[['short','12.3M'],['sci','1.23e7'],['full','12,300,000']]],['h','Preview gadget forms'],['acts',[['Mine','show:0'],['Form II','show:1'],['Form III','show:2'],['Form IV','show:3']]],['h','Your save'],['save']],
  Versions:[],
  Controls:[['keys',[['Drag a gadget','Plug a cable into another gadget'],['Tap a gadget','Push out extra signals'],['Drag a cable','Bend it'],['Point at a gadget','See what it earns'],['Point at a cable','See what it earns and unplug it'],['Right-click a cable','Unplug it'],['Ctrl+Z','Put the last cable back'],['Drag empty space','Move around, also WASD (one finger on touch)'],['Right-drag','Turn the room (two fingers on touch)'],['Scroll, pinch','Zoom'],['T','Open or close the skill tree (right-click also closes it)'],['1, 2','Buy a cable or the next gadget'],['3 to 9','Upgrade a gadget'],['R','Reset the view'],['C','Cat View: follow the cat and drive it with WASD'],['J, K, L','Previous song, pause, skip'],['P, O','Open the playlist, turn shuffle on or off'],['B','Blend book'],['M','Mute'],['Esc, or click outside','Close what is open']]]]};
@@ -1611,7 +1611,7 @@ const when=t=>{const d=new Date(t),l=de()?'de-AT':'en-GB';return d.toLocaleDateS
 const news=()=>`<div id="news">${PATCHES.map(p=>`<h3>Version ${p.v}<small>${when(p.at)}</small></h3><ul>${(p[P.lang]||p.en).map(t=>`<li>${safe(t)}</li>`).join('')}</ul>`).join('')}</div>`;
 function page(){put('ver',L('Version {0}, patch notes',VER));$('tabs').innerHTML=Object.keys(PAGES).map(t=>`<button role="tab" id="tab-${t}" data-t="${t}" aria-selected="${t===tab}">${L(t)}</button>`).join('');
  $('page').innerHTML=tab==='Versions'?news():PAGES[tab].map(([k,id,label,o])=>{
-  if(k==='h')return`<h3>${L(id)}</h3>`;if(k==='acts')return`<div class="seg">${btns(id,'act')}</div>`;
+  if(k==='h')return`<h3>${L(id)}</h3>`;if(k==='info'){const q=x=>dec((x/1000).toFixed(1))+' s';return`<p>${L('Files {0}, room {1}, first picture {2}',q(steps.files),q(steps.room),q(steps.first))}<br>${safe(steps.gpu||'?')}</p>`}if(k==='acts')return`<div class="seg">${btns(id,'act')}</div>`;
   if(k==='seg')return`<div class="seg" data-seg="${id}">${label.map(([v,n])=>`<button data-v="${v}" aria-pressed="${P[id]===v}">${id==='fmt'?dec(n):L(n)}</button>`).join('')}</div>`;
   if(k==='keys')return`<dl>${id.map(([a,b])=>`<dt>${L(a)}</dt><dd>${L(b)}</dd>`).join('')}</dl>`;
   if(k==='save')return`<p>${L('Copy this code to move your room to another browser, or paste one here and load it.')}</p><textarea id="code" aria-label="${L('Save code')}" spellcheck="false"></textarea><div class="seg"><button data-act="copy">${L('Copy my save')}</button><button data-act="load">${L('Load code')}</button></div>${hasBackup()?`<div class="seg"><button data-act="restore">${L('Bring back the save from before the last update')}</button></div>`:''}<p id="codeMsg" role="status"></p><div class="seg"><button data-act="wipe">${L('Start over')}</button></div>`;
@@ -1635,7 +1635,7 @@ $('page').onchange=e=>{if(e.target.dataset.s==='vol')snd(500,900,.12);if(e.targe
 let sure=0;const hasBackup=()=>{try{return!!localStorage.getItem(BACKUP())}catch(e){return false}};const wipe=()=>{S=fresh();SHOW=0;begin()};
 function begin(){setPlace();view.enter();view.calm();pulses=[];sel=gsel=-1;gone.length=0;dirty=true;view.devs();view.props();view.stage();solve();shop(true);save()}
 $('page').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.closest('[data-seg]'),a=b.dataset.act;
- if(g){P[g.dataset.seg]=b.dataset.v;for(const x of g.children)x.setAttribute('aria-pressed',x===b);if(g.dataset.seg==='sig')taste();if(g.dataset.seg==='lang'){relabel();fullText();view.hush();noteT=foundT=0;page();$('page').querySelector(`[data-seg=lang] [data-v=${P.lang}]`).focus()}apply();keep()}
+ if(g){P[g.dataset.seg]=b.dataset.v;for(const x of g.children)x.setAttribute('aria-pressed',x===b);if(g.dataset.seg==='sig')taste();if(g.dataset.seg==='quality')picked=true;if(g.dataset.seg==='lang'){relabel();fullText();view.hush();noteT=foundT=0;page();$('page').querySelector(`[data-seg=lang] [data-v=${P.lang}]`).focus()}apply();keep()}
  else if(a?.startsWith('cam:'))view.look(a.slice(4));else if(a?.startsWith('zoom:'))view.zoom(+a.slice(5));
  else if(a?.startsWith('show:')){SHOW=+a.slice(5);view.devs();view.stage(true)}else if(a==='copy'){const t=$('code');t.value=btoa(JSON.stringify(S));t.select();const ok=()=>put('codeMsg',L('Copied.')),no=()=>put('codeMsg',L('Select the code above and copy it.'));try{navigator.clipboard.writeText(t.value).then(ok,no)}catch(x){no()}}
  else if(a==='restore'){let o=null;try{o=clean(JSON.parse(localStorage.getItem(BACKUP())))}catch(x){}if(o){S=o;begin()}put('codeMsg',L(o?'Loaded.':'That backup can’t be read.'))}
@@ -1706,8 +1706,12 @@ let foundT=0;
 let view={cables(){},devs(){},props(){},paid(){},found(){},apply(){},look(){},cat(){},zoom(){},talk(){},stage(){},untag(){},evolved(){},enter(){},pull(f){f()},bump(){},say(){},hush(){},calm(){},rush(){}};
 
 // ================= 3D ROOM =================
+// without a graphics card the browser draws everything itself: keep it light unless the player picks a quality
+let soft=false,picked=false;const Q=()=>soft&&!picked?'low':P.quality;
 function world(){
- const stage=$('stage'),R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;stage.prepend(R.domElement);$('wait').remove();
+ const stage=$('stage'),R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;stage.prepend(R.domElement);
+ try{const g=R.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');steps.gpu=String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER))}catch(e){}soft=/swiftshader|llvmpipe|basic render|software/i.test(steps.gpu);
+ 
  const el=R.domElement,sc=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.3,140),PI=Math.PI;
  const sky=new T.HemisphereLight('#b9b4ff','#4a2f6a',.5);sc.add(sky);const sun=new T.DirectionalLight('#a9baff',.5);sun.position.set(5,14,10);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-15,right:15,top:14,bottom:-14,near:1,far:42});sun.shadow.bias=-.0005;sun.shadow.normalBias=.03;sc.add(sun);
 
@@ -2146,7 +2150,7 @@ function world(){
  const dolly=k=>{if(cv.on)return catZoom(k);const p=goal?goal.p:cam.position,t=goal?goal.t:ctl.target,d=p.clone().sub(t);d.setLength(Math.max(ctl.minDistance,Math.min(ctl.maxDistance,d.length()*k)));goal={p:d.add(t),t:t.clone()}};
  el.addEventListener('pointerdown',()=>goal=null);el.addEventListener('wheel',()=>goal=null,{passive:true});
  let q0='';const setup=()=>{ctl.enableDamping=!still;ctl.autoRotate=P.auto;ctl.rotateSpeed=P.turn/100*(P.invT?-1:1);ctl.panSpeed=P.turn/100;ctl.mouseButtons={LEFT:P.leftTurn?T.MOUSE.ROTATE:T.MOUSE.PAN,MIDDLE:T.MOUSE.DOLLY,RIGHT:P.leftTurn?T.MOUSE.PAN:T.MOUSE.ROTATE};ctl.touches={ONE:P.leftTurn?T.TOUCH.ROTATE:T.TOUCH.PAN,TWO:P.leftTurn?T.TOUCH.DOLLY_PAN:T.TOUCH.DOLLY_ROTATE};ctl.zoomSpeed=.9*P.zoom/100*(P.invZ?-1:1);cam.fov=P.fov;cam.updateProjectionMatrix();sky.intensity=.5*P.bright/100;sun.intensity=.5*P.bright/100;for(const m of MATS)if(m.envMapIntensity)m.envMapIntensity=(m.metalness>.5?1:.55)*P.bright/100;
-  if(q0!==P.quality){q0=P.quality;R.setPixelRatio(Math.min(devicePixelRatio||1,{low:.8,mid:1.25,high:2}[q0]));sun.castShadow=q0!=='low';sun.shadow.mapSize.setScalar(q0==='high'?2048:1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}fit()}};
+  if(q0!==Q()){q0=Q();R.setPixelRatio(Math.min(devicePixelRatio||1,(soft?{low:.5,mid:.8,high:1}:{low:.8,mid:1.25,high:2})[q0]));sun.castShadow=q0!=='low';sun.shadow.mapSize.setScalar(q0==='high'?2048:1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}fit()}};
  const keys={};addEventListener('keydown',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing(e))keys[e.key.toLowerCase()]=1;});addEventListener('keyup',e=>delete keys[e.key.toLowerCase()]);addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
  // bloom, so the lights actually glow
  let comp=null,bloom=null;try{const rtg=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4});comp=new T.EffectComposer(R,rtg);comp.addPass(new T.RenderPass(sc,cam));bloom=new T.UnrealBloomPass(new T.Vector2(4,4),.5,.5,.8);comp.addPass(bloom)}catch(e){comp=null;console.warn(e)}
@@ -2419,7 +2423,7 @@ const r0=i=>{const v=Math.sin(i*127.1+3.7)*43758.5;return v-Math.floor(v)};
   // one moving screen per frame
   if(screens.length&&!still)for(let k=0;k<screens.length;k++){const q=screens[scI=(scI+1)%screens.length];if(seen(q.m)){q.go(clock);break}}
   if(!suck)catDrive(dt);if(cv.on)catCam(dt);if(!still){dust.rotation.y=Math.sin(clock*.05)*.12;dust.position.y=Math.sin(clock*.2)*.2}
-  dust.visible=P.quality!=='low';cat.b=Math.max(0,cat.b-dt*1.6);ct.position.y=.24+Math.abs(Math.sin(cat.b*PI*2))*.22;{const c=still?0:clock;cat.h.rotation.y=Math.sin(c*.55)*.7;cat.h.rotation.z=Math.sin(c*.9)*.08;cat.tail.forEach((t,i)=>{const k=i/21,w=Math.sin(c*1.8-k*3.6)*.16*k;t.position.set(w+.4*k*k,.18+k*k*.75,-.42-Math.sin(k*2.4)*.3)})}
+  dust.visible=Q()!=='low';cat.b=Math.max(0,cat.b-dt*1.6);ct.position.y=.24+Math.abs(Math.sin(cat.b*PI*2))*.22;{const c=still?0:clock;cat.h.rotation.y=Math.sin(c*.55)*.7;cat.h.rotation.z=Math.sin(c*.9)*.08;cat.tail.forEach((t,i)=>{const k=i/21,w=Math.sin(c*1.8-k*3.6)*.16*k;t.position.set(w+.4*k*k,.18+k*k*.75,-.42-Math.sin(k*2.4)*.3)})}
   if(!here0)bl.rotation.z-=dt*(still?0:6+FAN()*2);
   const hot=cross.length>COOL();
   cross.forEach((x,i)=>{x.z=Math.max(0,(x.z||0)-dt*3);const k=knots[i];if(k){k.rotation.y+=dt*2;k.scale.setScalar(x.off?.55:1+x.z*1.1);if(x.off)k.material=glow(Math.sin(clock*31+i*7)>.75?'#fff3c0':'#2a3a44');k.position.y=(x.Y||.46)+(still?0:Math.sin(clock*3+i)*.04)+x.z*.15}});
@@ -2430,7 +2434,7 @@ const r0=i=>{const v=Math.sin(i*127.1+3.7)*43758.5;return v-Math.floor(v)};
   {const carry=act?.k==='plug'&&act.mv&&stock()>0;devs.forEach(d=>{const k=carry&&!still?1+.35*(.5+.5*Math.sin(clock*8)):1;for(const q of d.pnl)q.l.scale.set(1,q.free?k*(carry?1.35:1):1,1);})}
   {const g=$('gtag'),on=!act&&over>=0&&own(over)&&cab.hidden;if(g.hidden===on)g.hidden=!on;if(on){const D=DEV[over],W=stage.clientWidth,H=stage.clientHeight;put('gtA',`$${f(gRate(over))}/s`);put('gtB',L('lv{0}, next ${1}',S.gl[over],f(gCost(over))));v.set(D.x,headY(over),D.z).project(cam);g.style.visibility=v.z>1||cv.drag?'hidden':'';const w=g.offsetWidth/2+6;g.style.setProperty('--c',D.c);g.style.transform=`translate(${Math.max(w,Math.min(W-w,(v.x+1)/2*W))}px,${Math.max(120,Math.min(H-90,(1-v.y)/2*H))}px) translate(-50%,-100%)`}}
   drawBubs(dt);
-  if(comp&&P.glow&&P.quality!=='low')comp.render();else R.render(sc,cam)}}
+  if(comp&&P.glow&&Q()!=='low')comp.render();else R.render(sc,cam)}}
 
 // ================= LOOP =================
 let fpsN=0,fpsT=0,draw=null,prev=0,acc=0,tick=0;
@@ -2440,20 +2444,27 @@ let awayV=0,awayT=0;function away(ms){seenAt=Date.now();if(ms<5e3||locked||pulli
  put('backP',L('Kevin kept everything running at {0}% for {1}.',Math.round(100*AWAY()),t)+(ms/1000>AWAYMAX?' '+L('He stops after 10 hours.'):''));e.hidden=false}
 const backShut=()=>{$('back').hidden=true};$('backX').onclick=backShut;addEventListener('pointerdown',e=>{if(!$('back').hidden&&!e.target.closest?.('#back'))backShut()},true);
 function frame(now){{const g=Date.now()-seenAt;if(g>=5e3)away(g);else seenAt=Date.now()}const dt=Math.min(.25,(now-prev)/1000||0);prev=now;acc+=dt;const idle=P.pause&&!$('menu').hidden;while(acc>=1/60){if(!idle)step(1/60);acc-=1/60}if(P.fps&&(fpsN++,(fpsT+=dt)>.5)){put('fps',Math.round(fpsN/fpsT)+' fps');fpsN=fpsT=0}if(draw&&$('tree').hidden)draw(dt);noteT-=dt;if((foundT-=dt)<0)$('found').hidden=true;if((tick+=dt)>.1){tick=0;hud()}requestAnimationFrame(frame)}
-const start=d=>{let o=d&&d.v&&d.run===RUN?d:null; // raising RUN and KEY starts everyone on a fresh save
- let raw=null,news='';try{raw=localStorage.getItem(KEY);if(!o&&raw)o=JSON.parse(raw)}catch(e){}adopt(o);
+const steps={files:performance.now(),room:0,first:0,gpu:''},step1=t=>{const w=$('wait');if(w)w.textContent=L(t)};
+// lets the browser show the text before the next heavy step
+const soon=f=>{let done=false;const g=()=>{if(!done){done=true;f()}};requestAnimationFrame(()=>setTimeout(g,0));setTimeout(g,150)};
+hold=true; // nothing is saved before the save has been read
+const start=d=>{step1('Building the room…');soon(()=>start1(d))};
+const start1=d=>{let o=d&&d.v&&d.run===RUN?d:null; // raising RUN and KEY starts everyone on a fresh save
+ let raw=null,news='';try{raw=localStorage.getItem(KEY);if(!o&&raw)o=JSON.parse(raw)}catch(e){}adopt(o);hold=false;const t0=performance.now();
  // a save from a newer version, or one that cannot be read, is never overwritten without a copy
  if(raw&&o?.v>SAVEV){locked=true;news=L('This room was saved by a newer version of the game. Reload the page to get it. Nothing is saved until then.')}
  else if(raw){const ok=!!clean(o);if(!ok||P.seen!==VER)try{localStorage.setItem(ok?BACKUP():KEY+'-broken',raw)}catch(e){}}
  if(!locked&&P.seen!==VER){if(raw&&P.seen)news=L('Updated to version {0}. The menu shows what is new.',VER);P.seen=VER;keep()}
  try{if(!T||!T.OrbitControls)throw 0;draw=world()}catch(e){console.error(e);const w=$('wait');if(w)w.dataset.told=1,w.textContent=L('The 3D room could not start. This needs a browser with WebGL and an internet connection.');return}
- solve();apply();if(refund){noteT=10;note=L('Cables and ports are scarcer now. What no longer fits was unplugged and you got ${0} back.',f(refund))}else if(S.last)away(Date.now()-S.last);if(news){note=note&&noteT>0&&!locked?news+' '+note:news;noteT=locked?1e9:10}hud();requestAnimationFrame(frame);if(SITE)watch()};
+ solve();apply();if(refund){noteT=10;note=L('Cables and ports are scarcer now. What no longer fits was unplugged and you got ${0} back.',f(refund))}else if(S.last)away(Date.now()-S.last);if(news){note=note&&noteT>0&&!locked?news+' '+note:news;noteT=locked?1e9:10}hud();steps.room=performance.now()-t0;step1('Waking up the graphics card…');
+ soon(()=>{const t1=performance.now(),first=n=>{prev=n;frame(n);try{const g=window.crosstalk.gl.getContext();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4))}catch(e){}steps.first=performance.now()-t1;$('wait')?.remove();if(soft&&noteT<1e8){note=L('Your browser is not using the graphics card, so the room runs slowly. Turn on hardware acceleration in the browser settings.');noteT=20}};
+  requestAnimationFrame(first)});if(SITE)watch()};
 // the website looks for a newer version now and then, and offers it instead of reloading by itself
 const watch=()=>{const look=async()=>{if(document.hidden)return;try{const v=(await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v;if(newer(v,VER)){$('upd').dataset.v=v;$('upd').textContent=L('Version {0} is ready. Click to update.',v);$('upd').hidden=false}}catch(e){}};look();setInterval(look,3e5);document.addEventListener('visibilitychange',look);if(location.search.startsWith('?v='))history.replaceState(null,'',location.pathname)};
 $('upd').onclick=()=>{save();location.replace(location.pathname+'?v='+encodeURIComponent($('upd').dataset.v))};
 setInterval(save,3000);addEventListener('pagehide',save);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-window.crosstalk={baked,music,snd,blip,get master(){return master},SONGS,pl,piece,songLen,posNow,skip,pause,seek,SPRINT,away,AWAY,get noteT(){return noteT},get view(){return view},PL,PERK,knotOf,perks3,doPull,pullCard,board,clean,CS,VS,get pulling(){return pulling},SIG,mkBus,note:tone,P,get ac(){return ac},get sigAt(){return sigAt},noDE,FORMS,MK,ORDER,formCost,upgrade,undo,own,get S(){return S},get cross(){return cross},get rt(){return rt},gRate,DEV,TREE,step,solve,connect,unplug,bend,buyCable,buyDev,buySkill,level,gCost,cCost,skCost,skOpen,skMax,form,plugsOf,rate,stock,used,COOL,K,GAD,MIX,tree,mark(){dirty=true}};
+window.crosstalk={steps,baked,music,snd,blip,get master(){return master},SONGS,pl,piece,songLen,posNow,skip,pause,seek,SPRINT,away,AWAY,get noteT(){return noteT},get view(){return view},PL,PERK,knotOf,perks3,doPull,pullCard,board,clean,CS,VS,get pulling(){return pulling},SIG,mkBus,note:tone,P,get ac(){return ac},get sigAt(){return sigAt},noDE,FORMS,MK,ORDER,formCost,upgrade,undo,own,get S(){return S},get cross(){return cross},get rt(){return rt},gRate,DEV,TREE,step,solve,connect,unplug,bend,buyCable,buyDev,buySkill,level,gCost,cCost,skCost,skOpen,skMax,form,plugsOf,rate,stock,used,COOL,K,GAD,MIX,tree,mark(){dirty=true}};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
