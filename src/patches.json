@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.4.8",
+    "at": "2026-12-24T00:54Z",
+    "en": [
+      "The game now keeps a copy of itself in your browser. After the first visit it also starts when the connection hangs"
+    ],
+    "de": [
+      "Das Spiel behält jetzt eine Kopie von sich im Browser. Nach dem ersten Besuch startet es auch, wenn die Verbindung hängt"
+    ]
+  },
+  {
     "v": "0.4.7",
     "at": "2026-12-24T00:50Z",
     "en": [
