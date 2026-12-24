@@ -1,5 +1,23 @@
 [
   {
+    "v": "0.6.2",
+    "at": "2026-12-24T03:10Z",
+    "en": [
+      "Crossings need room now: the closer they sit together, the less each one pays. Crowded ones turn small and grey",
+      "Overheating hurts: with more crossings than you can cool, income goes down",
+      "Every signal and crossing is worth a bit more to make up for it",
+      "Knots from The Big Pull count well-spaced crossings",
+      "Packets and crossings are smaller"
+    ],
+    "de": [
+      "Kreuzungen brauchen jetzt Platz: Je enger sie zusammenliegen, desto weniger bringt jede. Zu enge werden klein und grau",
+      "Überhitzen tut weh: Mit mehr Kreuzungen, als du kühlen kannst, sinken die Einnahmen",
+      "Dafür ist jedes Signal und jede Kreuzung etwas mehr wert",
+      "Knoten aus The Big Pull zählen Kreuzungen mit genug Platz",
+      "Pakete und Kreuzungen sind kleiner"
+    ]
+  },
+  {
     "v": "0.6.1",
     "at": "2026-12-24T02:55Z",
     "en": [
