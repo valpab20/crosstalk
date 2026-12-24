@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.5.7",
+    "at": "2026-12-24T02:30Z",
+    "en": [
+      "\"Blends\" are translated in the German version now"
+    ],
+    "de": [
+      "Aus \"Blends\" werden auf Deutsch \"Mixe\""
+    ]
+  },
+  {
     "v": "0.5.6",
     "at": "2026-12-24T02:27Z",
     "en": [
@@ -18,7 +28,7 @@
       "The loose cable no longer hangs into the room while you collect blends. The big plug only comes down once all of them are found"
     ],
     "de": [
-      "Das lose Kabel hängt nicht mehr im Raum, während du Blends sammelst. Der große Stecker kommt erst herunter, wenn alle gefunden sind"
+      "Das lose Kabel hängt nicht mehr im Raum, während du Mixe sammelst. Der große Stecker kommt erst herunter, wenn alle gefunden sind"
     ]
   },
   {
@@ -43,7 +53,7 @@
       "Drag the big plug down into it to start The Big Pull"
     ],
     "de": [
-      "Sind alle Blends gefunden, öffnet sich in der Mitte des Bodens eine Steckdose",
+      "Sind alle Mixe gefunden, öffnet sich in der Mitte des Bodens eine Steckdose",
       "Zieh den großen Stecker hinein, um The Big Pull zu starten"
     ]
   },
@@ -56,7 +66,7 @@
     ],
     "de": [
       "Die Werkstatt zeigt jetzt, wie nah der nächste Raum ist, mit Hinweisen darauf, was dort wartet",
-      "Das lose Kabelende senkt sich Stück für Stück in den Raum, während du Blends findest"
+      "Das lose Kabelende senkt sich Stück für Stück in den Raum, während du Mixe findest"
     ]
   },
   {
@@ -308,7 +318,7 @@
     ],
     "de": [
       "Der Admin der Bestenliste kann jetzt den Fortschritt der Spieler sehen, Geld schicken und Zimmer zurücksetzen",
-      "Die Bestenliste sendet auch deine Blends und dein aktuelles Geld, damit der Admin sieht, wie weit du bist"
+      "Die Bestenliste sendet auch deine Mixe und dein aktuelles Geld, damit der Admin sieht, wie weit du bist"
     ]
   },
   {
@@ -323,9 +333,9 @@
       "All versions are now listed in the menu"
     ],
     "de": [
-      "The Big Pull: Finde alle Blends, zieh dann das ganze Zimmer in einen kleinen Knoten und fang woanders neu an",
+      "The Big Pull: Finde alle Mixe, zieh dann das ganze Zimmer in einen kleinen Knoten und fang woanders neu an",
       "Zwei neue Orte: die Raumstation, in der Kabel treiben, und das Tiefseelabor, in dem eine Strömung sie schiebt",
-      "16 neue Gadgets mit je drei Entwicklungen und 56 neue Blends",
+      "16 neue Gadgets mit je drei Entwicklungen und 56 neue Mixe",
       "Jeder Knoten bringt dauerhaft mehr Einnahmen und einen Perk deiner Wahl",
       "Bestenliste mit Usernames, sortiert nach allem Geld, das du je verdient hast (Pokal-Knopf)",
       "Alle Versionen stehen jetzt im Menü"
