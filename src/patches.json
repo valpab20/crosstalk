@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.5.5",
+    "at": "2026-12-24T02:23Z",
+    "en": [
+      "The loose cable no longer hangs into the room while you collect blends. The big plug only comes down once all of them are found"
+    ],
+    "de": [
+      "Das lose Kabel hängt nicht mehr im Raum, während du Blends sammelst. Der große Stecker kommt erst herunter, wenn alle gefunden sind"
+    ]
+  },
+  {
     "v": "0.5.4",
     "at": "2026-12-24T02:10Z",
     "en": [
