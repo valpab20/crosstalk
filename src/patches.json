@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.5.0",
+    "at": "2026-12-24T01:01Z",
+    "en": [
+      "New players get a short tutorial: the first cable, then the workshop, the skill tree and the menus",
+      "You can watch it again in the menu under Game"
+    ],
+    "de": [
+      "Neue Spieler bekommen ein kurzes Tutorial: das erste Kabel, dann Werkstatt, Skilltree und Menüs",
+      "Im Menü unter Spiel kannst du es noch einmal ansehen"
+    ]
+  },
+  {
     "v": "0.4.8",
     "at": "2026-12-24T00:54Z",
     "en": [
