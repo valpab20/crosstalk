@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.5.2",
+    "at": "2026-12-24T01:32Z",
+    "en": [
+      "The workshop now shows how close you are to the next room, with clues about what is waiting there",
+      "The loose cable end sinks into the room bit by bit as you find blends"
+    ],
+    "de": [
+      "Die Werkstatt zeigt jetzt, wie nah der nächste Raum ist, mit Hinweisen darauf, was dort wartet",
+      "Das lose Kabelende senkt sich Stück für Stück in den Raum, während du Blends findest"
+    ]
+  },
+  {
     "v": "0.5.1",
     "at": "2026-12-24T01:28Z",
     "en": [
