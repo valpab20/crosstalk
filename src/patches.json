@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.5.1",
+    "at": "2026-12-24T01:28Z",
+    "en": [
+      "Removed the preview of gadget forms from the menu"
+    ],
+    "de": [
+      "Die Vorschau der Gadget-Formen ist aus dem Menü entfernt"
+    ]
+  },
+  {
     "v": "0.5.0",
     "at": "2026-12-24T01:01Z",
     "en": [
