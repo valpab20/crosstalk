@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.5.3",
+    "at": "2026-12-24T01:38Z",
+    "en": [
+      "When all blends are found, a socket opens in the middle of the floor",
+      "Drag the big plug down into it to start The Big Pull"
+    ],
+    "de": [
+      "Sind alle Blends gefunden, öffnet sich in der Mitte des Bodens eine Steckdose",
+      "Zieh den großen Stecker hinein, um The Big Pull zu starten"
+    ]
+  },
+  {
     "v": "0.5.2",
     "at": "2026-12-24T01:32Z",
     "en": [

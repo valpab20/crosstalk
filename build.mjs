@@ -19,6 +19,8 @@ let page = read(at('src/index.html'), 'utf8');
 const swap = (from, to) => { if (page.split(from).length !== 2) stop('marker not found: ' + from); page = page.split(from).join(to) };
 swap('/*PATCHES*/[]/*END*/', JSON.stringify(patches).replace(/</g, '\\u003c'));
 swap('/*SITE*/false/*END*/', String(!single));
+// a typing mistake or a name used twice would leave every player with a room that never starts
+for (const [, code] of page.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new Function(code) } catch (e) { stop('the game code is broken: ' + e.message) }
 rmSync(at(out), {recursive: true, force: true}); mkdirSync(at(out));
 if (!single) {
   page = page.replaceAll('https://cdn.jsdelivr.net/npm/three@0.147.0/', 'vendor/three/')
