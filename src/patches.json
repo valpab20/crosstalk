@@ -1,5 +1,19 @@
 [
   {
+    "v": "0.7.0",
+    "at": "2026-12-24T03:30Z",
+    "en": [
+      "The next room now asks for five things: all blends, every gadget at level 25, the whole skill tree, no overheating, and the money for the big plug",
+      "The workshop shows them as a checklist. The hatch opens once the plug is bought",
+      "The last gadget of each room is much cheaper to upgrade, and the most expensive skill costs half"
+    ],
+    "de": [
+      "Der nächste Raum verlangt jetzt fünf Dinge: alle Mixe, jedes Gadget auf Level 25, den ganzen Skilltree, keine Überhitzung und das Geld für den großen Stecker",
+      "Die Werkstatt zeigt sie als Checkliste. Die Luke öffnet sich, sobald der Stecker gekauft ist",
+      "Das letzte Gadget jedes Raums lässt sich viel günstiger aufwerten, und der teuerste Skill kostet die Hälfte"
+    ]
+  },
+  {
     "v": "0.6.2",
     "at": "2026-12-24T03:10Z",
     "en": [
