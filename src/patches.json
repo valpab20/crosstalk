@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.4.6",
+    "at": "2026-12-24T00:08Z",
+    "en": [
+      "Phones held sideways now show the workshop next to the room",
+      "Crossings cooled, speed and cables left moved to the top left, next to your money"
+    ],
+    "de": [
+      "Hältst du das Handy quer, steht die Werkstatt jetzt neben dem Raum",
+      "Gekühlte Kreuzungen, Tempo und übrige Kabel stehen jetzt oben links neben deinem Geld"
+    ]
+  },
+  {
     "v": "0.4.5",
     "at": "2026-12-23T23:58Z",
     "en": [
