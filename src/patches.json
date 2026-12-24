@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.6.1",
+    "at": "2026-12-24T02:55Z",
+    "en": [
+      "All gadgets earn at least 50% more, and every level adds more than before",
+      "Upgrades get expensive more slowly, and the last gadget of each room costs less than half"
+    ],
+    "de": [
+      "Alle Gadgets verdienen mindestens 50% mehr, und jedes Level bringt mehr als vorher",
+      "Upgrades werden langsamer teuer, und das letzte Gadget jedes Raums kostet weniger als die Hälfte"
+    ]
+  },
+  {
     "v": "0.6.0",
     "at": "2026-12-24T02:49Z",
     "en": [

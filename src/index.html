@@ -1173,7 +1173,7 @@ const DEV=[
  {n:'Toaster',c:'#ff5747',v:5,x:2.4,z:-6.85,r:0,cost:120,q:'Zero to toast in 2.1 seconds',say:['VROOM','bread is a file format','I run HOT','who wants crumbs']},
  {n:'Game console',c:'#9b6bff',v:14,x:6.5,z:-6.9,r:0,cost:8000,q:'Blow on it first',say:['one more level','blow on me','it was lag, I swear','player 2?']},
  {n:'Fridge',c:'#3fd0b6',v:40,x:9.35,z:-2.6,r:-Math.PI/2,cost:600000,q:'Judges you at 2 a.m.',say:['close the door.','that was MY yoghurt','I keep secrets fresh','brrrandwidth']},
- {n:'Fish tank',c:'#ff9a2e',v:300,x:-9.3,z:3.9,r:Math.PI/2,cost:12000000000,q:'The fish run the DNS',say:['blub.','we resolved it','blub blub (urgent)','the castle has root']},
+ {n:'Fish tank',c:'#ff9a2e',v:300,x:-9.3,z:3.9,r:Math.PI/2,cost:5000000000,q:'The fish run the DNS',say:['blub.','we resolved it','blub blub (urgent)','the castle has root']},
  {n:'Arcade',c:'#ff7ab8',v:110,x:9.3,z:3.4,r:-Math.PI/2,cost:80000000,q:'Accepts coins, cables and souls',say:['INSERT CABLE','HI SCORE: not you','pew pew','continue? 9… 8…']},
  {n:'Server rack',c:'#a6ff4d',x:-1.6,z:-7.1,r:0,q:'Grows with every upgrade',say:['i am fine','please do not touch the duck','the hamster unionised','uptime: yes','who unplugged port 7'],get v(){return (1+ranks())*(K('pot')?2:1)}}];
 const devCost=()=>DEV[ORDER[S.devs]].cost*CS();
@@ -1259,8 +1259,8 @@ for(const p of[1,2]){const d=PL[p].dev;PL[p].dev=[d[0],d[1],d[2],d[3],d[6],d[4],
 const setPlace=()=>{const p=PL[PLACE()];PL[0].hints=PL[0].hints||[...HINTS];p.dev.forEach((d,i)=>{DEV[i].n=d.n;DEV[i].say=d.say});p.forms.forEach((a,i)=>FORMS[i]=a);Object.assign(MIX,p.mix);p.hints.forEach((h,i)=>HINTS[i]=h);made=''};
 
 const GBASE=[15,30,150,4000,180000,1200000000,12000000,300];
-const form=i=>formOf(S.gl[i]),val=i=>VS()*DEV[i].v*1.13**S.gl[i]*(K('stick')?2.5:2)**form(i);
-const lvCost=(i,l)=>Math.round(CS()*GBASE[i]*1.6**l*(1-.1*K('duck'))*.9**PK('cheap')),gCost=i=>lvCost(i,S.gl[i]);
+const form=i=>formOf(S.gl[i]),val=i=>VS()*1.5*DEV[i].v*1.155**S.gl[i]*(K('stick')?2.5:2)**form(i);
+const lvCost=(i,l)=>Math.round(CS()*GBASE[i]*1.55**l*(1-.1*K('duck'))*.9**PK('cheap')),gCost=i=>lvCost(i,S.gl[i]);
 // the price of every level still missing until the next form; 0 once a gadget has its final form
 const formCost=i=>{const to=FORM[form(i)];let c=0;if(to)for(let l=S.gl[i];l<to;l++)c+=lvCost(i,l);return c};
 const planCost=i=>P.qty==='form'&&formCost(i)||gCost(i);
