@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.6.0",
+    "at": "2026-12-24T02:49Z",
+    "en": [
+      "Blends are much simpler: connect two gadgets with a cable once, and their blend counts. Crossing cables is no longer needed for that",
+      "Crossings still pay extra. Pairs you have already connected count right away"
+    ],
+    "de": [
+      "Mixe sind viel einfacher: Verbinde zwei Gadgets einmal mit einem Kabel, dann zählt ihr Mix. Kabel dafür zu kreuzen ist nicht mehr nötig",
+      "Kreuzungen bringen weiterhin extra Geld. Paare, die du schon verbunden hast, zählen sofort"
+    ]
+  },
+  {
     "v": "0.5.8",
     "at": "2026-12-24T02:32Z",
     "en": [
