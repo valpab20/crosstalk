@@ -36,7 +36,7 @@ if (!single) {
   write(at(out + 'version.json'), JSON.stringify({v: now.v}));
   write(at(out + '.nojekyll'), '');
   const files = [...page.matchAll(/<script src="(vendor[^"]+)"/g)].map(m => '/' + m[1]), fonts = [...read(at('vendor/fonts/fonts.css'), 'utf8').matchAll(/url\(["']?([^"')]+)/g)].map(m => '/vendor/fonts/' + m[1].replace(/^\.\//, '')).filter(f => !/-ext-/.test(f));
-  const sw = read(at('src/sw.js'), 'utf8').split('/*FILES*/[]/*END*/'); if (sw.length !== 2 || files.length < 9) stop('sw.js needs the list of files');
+  const sw = read(at('src/sw.js'), 'utf8').split('/*FILES*/[]/*END*/'); if (sw.length !== 2 || files.length < 2) stop('sw.js needs the list of files');
   write(at(out + 'sw.js'), sw.join(JSON.stringify([...files, '/vendor/fonts/fonts.css', ...fonts])));
 }
 write(at(out + 'index.html'), page);

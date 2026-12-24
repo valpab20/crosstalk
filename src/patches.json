@@ -1,5 +1,19 @@
 [
   {
+    "v": "0.5.4",
+    "at": "2026-12-24T02:10Z",
+    "en": [
+      "Every signal now shows its own money, right at the socket it enters. Before, many labels came late or were left out",
+      "Removed every glow: the neon blur in the room, the halos around signals, light cones and glowing text",
+      "The room starts faster, because it needs seven files fewer"
+    ],
+    "de": [
+      "Jedes Signal zeigt jetzt sein eigenes Geld, direkt an der Buchse, in die es geht. Vorher kamen viele Anzeigen zu spät oder fehlten",
+      "Jedes Leuchten ist weg: der Neon-Schein im Raum, die Lichthöfe um Signale, Lichtkegel und leuchtende Schrift",
+      "Der Raum startet schneller, weil sieben Dateien weniger geladen werden"
+    ]
+  },
+  {
     "v": "0.5.3",
     "at": "2026-12-24T01:38Z",
     "en": [
