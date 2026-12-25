@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.7.1",
+    "at": "2026-12-25T18:49Z",
+    "en": [
+      "Every crossing shows what it pays: x2 with enough room, x0.5 when it is crowded and grey",
+      "You can turn the labels off in the menu under Graphics"
+    ],
+    "de": [
+      "Jede Kreuzung zeigt, was sie bringt: x2 mit genug Platz, x0,5 wenn es zu eng und sie grau ist",
+      "Im Menü unter Grafik kannst du die Anzeige ausschalten"
+    ]
+  },
+  {
     "v": "0.7.0",
     "at": "2026-12-24T03:30Z",
     "en": [
