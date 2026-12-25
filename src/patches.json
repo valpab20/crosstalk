@@ -1,5 +1,25 @@
 [
   {
+    "v": "0.9.0",
+    "at": "2026-12-25T21:26Z",
+    "en": [
+      "New calculation: a signal starts with the value of both gadgets on its cable",
+      "Every x2 crossing now really doubles the signal, every x0.5 halves it. Which cable it crosses no longer matters",
+      "Crossings that shorted out in the deep-sea lab say x1, they change nothing",
+      "Frayed sleeves and Bare copper now make every gadget worth 10% more per level, the perk Leaky by nature 20%",
+      "Kindred spirits: signals pay 50% more when both gadgets have the same form",
+      "You earn much more, so later prices are higher too"
+    ],
+    "de": [
+      "Neue Berechnung: Ein Signal startet mit dem Wert beider Gadgets an seinem Kabel",
+      "Jede x2-Kreuzung verdoppelt das Signal jetzt wirklich, jede mit x0,5 halbiert es. Welches Kabel gekreuzt wird, ist egal",
+      "Kreuzungen mit Kurzschluss im Tiefseelabor zeigen x1, sie ändern nichts",
+      "Die beiden Leak-Skills machen jetzt jedes Gadget pro Stufe 10% mehr wert, der Leak-Vorteil 20%",
+      "Der Skill für gleiche Kabel gibt jetzt 50% mehr, wenn beide Gadgets die gleiche Form haben",
+      "Du verdienst viel mehr, deshalb sind spätere Preise auch höher"
+    ]
+  },
+  {
     "v": "0.8.4",
     "at": "2026-12-25T21:15Z",
     "en": [
