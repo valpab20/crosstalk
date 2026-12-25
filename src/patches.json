@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.8.1",
+    "at": "2026-12-25T19:07Z",
+    "en": [
+      "The labels on crossings have no black outline anymore",
+      "They pop together with the crossing when a signal travels through"
+    ],
+    "de": [
+      "Die Anzeige an Kreuzungen hat keinen schwarzen Rand mehr",
+      "Sie hüpft zusammen mit der Kreuzung, wenn ein Signal durchläuft"
+    ]
+  },
+  {
     "v": "0.8.0",
     "at": "2026-12-25T18:59Z",
     "en": [
