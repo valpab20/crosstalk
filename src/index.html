@@ -1336,7 +1336,7 @@ function solve(){dirty=false;const was=cross;rt=S.cables.map((c,i)=>{const p=spl
  for(let i=0;i<rt.length;i++)for(let j=i+1;j<rt.length;j++){const a=rt[i],b=rt[j];if(a.box[0]>b.box[1]||b.box[0]>a.box[1]||a.box[2]>b.box[3]||b.box[2]>a.box[3])continue;const here=[],ca=S.cables[i],cb=S.cables[j],shared=[ca.a,ca.b].filter(d=>d===cb.a||d===cb.b).map(port);
   for(let m=0;m<N;m++){const p=a.p[m],q=a.p[m+1],dx=q[0]-p[0],dz=q[1]-p[1];for(let n=0;n<N;n++){const r=b.p[n],s=b.p[n+1],ex=s[0]-r[0],ez=s[1]-r[1],D=dx*ez-dz*ex;if(!D)continue;const gx=r[0]-p[0],gz=r[1]-p[1],t=(gx*ez-gz*ex)/D,u=(gx*dz-gz*dx)/D;
    if(t>=0&&t<1&&u>=0&&u<1){const X=p[0]+dx*t,Z=p[1]+dz*t;if(shared.some(o=>Math.hypot(o[0]-X,o[1]-Z)<.5)||here.some(o=>Math.hypot(o.X-X,o.Z-Z)<.4))continue;const k={i,j,ti:(m+t)/N,tj:(n+u)/N,X,Z,ta:ca.a,tb:cb.a};here.push(k);cross.push(k)}}}}
- if(PLACE()){for(const k of cross){const o=was.find(q=>q.i===k.i&&q.j===k.j&&Math.hypot(q.X-k.X,q.Z-k.Z)<.6);if(o)k.z=o.z}}shorts();
+ if(PLACE()){for(const k of cross){const o=was.find(q=>q.i===k.i&&q.j===k.j&&Math.hypot(q.X-k.X,q.Z-k.Z)<.6);if(o){k.z=o.z;k.lo=o.lo}}}shorts();
  // a crossing with room pays x2. With three or more others right next to it, it pays x0.5, a quarter of that. `airy` counts them in x2 crossings
  airy=0;for(const k of cross){let n=0;for(const o of cross)if(o!==k&&!o.off&&Math.hypot(o.X-k.X,o.Z-k.Z)<ROOMY)n++;k.w=n<3?1:.25;if(!k.off)airy+=k.w}
  for(const k of cross)if(!k.off){rt[k.i].x.push([k.ti,k,k.tb]);rt[k.j].x.push([k.tj,k,k.ta])}
@@ -2136,8 +2136,13 @@ function world(){
  const xCv=document.createElement('canvas'),xC=xCv.getContext('2d');xCv.id='xCv';R.domElement.after(xCv);let xEmpty=true;
  const xDraw=()=>{const on=P.mults&&cross.length&&!suck&&!pulling;if(!on&&xEmpty)return;const w=stage.clientWidth,h=stage.clientHeight,q=Math.min(2,devicePixelRatio||1),W=Math.round(w*q),H=Math.round(h*q);if(xCv.width!==W||xCv.height!==H){xCv.width=W;xCv.height=H}
   xC.setTransform(q,0,0,q,0,0);xC.clearRect(0,0,w,h);xEmpty=!on;if(!on)return;const z=Math.round(22*Math.max(.78,Math.min(1.1,U))),used=[];xC.font=z+'px VT323,monospace';xC.textAlign='center';xC.textBaseline='middle';xC.lineJoin='round';xC.lineWidth=3.5;xC.strokeStyle='#07050f';
-  // good ones above their crossing, grey ones below it, so a pile shows both. Round 0 gives every pile one x0.5 for sure
-  for(const round of[0,1,2])cross.forEach(x=>{const g=!x.off&&x.w>=CROWD;if(g!==(round===1))return;v.set(x.X,(x.Y||.46)+.2,x.Z).project(cam);if(v.z>1)return;const X=(v.x+1)/2*w,Y=(1-v.y)/2*h+(g?-z*.55:z*1.05);if(round?used.some(o=>Math.abs(o[0]-X)<z*(g&&o[2]?1:1.5)&&Math.abs(o[1]-Y)<z*.7):used.some(o=>Math.hypot(o[0]-X,o[1]-Y)<z*4))return;used.push([X,Y,g]);const t=x.off?'0':g?'2':dec('0.5'),k=1+(x.z||0)*.7;xC.setTransform(q*k,0,0,q*k,X*q,Y*q);xC.strokeText('x'+t,0,0);xC.fillStyle=g?DEV[x.tb].c:'#a9a9b2';xC.fillText('x'+t,0,0);xC.setTransform(q,0,0,q,0,0)})};
+  // labels that would overlap are stacked: x2 upwards, grey ones downwards. Only far out in a big pile the rest stays hidden
+  const all=[];for(const x of cross){v.set(x.X,(x.Y||.46)+.2,x.Z).project(cam);if(v.z>1)continue;const g=!x.off&&x.w>=CROWD;all.push({x,g,X:(v.x+1)/2*w,Y:(1-v.y)/2*h+(g?-z*.55:z*1.05),r:z*(g||x.off?.5:.85)})}
+  const side={true:all.filter(o=>o.g).sort((a,b)=>b.Y-a.Y),false:all.filter(o=>!o.g).sort((a,b)=>a.Y-b.Y)};
+  const put=(o,far)=>{let y=o.Y;const dir=o.g?-1:1;for(let n=0;n<40;n++){const hit=used.find(u=>Math.abs(u.X-o.X)<u.r+o.r&&Math.abs(u.y-y)<z*.78);if(!hit){o.y=y;used.push(o);return}y=hit.y+dir*z*.8;if(Math.abs(y-o.Y)>far)return}};
+  for(const o of side.false)if(!used.some(u=>Math.hypot(u.X-o.X,u.Y-o.Y)<z*4))put(o,z);
+  for(const o of side.true)put(o,z*7);for(const o of side.false)if(!used.includes(o))put(o,z*2.5);
+  for(const{x,g,X,Y,y}of used){x.lo=x.lo===undefined?y-Y:x.lo+(y-Y-x.lo)*.3;const t=x.off?'0':g?'2':dec('0.5'),k=1+(x.z||0)*.7;xC.setTransform(q*k,0,0,q*k,X*q,(Y+x.lo)*q);xC.strokeText('x'+t,0,0);xC.fillStyle=g?DEV[x.tb].c:'#a9a9b2';xC.fillText('x'+t,0,0)}xC.setTransform(q,0,0,q,0,0)};
  const knots=[];const KG=new T.OctahedronGeometry(.15,0);
  const ball=new T.SphereGeometry(.13,16,12),pm=[],handles=[];
  const whiteH=toon('#fffefa');

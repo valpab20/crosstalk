@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.8.4",
+    "at": "2026-12-25T21:15Z",
+    "en": [
+      "Labels of crossings that are close together are stacked now, so each one can be seen"
+    ],
+    "de": [
+      "Die Anzeigen von Kreuzungen, die nah beieinander liegen, stapeln sich jetzt, damit man jede sieht"
+    ]
+  },
+  {
     "v": "0.8.3",
     "at": "2026-12-25T19:23Z",
     "en": [
