@@ -1,5 +1,29 @@
 [
   {
+    "v": "0.8.0",
+    "at": "2026-12-25T18:59Z",
+    "en": [
+      "You no longer need to click for money: clicking a gadget does nothing now, you only drag cables from it",
+      "Signals leave faster from the start, and three skills raise the signals per second",
+      "The skill Heavy thumb is now Extra hands: more signals per second for every cable",
+      "Every skill that had 3 levels now has 4",
+      "The cat collects her tax by herself, once a minute",
+      "Now and then a golden surprise lies on the floor. It waits until you click it",
+      "The labels on crossings have the colors of the two cables",
+      "Later gadget upgrades cost a bit more, so a room still takes about as long"
+    ],
+    "de": [
+      "Du musst nicht mehr für Geld klicken: Ein Klick auf ein Gadget macht nichts mehr, du ziehst nur noch Kabel heraus",
+      "Signale starten von Anfang an schneller, und drei Skills erhöhen die Signale pro Sekunde",
+      "Der bisherige Skill für angetippte Signale heißt jetzt Extra Hände: mehr Signale pro Sekunde für jedes Kabel",
+      "Jeder Skill mit 3 Stufen hat jetzt 4",
+      "Die Katze sammelt ihre Steuer von selbst ein, einmal pro Minute",
+      "Ab und zu liegt eine goldene Überraschung auf dem Boden. Sie wartet, bis du sie anklickst",
+      "Die Anzeige an Kreuzungen hat die Farben der beiden Kabel",
+      "Spätere Gadget-Upgrades kosten etwas mehr, damit ein Raum etwa gleich lang dauert"
+    ]
+  },
+  {
     "v": "0.7.1",
     "at": "2026-12-25T18:49Z",
     "en": [

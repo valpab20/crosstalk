@@ -273,7 +273,7 @@ aside{background:radial-gradient(circle at 9px 11px,#05030c 0 3.4px,#0000 4px) 0
 const $=i=>document.getElementById(i),T=window.THREE;
 let still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ================= SETTINGS (kept apart from the save) =================
-const DEF={vol:70,fx:true,hum:0,auto:false,fov:36,turn:100,zoom:100,invT:false,leftTurn:false,invZ:false,quality:innerWidth<700?'mid':'high',bright:100,nums:true,mults:true,talk:'some',knobs:true,way:innerWidth>=900,calm:still,fps:false,hints:true,pause:false,fmt:'short',qty:'one',lang:'en',sig:'keys',sigVol:60,music:50,musWas:50,song:0,shuf:false,hold:false,mute:false,tut:0,seen:'',user:'',uid:'',adm:0};
+const DEF={vol:70,fx:true,hum:0,auto:false,fov:36,turn:100,zoom:100,invT:false,leftTurn:false,invZ:false,quality:innerWidth<700?'mid':'high',bright:100,nums:true,mults:true,talk:'some',knobs:true,way:innerWidth>=900,calm:still,fps:false,hints:true,pause:false,fmt:'short',qty:'one',lang:'en',sig:'keys',sigVol:60,music:50,musWas:50,song:0,shuf:false,hold:false,mute:false,tut:0,surp:0,seen:'',user:'',uid:'',adm:0};
 let P={...DEF};try{const o=JSON.parse(localStorage.getItem('crosstalk-settings'))||{};for(const k in DEF)if(typeof o[k]===typeof DEF[k])P[k]=o[k];if(o.mute===undefined&&o.fx===false)P.fx=true;if(o.mute===undefined&&o.music===0)P.music=P.musWas||50}catch(e){}
 const keep=()=>{try{localStorage.setItem('crosstalk-settings',JSON.stringify(P))}catch(e){}};
 // ================= LANGUAGE =================
@@ -315,8 +315,8 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Gadget upgrades cost 10% less":"Gadget-Upgrades kosten 10% weniger",
 "Packed lunch":"Lunchpaket",
 "Start with a third gadget, 2 more cables and some money":"Starte mit einem dritten Gadget, 2 Kabeln mehr und etwas Geld",
-"Strong fingers":"Starke Finger",
-"Tapped signals pay 3× more on top":"Angetippte Signale bringen zusätzlich 3× mehr",
+"Lucky find":"Glücksfund",
+"Golden surprises pay twice as much":"Goldene Überraschungen bringen doppelt so viel",
 "Gold thread":"Goldfaden",
 "3% more of your signals are golden":"3% mehr deiner Signale sind golden",
 "Good nose":"Gute Nase",
@@ -778,7 +778,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Blends":"Mixe",
 "Blend book":"Mix-Buch",
 "Unplug":"Ausstecken",
-"Reset View":"Ansicht-Reset","Cat View":"Katzen-Ansicht","Crossing labels":"Kreuzungs-Anzeige","Shows what each crossing pays: x2 with room, x0.5 when crowded":"Zeigt, was jede Kreuzung bringt: x2 mit Platz, x0,5 wenn es zu eng ist","{0} blends to go.":"Noch {0} Mixe.","Find all blends":"Alle Mixe finden","All gadgets at level 25":"Alle Gadgets auf Level 25","Whole skill tree":"Ganzer Skilltree","No overheating":"Keine Überhitzung","No crossings":"Keine Kreuzung","Too hot":"Zu heiß","Cool":"Kühl","Buy the big plug":"Großen Stecker kaufen","Finish the other points first.":"Schließ zuerst die anderen Punkte ab.","Not enough money yet.":"Noch nicht genug Geld.","Everything is done. Buy the big plug in the workshop.":"Alles geschafft. Kauf den großen Stecker in der Werkstatt.","Everything is done. Save up for the big plug.":"Alles geschafft. Spar jetzt auf den großen Stecker.","The grey crossings are too crowded and only pay x0.5. Spread the cables out for x2.":"Die grauen Kreuzungen sind zu eng und bringen nur x0,5. Verteile die Kabel, dann gibt es x2.","Crowded crossings":"Zu enge Kreuzungen","I pressed a button. do not ask which one.":"ich habe einen Knopf gedrückt. frag nicht welchen.","you may pet me. twice. not three times.":"du darfst mich streicheln. zweimal. nicht dreimal.","I am not lost. I am patrolling.":"ich habe mich nicht verfahren. ich patrouilliere.","this vacuum has never vacuumed anything":"dieser Staubsauger hat noch nie etwas gesaugt","I chewed the red one. it was spicy.":"ich habe am roten gekaut. der war scharf.","have you tried turning me off? you cannot.":"schon versucht, mich auszuschalten? geht nicht.","I accept payment in tuna":"ich nehme auch Thunfisch als Bezahlung","my other car is a cardboard box":"mein Zweitwagen ist ein Karton","bug? I ate it.":"ein Bug? den habe ich gefressen.","I have nine lives and zero backups":"ich habe neun Leben und null Backups","404: patience not found":"404: Geduld nicht gefunden","that was not a purr. that was the motor.":"das war kein Schnurren. das war der Motor.","tidy cables are a dog thing":"ordentliche Kabel sind was für Hunde","I sat on enter. it is live now.":"ich saß auf Enter. es ist jetzt online.","the red dot is still out there":"der rote Punkt ist noch irgendwo da draußen","your chair is warm. it is mine now.":"dein Stuhl ist warm. er gehört jetzt mir.","I reviewed your code. I knocked it off the table.":"ich habe deinen Code geprüft. und vom Tisch geworfen.","beep beep. royalty coming through.":"tut tut. hier kommt die Königin.","I do not have a licence for this":"ich habe dafür keinen Führerschein","wake me when it is dinner. or now. dinner is now.":"weck mich zum Abendessen. also jetzt. jetzt ist Abendessen.","mouse? the wireless kind is disappointing.":"eine Maus? die kabellosen sind enttäuschend.","again. but behind the ear this time.":"noch mal. aber diesmal hinter dem Ohr.","I run this network. you just pay for it.":"ich leite dieses Netzwerk. du bezahlst es nur.","I saw nothing. I also did it.":"ich habe nichts gesehen. ich war es auch.","that is one tuna, exactly":"das macht genau einen Thunfisch","Drag the big plug down into the socket.":"Zieh den großen Stecker nach unten in die Steckdose.","The way is open. Drag the big plug down into the socket.":"Der Weg ist offen. Zieh den großen Stecker nach unten in die Steckdose.","Click!":"Klick!","Next room: ???":"Nächster Raum: ???","Next room: {0}":"Nächster Raum: {0}","You miss your old bed.":"Du vermisst dein altes Bett.","Someone left the light on at home.":"Zu Hause hat jemand das Licht angelassen.","Through the crack: a neon sign and a pizza box.":"Durch den Spalt: ein Neonschild und ein Pizzakarton.","Home again, but everything is bigger now.":"Wieder daheim, aber jetzt ist alles größer.","Something is tugging at your cables from above.":"Etwas zupft von oben an deinen Kabeln.","There is a radio hiss in the wires.":"In den Leitungen rauscht Funk.","Through the crack: stars. So many stars.":"Durch den Spalt: Sterne. So viele Sterne.","Nothing falls down there. Not even the cables.":"Dort fällt nichts herunter. Nicht einmal die Kabel.","Water is dripping out of the wires.":"Aus den Leitungen tropft Wasser.","Something hums, far below you.":"Weit unter dir brummt etwas.","A very large eye just looked through the crack.":"Ein sehr großes Auge hat gerade durch den Spalt geschaut.","It is dark, wet, and the current pulls on everything.":"Es ist dunkel und nass, und die Strömung zieht an allem.","Skip tutorial":"Tutorial überspringen","Next":"Weiter","Start playing":"Losspielen","Show the tutorial":"Tutorial zeigen","Connect two gadgets":"Verbinde zwei Gadgets","Put your finger on the {0} and drag to the {1}. That plugs in a cable.":"Leg den Finger auf: {0}. Zieh dann zu: {1}. So steckst du ein Kabel ein.","Hold the left mouse button on the {0} and drag to the {1}. That plugs in a cable.":"Halte die linke Maustaste gedrückt auf: {0}. Zieh dann zu: {1}. So steckst du ein Kabel ein.","It earns money":"Es verdient Geld","Signals now travel through the cable. Every one that arrives pays you.":"Jetzt laufen Signale durch das Kabel. Jedes, das ankommt, bringt dir Geld.","Buy more cables and new gadgets here once you can afford them. Let the cables cross: every crossing leaks data, and that pays extra.":"Hier kaufst du weitere Kabel und neue Gadgets, sobald du genug Geld hast. Lass die Kabel sich kreuzen: An jeder Kreuzung laufen Daten aus, und das bringt extra Geld.","Upgrade your gadgets here, so their signals are worth more. At level 5 they change their form.":"Hier wertest du deine Gadgets auf, damit ihre Signale mehr wert sind. Auf Level 5 ändern sie ihre Form.","This is where you improve the whole room: faster signals, more cooling, longer cables and more.":"Hier verbesserst du den ganzen Raum: schnellere Signale, mehr Kühlung, längere Kabel und mehr.","The rest":"Der Rest","Every pair of gadgets you connect once is a blend. Blends shows which ones you have. The menu has sound, graphics and language. The trophy opens the leaderboard.":"Jedes Paar Gadgets, das du einmal verbindest, ist ein Mix. Unter Mixe siehst du, welche du hast. Im Menü findest du Sound, Grafik und Sprache. Der Pokal öffnet die Bestenliste.","The admin took you off the leaderboard. You can join again with the trophy button.":"Der Admin hat dich aus der Bestenliste genommen. Mit dem Pokal-Knopf kannst du wieder mitmachen.","Cat View: follow the cat and drive it with WASD":"Katzen-Ansicht: der Katze folgen und sie mit WASD fahren","Previous song, pause, skip":"Voriger Song, Pause, Überspringen","Open the playlist, turn shuffle on or off":"Playlist öffnen, Shuffle an oder aus","Music":"Musik","Playlist":"Playlist","Close playlist":"Playlist schließen","In order":"Der Reihe nach","Shuffle":"Shuffle","Previous song":"Voriger Song","Skip song":"Song überspringen","Position in the song":"Stelle im Song","Turn sound on":"Ton an","Mute":"Stumm","Pause":"Pause","Play":"Abspielen","Drive with W A S D or the arrow keys. Drag to look around, scroll to zoom.":"Fahr mit W A S D oder den Pfeiltasten. Ziehen zum Umschauen, Scrollen zum Zoomen.","Drag to look around.":"Ziehen zum Umschauen.",
+"Reset View":"Ansicht-Reset","Cat View":"Katzen-Ansicht","Gold rush! For {0} seconds, every signal is golden and pays 10×.":"Goldrausch! {0} Sekunden lang ist jedes Signal golden und bringt 10×.","Lucky you! That is ${0} on top.":"Glück gehabt! Das sind ${0} extra.","Crossing labels":"Kreuzungs-Anzeige","Shows what each crossing pays: x2 with room, x0.5 when crowded":"Zeigt, was jede Kreuzung bringt: x2 mit Platz, x0,5 wenn es zu eng ist","{0} blends to go.":"Noch {0} Mixe.","Find all blends":"Alle Mixe finden","All gadgets at level 25":"Alle Gadgets auf Level 25","Whole skill tree":"Ganzer Skilltree","No overheating":"Keine Überhitzung","No crossings":"Keine Kreuzung","Too hot":"Zu heiß","Cool":"Kühl","Buy the big plug":"Großen Stecker kaufen","Finish the other points first.":"Schließ zuerst die anderen Punkte ab.","Not enough money yet.":"Noch nicht genug Geld.","Everything is done. Buy the big plug in the workshop.":"Alles geschafft. Kauf den großen Stecker in der Werkstatt.","Everything is done. Save up for the big plug.":"Alles geschafft. Spar jetzt auf den großen Stecker.","The grey crossings are too crowded and only pay x0.5. Spread the cables out for x2.":"Die grauen Kreuzungen sind zu eng und bringen nur x0,5. Verteile die Kabel, dann gibt es x2.","Crowded crossings":"Zu enge Kreuzungen","I pressed a button. do not ask which one.":"ich habe einen Knopf gedrückt. frag nicht welchen.","you may pet me. twice. not three times.":"du darfst mich streicheln. zweimal. nicht dreimal.","I am not lost. I am patrolling.":"ich habe mich nicht verfahren. ich patrouilliere.","this vacuum has never vacuumed anything":"dieser Staubsauger hat noch nie etwas gesaugt","I chewed the red one. it was spicy.":"ich habe am roten gekaut. der war scharf.","have you tried turning me off? you cannot.":"schon versucht, mich auszuschalten? geht nicht.","I accept payment in tuna":"ich nehme auch Thunfisch als Bezahlung","my other car is a cardboard box":"mein Zweitwagen ist ein Karton","bug? I ate it.":"ein Bug? den habe ich gefressen.","I have nine lives and zero backups":"ich habe neun Leben und null Backups","404: patience not found":"404: Geduld nicht gefunden","that was not a purr. that was the motor.":"das war kein Schnurren. das war der Motor.","tidy cables are a dog thing":"ordentliche Kabel sind was für Hunde","I sat on enter. it is live now.":"ich saß auf Enter. es ist jetzt online.","the red dot is still out there":"der rote Punkt ist noch irgendwo da draußen","your chair is warm. it is mine now.":"dein Stuhl ist warm. er gehört jetzt mir.","I reviewed your code. I knocked it off the table.":"ich habe deinen Code geprüft. und vom Tisch geworfen.","beep beep. royalty coming through.":"tut tut. hier kommt die Königin.","I do not have a licence for this":"ich habe dafür keinen Führerschein","wake me when it is dinner. or now. dinner is now.":"weck mich zum Abendessen. also jetzt. jetzt ist Abendessen.","mouse? the wireless kind is disappointing.":"eine Maus? die kabellosen sind enttäuschend.","again. but behind the ear this time.":"noch mal. aber diesmal hinter dem Ohr.","I run this network. you just pay for it.":"ich leite dieses Netzwerk. du bezahlst es nur.","I saw nothing. I also did it.":"ich habe nichts gesehen. ich war es auch.","that is one tuna, exactly":"das macht genau einen Thunfisch","Drag the big plug down into the socket.":"Zieh den großen Stecker nach unten in die Steckdose.","The way is open. Drag the big plug down into the socket.":"Der Weg ist offen. Zieh den großen Stecker nach unten in die Steckdose.","Click!":"Klick!","Next room: ???":"Nächster Raum: ???","Next room: {0}":"Nächster Raum: {0}","You miss your old bed.":"Du vermisst dein altes Bett.","Someone left the light on at home.":"Zu Hause hat jemand das Licht angelassen.","Through the crack: a neon sign and a pizza box.":"Durch den Spalt: ein Neonschild und ein Pizzakarton.","Home again, but everything is bigger now.":"Wieder daheim, aber jetzt ist alles größer.","Something is tugging at your cables from above.":"Etwas zupft von oben an deinen Kabeln.","There is a radio hiss in the wires.":"In den Leitungen rauscht Funk.","Through the crack: stars. So many stars.":"Durch den Spalt: Sterne. So viele Sterne.","Nothing falls down there. Not even the cables.":"Dort fällt nichts herunter. Nicht einmal die Kabel.","Water is dripping out of the wires.":"Aus den Leitungen tropft Wasser.","Something hums, far below you.":"Weit unter dir brummt etwas.","A very large eye just looked through the crack.":"Ein sehr großes Auge hat gerade durch den Spalt geschaut.","It is dark, wet, and the current pulls on everything.":"Es ist dunkel und nass, und die Strömung zieht an allem.","Skip tutorial":"Tutorial überspringen","Next":"Weiter","Start playing":"Losspielen","Show the tutorial":"Tutorial zeigen","Connect two gadgets":"Verbinde zwei Gadgets","Put your finger on the {0} and drag to the {1}. That plugs in a cable.":"Leg den Finger auf: {0}. Zieh dann zu: {1}. So steckst du ein Kabel ein.","Hold the left mouse button on the {0} and drag to the {1}. That plugs in a cable.":"Halte die linke Maustaste gedrückt auf: {0}. Zieh dann zu: {1}. So steckst du ein Kabel ein.","It earns money":"Es verdient Geld","Signals now travel through the cable. Every one that arrives pays you.":"Jetzt laufen Signale durch das Kabel. Jedes, das ankommt, bringt dir Geld.","Buy more cables and new gadgets here once you can afford them. Let the cables cross: every crossing leaks data, and that pays extra.":"Hier kaufst du weitere Kabel und neue Gadgets, sobald du genug Geld hast. Lass die Kabel sich kreuzen: An jeder Kreuzung laufen Daten aus, und das bringt extra Geld.","Upgrade your gadgets here, so their signals are worth more. At level 5 they change their form.":"Hier wertest du deine Gadgets auf, damit ihre Signale mehr wert sind. Auf Level 5 ändern sie ihre Form.","This is where you improve the whole room: faster signals, more cooling, longer cables and more.":"Hier verbesserst du den ganzen Raum: schnellere Signale, mehr Kühlung, längere Kabel und mehr.","The rest":"Der Rest","Every pair of gadgets you connect once is a blend. Blends shows which ones you have. The menu has sound, graphics and language. The trophy opens the leaderboard.":"Jedes Paar Gadgets, das du einmal verbindest, ist ein Mix. Unter Mixe siehst du, welche du hast. Im Menü findest du Sound, Grafik und Sprache. Der Pokal öffnet die Bestenliste.","The admin took you off the leaderboard. You can join again with the trophy button.":"Der Admin hat dich aus der Bestenliste genommen. Mit dem Pokal-Knopf kannst du wieder mitmachen.","Cat View: follow the cat and drive it with WASD":"Katzen-Ansicht: der Katze folgen und sie mit WASD fahren","Previous song, pause, skip":"Voriger Song, Pause, Überspringen","Open the playlist, turn shuffle on or off":"Playlist öffnen, Shuffle an oder aus","Music":"Musik","Playlist":"Playlist","Close playlist":"Playlist schließen","In order":"Der Reihe nach","Shuffle":"Shuffle","Previous song":"Voriger Song","Skip song":"Song überspringen","Position in the song":"Stelle im Song","Turn sound on":"Ton an","Mute":"Stumm","Pause":"Pause","Play":"Abspielen","Drive with W A S D or the arrow keys. Drag to look around, scroll to zoom.":"Fahr mit W A S D oder den Pfeiltasten. Ziehen zum Umschauen, Scrollen zum Zoomen.","Drag to look around.":"Ziehen zum Umschauen.",
 "Crossings cooled":"Gekühlte Kreuzungen",
 "Speed":"Tempo",
 "Cables left":"Kabel übrig",
@@ -870,7 +870,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Some signals are golden and pay 10×":"Manche Signale sind golden und bringen 10×",
 "Do not bite them.":"Bitte nicht reinbeißen.",
 "Overclock the overclock":"Overclock vom Overclock",
-"Signals leave even more often":"Signale starten noch öfter",
+"Every cable sends even more signals per second":"Jedes Kabel schickt noch mehr Signale pro Sekunde",
 "It smells like progress.":"Es riecht nach Fortschritt.",
 "Echo chamber":"Echokammer",
 "Some signals run a second time for free":"Manche Signale laufen gratis ein zweites Mal",
@@ -893,9 +893,9 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Acquired taste":"Geschmackssache",
 "Every blend you found adds more income":"Jeder gefundene Mix bringt mehr Einnahmen",
 "Notes of ozone and toast.":"Mit Noten von Ozon und Toast.",
-"Heavy thumb":"Schwerer Daumen",
-"Signals you send by tapping a gadget pay more":"Signale, die du durch Antippen losschickst, bringen mehr",
-"Percussive maintenance.":"Reparatur durch Draufhauen.",
+"Extra hands":"Extra Hände",
+"Every cable sends more signals per second":"Jedes Kabel schickt mehr Signale pro Sekunde",
+"Nobody asked whose hands.":"Niemand hat gefragt, wessen Hände.",
 "Gift wrap":"Geschenkpapier",
 "New blends pay out five times as much cash":"Neue Mixe zahlen fünfmal so viel Geld aus",
 "It is a cable. It is always a cable.":"Es ist ein Kabel. Es ist immer ein Kabel.",
@@ -927,7 +927,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "More income from everything":"Mehr Einnahmen von allem",
 "He has a name. It is Kevin.":"Er hat einen Namen. Er heißt Kevin.",
 "Cat tax":"Katzensteuer",
-"Tap the cat for 20 seconds of income, once a minute":"Tippe die Katze an und bekomme die Einnahmen von 20 Sekunden, einmal pro Minute",
+"The cat brings you 20 seconds of income by herself, once a minute":"Die Katze bringt dir von selbst die Einnahmen von 20 Sekunden, einmal pro Minute",
 "She set the rate herself.":"Den Steuersatz hat sie selbst festgelegt.",
 "Duck debugging":"Enten-Debugging",
 "Gadget upgrades get cheaper":"Gadget-Upgrades werden billiger",
@@ -953,7 +953,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Grand unified tangle":"Der große Kabelsalat",
 "All income is tripled":"Alle Einnahmen werden verdreifacht",
 "There was only ever one cable.":"Es gab immer nur ein einziges Kabel.",
-"Signals per minute":"Signale pro Minute",
+"Signals per second":"Signale pro Sekunde",
 "Golden signals":"Goldene Signale",
 "Free reruns":"Gratis-Wiederholungen",
 "Leak per crossing":"Leak pro Kreuzung",
@@ -961,7 +961,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Pay at 5+ crossings":"Ertrag ab 5 Kreuzungen",
 "Income per extra crossing":"Bonus pro Extra-Kreuzung",
 "Income per blend":"Bonus pro Mix",
-"Tapped signals pay":"Ertrag beim Antippen",
+"{0} per cable":"{0} pro Kabel",
 "Cash for a new blend":"Geld für neuen Mix",
 "Pay with two data kinds":"Ertrag bei zwei Datenarten",
 "Value per new form":"Wert pro neuer Form",
@@ -1011,7 +1011,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Extra ports":"Extra-Ports",
 "{0}%, pay 10×":"{0}%, bringen 10×",
 "Signals run again":"Signale laufen nochmal",
-"Tapped signals":"Angetippte Signale",
+"20 s of income a minute":"20 s Einnahmen pro Minute",
 "pay {0}×":"bringen {0}×",
 "5+ crossings":"Ab 5 Kreuzungen",
 "Two data kinds":"Zwei Datenarten",
@@ -1031,7 +1031,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "No spare cable to put back.":"Kein Kabel übrig, das du einstecken könntest.",
 "Its port is taken now. Free one up first.":"Der Port ist jetzt belegt. Mach erst einen frei.",
 "Drag from the modem to the computer to plug in a cable.":"Ziehe vom Modem zum Computer, um ein Kabel einzustecken.",
-"Tap a gadget to push extra signals out of it.":"Tippe ein Gadget an, um extra Signale loszuschicken.",
+"Your first cable is earning. In a moment you can buy another one.":"Dein erstes Kabel verdient schon Geld. Gleich kannst du noch eins kaufen.",
 "Buy another cable.":"Kaufe noch ein Kabel.",
 "Now run the new cable from the computer back to the modem.":"Verlege das neue Kabel jetzt vom Computer zurück zum Modem.",
 "Grab a cable and pull it across the other one. Tangles pay!":"Schnapp dir ein Kabel und zieh es über das andere. Kabelsalat bringt Geld!",
@@ -1121,8 +1121,8 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Erase this room? Press again":"Zimmer löschen? Nochmal drücken",
 "Drag a gadget":"Gadget ziehen",
 "Plug a cable into another gadget":"Kabel in ein anderes Gadget stecken",
-"Tap a gadget":"Gadget antippen",
-"Push out extra signals":"Extra Signale losschicken",
+"Click something golden":"Etwas Goldenes anklicken",
+"Pick up a surprise":"Eine Überraschung einsammeln",
 "Drag a cable":"Kabel ziehen",
 "Bend it":"Biegen",
 "Point at a gadget":"Auf ein Gadget zeigen",
@@ -1154,7 +1154,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Close what is open":"Schließen, was offen ist",
 "Sound on":"Sound an",
 "Sound off":"Sound aus",
-"This is where the signal lands. Tap the gadget it comes from.":"Hier kommt das Signal an. Tippe das Gadget an, von dem es kommt.",
+"Something golden is lying on the floor. Click it whenever you like, it waits for you.":"Da liegt etwas Goldenes auf dem Boden. Klick es an, wann du willst, es wartet auf dich.",
 "Drag from here to another gadget to plug in a cable: {0}.":"Ziehe von hier zu einem anderen Gadget, um ein Kabel einzustecken: {0}."};
 const de=()=>P.lang==='de',noDE=new Set();
 for(const k of['Language / Sprache','English','Deutsch','Gameplay'])DE[k]=k;
@@ -1187,29 +1187,29 @@ const NMIX=Object.keys(MIX).length,ROOM={x:9.5,z:7.3};
 const pct=n=>Math.round(n*100)+'%';
 const TREE=[
  ['core',0,0,[],'The rack','rack',1,0,1,()=>'Everything starts here','It hums when you are near.'],
- ['sp1',0,-1.45,['core'],'Overclock','bolt',3,25,3.6,()=>'Signals leave more often','Warranty: no.'],
- ['gold',0,-2.75,['sp1'],'Golden packets','star',3,27000,6.3,()=>'Some signals are golden and pay 10×','Do not bite them.'],
- ['sp2',-1.1,-3.85,['gold'],'Overclock the overclock','bolt',5,250000,4.32,()=>'Signals leave even more often','It smells like progress.'],
- ['echo',1.1,-3.85,['gold'],'Echo chamber','loop',3,2600000,7.2,()=>'Some signals run a second time for free','again for free'],
- ['lk1',1.8,-.75,['core'],'Frayed sleeves','leak',3,24,3.78,()=>'Crossings leak more data, so they pay more','The mouse did it.'],
+ ['sp1',0,-1.45,['core'],'Overclock','bolt',4,25,3.6,()=>'Every cable sends more signals per second','Warranty: no.'],
+ ['gold',0,-2.75,['sp1'],'Golden packets','star',4,27000,6.3,()=>'Some signals are golden and pay 10×','Do not bite them.'],
+ ['sp2',-1.1,-3.85,['gold'],'Overclock the overclock','bolt',5,250000,4.32,()=>'Every cable sends even more signals per second','It smells like progress.'],
+ ['echo',1.1,-3.85,['gold'],'Echo chamber','loop',4,2600000,7.2,()=>'Some signals run a second time for free','again for free'],
+ ['lk1',1.8,-.75,['core'],'Frayed sleeves','leak',4,24,3.78,()=>'Crossings leak more data, so they pay more','The mouse did it.'],
  ['kin',2.5,-2.05,['lk1'],'Kindred spirits','twins',1,110000,1,()=>'Cables of the same kind leak three times as much into each other','Family is complicated.'],
  ['lk2',3.15,-.75,['lk1'],'Bare copper','leak',5,170000,4.32,()=>'Crossings leak even more data','Lick to test. Do not lick.'],
  ['res',3.85,-2.05,['kin','lk2'],'Resonance','wave',1,41000000,1,()=>'Signals that pass 5 or more crossings pay 50% more','You can hear it in your teeth.'],
  ['knot',4.5,-.75,['lk2','res'],'Knot theory','knot',1,130000000,1,()=>'Every cooled crossing past the 10th adds 1% to all income','A degree, finally useful.'],
- ['bl1',1.8,.8,['core'],'Acquired taste','flask',3,5000,7.2,()=>'Every blend you found adds more income','Notes of ozone and toast.'],
- ['tap',2.5,2.1,['bl1'],'Heavy thumb','hand',2,1700,7.2,()=>'Signals you send by tapping a gadget pay more','Percussive maintenance.'],
+ ['bl1',1.8,.8,['core'],'Acquired taste','flask',4,5000,7.2,()=>'Every blend you found adds more income','Notes of ozone and toast.'],
+ ['tap',2.5,2.1,['bl1'],'Extra hands','hand',4,1700,7.2,()=>'Every cable sends more signals per second','Nobody asked whose hands.'],
  ['gift',3.15,.8,['bl1'],'Gift wrap','gift',1,600000,1,()=>'New blends pay out five times as much cash','It is a cable. It is always a cable.'],
  ['con',4.5,.8,['gift'],'Connoisseur','flask',1,67000000,1,()=>'Signals that pass two different kinds of data pay 30% more','Swirl before transmitting.'],
  ['stick',5.8,0,['knot','con'],'Go-faster stickers','star',1,1500000000,1,()=>'New gadget forms multiply value by 2.5 instead of 2','Scientifically proven, by the toaster.'],
- ['sl1',0,1.45,['core'],'Rubber soul','stretch',3,20,3.6,()=>'Cables stretch further','Boing.'],
- ['bulk',1.1,2.7,['sl1'],'Bulk order','box',3,39000,7.2,()=>'New cables get cheaper','Arrives in one box inside nine boxes.'],
+ ['sl1',0,1.45,['core'],'Rubber soul','stretch',4,20,3.6,()=>'Cables stretch further','Boing.'],
+ ['bulk',1.1,2.7,['sl1'],'Bulk order','box',4,39000,7.2,()=>'New cables get cheaper','Arrives in one box inside nine boxes.'],
  ['be1',0,2.75,['sl1'],'Yoga for cables','bend',1,8200,1,()=>'Every cable gets a second bend','Downward-facing ethernet.'],
  ['sock',-1.1,3.95,['be1'],'Dodgy splitters','plug',1,810000,1,()=>'Every gadget opens one more port','Fire marshal hates this one.'],
  ['be2',1.1,3.95,['be1'],'Contortionist','bend',1,4300000,1,()=>'Every cable gets a third bend','Legally a noodle.'],
  ['sl2',0,5,['sock','be2'],'Elastic reality','stretch',5,1900000,4.5,()=>'Cables stretch much further','Distance is a suggestion.'],
- ['ham',-1.8,.8,['core'],'Feed the hamster','wheel',3,3400,7.2,()=>'More income from everything','He has a name. It is Kevin.'],
- ['cat',-2.5,2.1,['ham'],'Cat tax','cat',1,53000,1,()=>'Tap the cat for 20 seconds of income, once a minute','She set the rate herself.'],
- ['duck',-3.15,.8,['ham'],'Duck debugging','duck',3,410000,9,()=>'Gadget upgrades get cheaper','You explain. It judges.'],
+ ['ham',-1.8,.8,['core'],'Feed the hamster','wheel',4,3400,7.2,()=>'More income from everything','He has a name. It is Kevin.'],
+ ['cat',-2.5,2.1,['ham'],'Cat tax','cat',1,53000,1,()=>'The cat brings you 20 seconds of income by herself, once a minute','She set the rate herself.'],
+ ['duck',-3.15,.8,['ham'],'Duck debugging','duck',4,410000,9,()=>'Gadget upgrades get cheaper','You explain. It judges.'],
  ['pot',-3.85,2.1,['duck','cat'],'Potato battery','potato',1,13000000,1,()=>'Your main machine is worth twice as much','Runs on starch and spite.'],
  ['cof',-4.5,.8,['duck'],'Espresso for Kevin','cup',2,1300000,18,()=>'Once a minute Kevin sprints, and all signals leave twice as often for a moment','He vibrates now.'],
  ['co1',-1.8,-.75,['core'],'Bigger fan','fan',4,35,3.6,()=>'More crossings before things overheat','Your biggest fan.'],
@@ -1224,8 +1224,8 @@ const ranks=()=>TREE.reduce((s,t)=>s+(t.id==='core'?0:K(t.id)),0);
 const skOpen=t=>t.par.some(p=>p==='core'||K(p)>0),skCost=t=>Math.round(CS()*t.base*t.g**K(t.id)),skMax=t=>t.id==='core'||K(t.id)>=t.max;
 // Kevin's sprint: the first seconds of every minute, for all cables
 const SPRINT=()=>S.t%60<10*K('cof')?2:1;
-const SPD=()=>K('sp1')+K('sp2'),SLK=()=>K('sl1')+K('sl2')*1.4,BND=()=>K('be1')+K('be2'),FAN=()=>K('co1')+K('co2');
-const LEAK=()=>0.3*1.1**(K('lk1')+K('lk2'))*1.2**PK('leak'),COOL=()=>Math.round((4+3*K('co1')+6*K('co2')+5*PK('cool'))*(K('ln2')?1.5:1)*(PLACE()===2?1.4:1)),GAP=()=>2.4/1.14**SPD()/1.15**PK('fast'),slackK=l=>1.18+.2*l;
+const SPD=()=>K('sp1')+K('sp2')+K('tap'),SLK=()=>K('sl1')+K('sl2')*1.4,BND=()=>K('be1')+K('be2'),FAN=()=>K('co1')+K('co2');
+const LEAK=()=>0.3*1.1**(K('lk1')+K('lk2'))*1.2**PK('leak'),COOL=()=>Math.round((4+3*K('co1')+6*K('co2')+5*PK('cool'))*(K('ln2')?1.5:1)*(PLACE()===2?1.4:1)),GAP=()=>2/1.11**SPD()/1.15**PK('fast'),slackK=l=>1.18+.2*l;
 
 // ================= GADGET LEVELS AND FORMS =================
 const FORM=[5,12,25],MK=['I','II','III','IV'],formOf=l=>FORM.filter(x=>l>=x).length;
@@ -1234,11 +1234,11 @@ const FORMS=[['Dial-up','Tarantula','Storm caller','Orbital oracle'],['Home offi
 // Every pull moves on to the next place. Money, prices and values all grow by a thousand each time, prices a little more than that.
 const PLACE=()=>S.stage%3,VS=()=>1e3**S.stage,HARD=[1,3,7],CS=()=>VS()*(HARD[S.stage]??7+5*(S.stage-2));
 // perks: what a knot remembers. Picking the same one again stacks
-const PERK={rich:['Tight knot','25% more income from everything'],fast:['Short fuse','Signals leave 15% more often'],cool:['Cool head','5 more crossings before things overheat'],leak:['Leaky by nature','Crossings leak 20% more data'],cheap:['Haggler','Gadget upgrades cost 10% less'],start:['Packed lunch','Start with a third gadget, 2 more cables and some money'],tap:['Strong fingers','Tapped signals pay 3× more on top'],gold:['Gold thread','3% more of your signals are golden'],nose:['Good nose','Every blend adds 4% more income']};
+const PERK={rich:['Tight knot','25% more income from everything'],fast:['Short fuse','Signals leave 15% more often'],cool:['Cool head','5 more crossings before things overheat'],leak:['Leaky by nature','Crossings leak 20% more data'],cheap:['Haggler','Gadget upgrades cost 10% less'],start:['Packed lunch','Start with a third gadget, 2 more cables and some money'],tap:['Lucky find','Golden surprises pay twice as much'],gold:['Gold thread','3% more of your signals are golden'],nose:['Good nose','Every blend adds 4% more income']};
 const PK=k=>S.knots.reduce((t,q)=>t+(q.k===k),0),KNOT=x=>.4+.025*x,knotPay=()=>S.knots.reduce((t,k)=>t+KNOT(k.x),1)*1.25**PK('rich');
 // away from the game everybody earns a little
 const AWAY=()=>.1,AWAYMAX=36000;
-const GLD=()=>.04*K('gold')+.03*PK('gold'),TAP=()=>1+4*K('tap')+3*PK('tap'),BLD=()=>10+K('bl1')*3+4*PK('nose');
+const GLD=()=>.04*K('gold')+.03*PK('gold'),BLD=()=>10+K('bl1')*3+4*PK('nose');
 const mixOf=l=>{const o={};let i=0;for(let a=0;a<8;a++)for(let b=a+1;b<8;b++)o[a+'-'+b]=l[i++];return o};
 const PL=[{n:'Bedroom',rule:'The cables stay where you put them.',dev:DEV.map(d=>({n:d.n,q:d.q,say:d.say})),forms:FORMS.map(a=>[...a]),mix:{...MIX}},
 {n:'Space station',rule:'No gravity: cables drift around by themselves, but three magnets can pin some of them down.',
@@ -1261,7 +1261,7 @@ const setPlace=()=>{const p=PL[PLACE()];PL[0].hints=PL[0].hints||[...HINTS];p.de
 
 const GBASE=[15,30,150,4000,180000,45000000,6000000,300];
 const form=i=>formOf(S.gl[i]),val=i=>VS()*1.8*DEV[i].v*1.155**S.gl[i]*(K('stick')?2.5:2)**form(i);
-const lvCost=(i,l)=>Math.round(CS()*GBASE[i]*1.55**l*(1-.1*K('duck'))*.9**PK('cheap')),gCost=i=>lvCost(i,S.gl[i]);
+const lvCost=(i,l)=>Math.round(CS()*GBASE[i]*1.62**l*(1-.1*K('duck'))*.9**PK('cheap')),gCost=i=>lvCost(i,S.gl[i]);
 // the price of every level still missing until the next form; 0 once a gadget has its final form
 const formCost=i=>{const to=FORM[form(i)];let c=0;if(to)for(let l=S.gl[i];l<to;l++)c+=lvCost(i,l);return c};
 const planCost=i=>P.qty==='form'&&formCost(i)||gCost(i);
@@ -1269,13 +1269,13 @@ const plugsOf=(i,s=S)=>3+(s.sk.sock||0)+(formOf(s.gl[i])>=2?1:0);
 const CMAX=11,cCost=()=>Math.round(CS()*8*3**S.lv.cable*.8**K('bulk'));
 
 // what a skill changes, read from the same formulas the game runs on: [name of the stat, its value right now]
-const p1=x=>dec(+(100*x).toFixed(1))+'%',STAT={sp1:['Signals per minute',()=>dec(+(60/GAP()).toFixed(1))],gold:['Golden signals',()=>p1(GLD())],echo:['Free reruns',()=>p1(.08*K('echo'))],lk1:['Leak per crossing',()=>p1(LEAK())],kin:['Same-kind leak',()=>K('kin')?'3×':'1×'],
- res:['Pay at 5+ crossings',()=>K('res')?'150%':'100%'],knot:['Income per extra crossing',()=>K('knot')?'+1%':'+0%'],bl1:['Income per blend',()=>`+${BLD()}%`],tap:['Tapped signals pay',()=>TAP()+'×'],gift:['Cash for a new blend',()=>K('gift')?'5×':'1×'],
+const p1=x=>dec(+(100*x).toFixed(1))+'%',STAT={sp1:['Signals per second',()=>dec((1/GAP()).toFixed(2))],gold:['Golden signals',()=>p1(GLD())],echo:['Free reruns',()=>p1(.08*K('echo'))],lk1:['Leak per crossing',()=>p1(LEAK())],kin:['Same-kind leak',()=>K('kin')?'3×':'1×'],
+ res:['Pay at 5+ crossings',()=>K('res')?'150%':'100%'],knot:['Income per extra crossing',()=>K('knot')?'+1%':'+0%'],bl1:['Income per blend',()=>`+${BLD()}%`],gift:['Cash for a new blend',()=>K('gift')?'5×':'1×'],
  con:['Pay with two data kinds',()=>K('con')?'130%':'100%'],stick:['Value per new form',()=>K('stick')?dec('2.5')+'×':'2×'],sl1:['Cable stretch',()=>'+'+p1(.2*SLK())],bulk:['Cable prices',()=>p1(.8**K('bulk'))],be1:['Bends per cable',()=>1+BND()],sock:['Ports per gadget',()=>3+K('sock')],
  ham:['Hamster income',()=>`+${15*K('ham')}%`],cat:['Cat pays',()=>K('cat')?L('20 s of income'):L('nothing')],duck:['Upgrade prices',()=>p1(1-.1*K('duck'))],pot:['Main machine value',()=>K('pot')?'2×':'1×'],cof:['Sprint per minute',()=>10*K('cof')+' s'],co1:['Cooled crossings',()=>COOL()],
  hot:['Speed at double heat',()=>p1(.5**(K('hot')?.7:1)).replace(/[.,]\d/,'')],siren:['Pay while overheated',()=>K('siren')?'140%':'100%'],omega:['All income',()=>K('omega')?'3×':'1×']};
 {const h=STAT.hot;STAT.hot=null;Object.defineProperty(STAT,'hot',{get:()=>PLACE()===2?['Crossings that short out',()=>K('hot')?'60%':'100%']:h})}
-STAT.sp2=STAT.sp1;STAT.lk2=STAT.lk1;STAT.sl2=STAT.sl1;STAT.be2=STAT.be1;STAT.co2=STAT.ln2=STAT.co1;
+STAT.sp2=STAT.tap=STAT.sp1;STAT.lk2=STAT.lk1;STAT.sl2=STAT.sl1;STAT.be2=STAT.be1;STAT.co2=STAT.ln2=STAT.co1;
 // the value now and after buying one more rank
 const statOf=t=>{const a=STAT[t.id];if(!a)return null;const o=S.sk[t.id],now=String(a[1]());if(skMax(t))return[L(a[0]),now,null];S.sk[t.id]=(o||0)+1;const nx=String(a[1]());if(o===undefined)delete S.sk[t.id];else S.sk[t.id]=o;return[L(a[0]),now,nx]};
 
@@ -1353,7 +1353,7 @@ const flow=()=>slow()/GAP()*SPRINT()*(1+9*GLD())/(1-.08*K('echo')),rate=()=>rt.r
 const used=i=>S.cables.filter(c=>c.a===i||c.b===i).length;
 function connect(a,b){if(a===b)return'';if(stock()<1)return L('No spare cables. Buy one, or unplug one.');for(const d of[a,b])if(used(d)>=plugsOf(d))return L('All {0} ports are taken: {1}.',plugsOf(d),L(DEV[d].n))+(form(d)<2?L(' Form III opens another one.'):'');const c={a,b,h:[],w:1};S.cables.push(c);seat();c.h=newHandles(c,1+BND());dirty=true;snd(200,520,.12);return''}
 function unplug(i){S.cables.splice(i,1);pulses=pulses.filter(p=>p.i!==i);pulses.forEach(p=>{if(p.i>i)p.i--});dirty=true;snd(420,150,.14)}
-const send=(i,k=1)=>{if(pulses.length<140){const g=Math.random()<GLD();pulses.push({i,t:0,v:val(S.cables[i].a),k:0,m:0,x:k*(g?10:1),g,s:Math.random()})}};
+const send=i=>{if(pulses.length<260){const g=goldT>0||Math.random()<GLD();pulses.push({i,t:0,v:val(S.cables[i].a),k:0,m:0,x:g?10:1,g,s:Math.random()})}};
 // what a gadget earns: every signal that starts there. All gadgets together add up to the total
 const gRate=i=>S.cables.reduce((t,c,k)=>t+(c.a===i&&rt[k]?worth(k):0),0)*flow();
 // ---- unplugging, with undo
@@ -1371,13 +1371,19 @@ const gain=v=>{S.money+=v;S.earned+=v;S.total+=v};
 // a blend is a pair of gadgets that had a cable between them at least once. The direction does not matter
 function blends(){for(const c of S.cables){const k=Math.min(c.a,c.b)+'-'+Math.max(c.a,c.b);if(S.found.includes(k)||!Object.hasOwn(MIX,k))continue;const was=wayAt();S.found.push(k);wayNews(was);
  const gift=Math.max(5*VS(),rate()*5*(K('gift')?5:1));gain(gift);view.found(k,gift);if(S.found.length>=NMIX&&!S.won){S.won=true;setTimeout(()=>book(true),2600)}}}
-function step(dt){if(PLACE()&&(driftT-=dt)<0){driftT=still?.5:DRIFT;dirty=true}if(dirty)solve();blends();S.t+=dt;S.pt+=dt;const sp=slow(),d=dt*sp,sprint=SPRINT();if(sprint>1&&S.t%60<dt)view.rush();
+function step(dt){if(PLACE()&&(driftT-=dt)<0){driftT=still?.5:DRIFT;dirty=true}if(dirty)solve();blends();S.t+=dt;S.pt+=dt;taxCat();luck(dt);const sp=slow(),d=dt*sp,sprint=SPRINT();if(sprint>1&&S.t%60<dt)view.rush();
  S.cables.forEach((c,i)=>{c.w=(c.w??0)+d/GAP()*sprint;if(c.w>=1){c.w%=1;send(i)}});
- const again=[];for(const p of pulses){const c=S.cables[p.i],r=rt[p.i],o=p.t;p.t+=d*3.6/Math.max(1,r.len);
+ const again=[];for(const p of pulses){const c=S.cables[p.i],r=rt[p.i],o=p.t;p.t+=d*(3.6+.15*SPD())/Math.max(1,r.len);
   for(const e of r.x)if(e[0]>o&&e[0]<=p.t){p.v+=pick(c.a,e[2])*e[1].w;p.k+=e[1].w;if(c.a!==e[2])p.m|=1<<e[2];e[1].z=1;}
   if(p.t>=1){p.dead=1;const v=p.v*p.x*bonus(p.k,p.m.toString(2).replace(/0/g,'').length)*mult();gain(v);view.paid(c.b,v,p);blip(c.b);if(Math.random()<.08*K('echo'))again.push(p.i)}}
  if(pulses.some(p=>p.dead))pulses=pulses.filter(p=>!p.dead);again.forEach(i=>send(i))}
-const taxCat=()=>{if(!K('cat')||S.t<S.cat)return 0;S.cat=S.t+60;const v=rate()*20;gain(v);return v};
+// ---- surprises: now and then something golden lies on the floor. It waits as long as it takes, and the next one only comes after it
+const SURP=[100,210];let surp=null,surpT=SURP[0],goldT=0;
+function luck(dt){goldT=Math.max(0,goldT-dt);if(surp||rate()<=0||(surpT-=dt)>0)return;
+ for(let n=0;n<40;n++){const x=Math.random()*13-6.5,z=Math.random()*8.6-3.4;if(DEV.every(d=>Math.hypot(d.x-x,d.z-z)>2.3)&&Math.hypot(x,z-.6)>2){surp={x,z};break}}
+ if(surp)view.lucky()}
+function pickUp(){if(!surp)return;const q=surp;surp=null;surpT=SURP[0]+Math.random()*(SURP[1]-SURP[0]);const m=1+PK('tap');if(Math.random()<.4){goldT=8*m;say(L('Gold rush! For {0} seconds, every signal is golden and pays 10×.',goldT));noteT=6;view.picked(q,0)}else{const v=rate()/SPRINT()*60*m;gain(v);say(L('Lucky you! That is ${0} on top.',f(v)));noteT=5;view.picked(q,v)}}
+const taxCat=()=>{if(!K('cat')||S.t<S.cat)return;S.cat=S.t+60;const v=rate()/SPRINT()*20;if(v>0){gain(v);view.tax(v)}};
 
 // ================= SOUND =================
 // Nothing heavy is made while it plays: music and packet notes are worked out ahead of time in the background and then only played back.
@@ -1531,8 +1537,8 @@ let made='';
 function paintRow(id,title,tag,desc,c,done,inc){const b=$(id),ok=!done&&S.money>=c,[,n,pr,d,eta,bar]=b.children;bar.style.width=done?0:Math.min(100,S.money/c*100)+'%';const e=done||ok?'':inc>0?span((c-S.money)/inc):'';if(eta.textContent!==e)eta.textContent=e;const k=[title,tag,desc,ok,c,done,P.fmt,P.lang].join('|');if(b.dataset.k===k)return;b.dataset.k=k;b.setAttribute('aria-disabled',!ok);n.textContent=title;if(tag){const i=document.createElement('i');i.textContent=tag;n.append(i)}pr.textContent=done?L('Done'):'$'+f(c);d.textContent=desc}
 // what all the skills add up to right now; one-off skills appear once you own them
 const less=x=>`−${Math.round(x*100)}%`;
-function statsDraw(){const l=[['Signals',L('every {0}s',dec(GAP().toFixed(1)))],['Crossing leak',pct(LEAK()/2)],['Cooling',L('{0} crossings',COOL())],cross.some(k=>k.w<CROWD)&&['Crowded crossings',''+cross.filter(k=>k.w<CROWD).length],['Blend bonus',`+${BLD()*S.found.length}%`],['Bends per cable',1+BND()],
- K('sl1')+K('sl2')&&['Cable stretch',`+${pct(.2*SLK())}`],K('sock')&&['Extra ports',`+${K('sock')}`],GLD()&&['Golden signals',L('{0}%, pay 10×',dec(+(100*GLD()).toFixed(1)))],K('echo')&&['Signals run again',`${8*K('echo')}%`],TAP()>1&&['Tapped signals',L('pay {0}×',TAP())],K('kin')&&['Same-kind leak','3×'],K('res')&&['5+ crossings','+50%'],K('con')&&['Two data kinds','+30%'],K('knot')&&['Knot theory',`+${Math.max(0,Math.min(airy,COOL())-10)}%`],K('ham')&&['Hamster',`+${15*K('ham')}%`],K('siren')&&['While too hot','+40%'],K('cof')&&['Kevin sprints',L('{0} s a minute',10*K('cof'))],K('stick')&&['New forms',L('{0}× value',dec('2.5'))],K('omega')&&['Grand tangle','3×'],K('duck')&&['Gadget prices',less(.1*K('duck'))],K('bulk')&&['Cable prices',less(1-.8**K('bulk'))],['While away',L('{0}% income',Math.round(100*AWAY()))],S.knots.length&&['Knots',`×${dec(knotPay().toFixed(2))}`],PLACE()===1&&['Magnets',`${S.cables.filter(c=>c.p).length} / ${PINS}`],['Income multiplier',`×${dec(mult().toFixed(2))}`]].filter(Boolean).map(([a,b])=>`<div><dt>${L(a)}</dt><dd>${b}</dd></div>`).join('');const e=$('stats');if(e.dataset.k!==l){e.dataset.k=l;e.innerHTML=l}}
+function statsDraw(){const l=[['Signals per second',L('{0} per cable',dec((1/GAP()).toFixed(2)))],['Crossing leak',pct(LEAK()/2)],['Cooling',L('{0} crossings',COOL())],cross.some(k=>k.w<CROWD)&&['Crowded crossings',''+cross.filter(k=>k.w<CROWD).length],['Blend bonus',`+${BLD()*S.found.length}%`],['Bends per cable',1+BND()],
+ K('sl1')+K('sl2')&&['Cable stretch',`+${pct(.2*SLK())}`],K('sock')&&['Extra ports',`+${K('sock')}`],GLD()&&['Golden signals',L('{0}%, pay 10×',dec(+(100*GLD()).toFixed(1)))],K('echo')&&['Signals run again',`${8*K('echo')}%`],K('cat')&&['Cat tax',L('20 s of income a minute')],K('kin')&&['Same-kind leak','3×'],K('res')&&['5+ crossings','+50%'],K('con')&&['Two data kinds','+30%'],K('knot')&&['Knot theory',`+${Math.max(0,Math.min(airy,COOL())-10)}%`],K('ham')&&['Hamster',`+${15*K('ham')}%`],K('siren')&&['While too hot','+40%'],K('cof')&&['Kevin sprints',L('{0} s a minute',10*K('cof'))],K('stick')&&['New forms',L('{0}× value',dec('2.5'))],K('omega')&&['Grand tangle','3×'],K('duck')&&['Gadget prices',less(.1*K('duck'))],K('bulk')&&['Cable prices',less(1-.8**K('bulk'))],['While away',L('{0}% income',Math.round(100*AWAY()))],S.knots.length&&['Knots',`×${dec(knotPay().toFixed(2))}`],PLACE()===1&&['Magnets',`${S.cables.filter(c=>c.p).length} / ${PINS}`],['Income multiplier',`×${dec(mult().toFixed(2))}`]].filter(Boolean).map(([a,b])=>`<div><dt>${L(a)}</dt><dd>${b}</dd></div>`).join('');const e=$('stats');if(e.dataset.k!==l){e.dataset.k=l;e.innerHTML=l}}
 function shop(){const inc=rate(),m=S.devs+P.lang+S.stage;if(made!==m){made=m;const D=S.devs<GAD&&DEV[ORDER[S.devs]];$('shop').innerHTML=`<h3>${L('Supplies')}</h3>`+row('b-cable','cable')+(D?row('b-dev','gift'):'')+`<h3>${L('Your gadgets')}</h3><div class="gl">`+order().map(i=>row('g-'+i,GI[i],DEV[i].c)).join('')+`</div><h3>${L('Your stats')}</h3><dl id="stats"></dl>`}
  paintRow('b-cable',L('Another cable'),'',L('{0} spare right now',stock()),cCost(),S.lv.cable>=CMAX,inc);if(S.devs<GAD){const D=DEV[ORDER[S.devs]];paintRow('b-dev',L('Next gadget'),'',L(HINTS[ORDER[S.devs]]),devCost(),false,inc)}
  for(const i of order()){paintRow('g-'+i,L(DEV[i].n),`${MK[form(i)]} lv${S.gl[i]}`,`$${f(gRate(i))}/s`,planCost(i),false,inc);const nx=FORM[form(i)],e=$('g-'+i),lo=FORM[form(i)-1]||0,t=nx?`lv${nx}`:L('max'),w=nx?Math.round((S.gl[i]-lo)/(nx-lo)*100):100;let q=e.querySelector('.nx');if(!q){q=document.createElement('span');q.className='nx';q.innerHTML='<i><u></u></i><s></s>';e.append(q)}if(q.dataset.k!==t+w){q.dataset.k=t+w;q.classList.toggle('full',!nx);q.style.setProperty('--n',nx?nx-lo:1);q.querySelector('u').style.width=w+'%';q.querySelector('s').textContent=t;q.title=nx?L('{0} of {1} levels to {2}',S.gl[i]-lo,nx-lo,L(FORMS[i][form(i)+1])):L('Final form')}}
@@ -1580,7 +1586,7 @@ $('skB').onclick=()=>grab(TV.on);
 let sel=-1,gsel=-1,note='',noteT=0;const say=s=>{note=s;noteT=3};
 function hint(){if(noteT>0)return note;if(!P.hints||tutOn())return'';if(S.paid)return L('The way is open. Drag the big plug down into the socket.');if(goalsMet())return S.money>=PLUG()?L('Everything is done. Buy the big plug in the workshop.'):L('Everything is done. Save up for the big plug.');const n=S.cables.length;
  if(!n)return L('Drag from one gadget to the other to plug in a cable: {0}, {1}.',L(DEV[0].n),L(DEV[1].n));
- if(n<2&&S.lv.cable<1)return S.money<cCost()?L('Tap a gadget to push extra signals out of it.'):L('Buy another cable.');
+ if(n<2&&S.lv.cable<1)return S.money<cCost()?L('Your first cable is earning. In a moment you can buy another one.'):L('Buy another cable.');
  if(n<2)return L('Now run the new cable the other way: {0}, {1}.',L(DEV[1].n),L(DEV[0].n));
  if(!cross.length)return L('Grab a cable and pull it across the other one. Tangles pay!');
  if(S.found.length<3&&S.devs<3)return L('Every pair of gadgets you connect is a new blend. Try this one too: {0}.',L(DEV[7].n));
@@ -1612,7 +1618,7 @@ const PAGES={
  Graphics:[['h','Quality'],['seg','quality',[['low','Low'],['mid','Medium'],['high','High']]],['range','bright','Room brightness',[50,200,10,'%']],['h','On screen'],['check','nums','Income pop-ups','Shows +$ when a signal arrives'],['check','mults','Crossing labels','Shows what each crossing pays: x2 with room, x0.5 when crowded'],['h','How chatty are the gadgets?'],['seg','talk',[['off','Silent'],['some','Now and then'],['lots','Nonstop']]],['check','knobs','Bend handles','The white dots on cables. You can still bend without them.'],['check','calm','Reduce motion','Stops idle movement and camera drift'],['check','fps','Frame rate'],['h','Last start'],['info']],
  Game:[['h','Language / Sprache'],['seg','lang',[['en','English'],['de','Deutsch']]],['h','Gameplay'],['check','hints','Hints','Tips at the bottom of the room'],['acts',[['Show the tutorial','tut']]],['check','pause','Pause while the menu is open'],['h','Large numbers'],['seg','fmt',[['short','12.3M'],['sci','1.23e7'],['full','12,300,000']]],['h','Your save'],['save']],
  Versions:[],
- Controls:[['keys',[['Drag a gadget','Plug a cable into another gadget'],['Tap a gadget','Push out extra signals'],['Drag a cable','Bend it'],['Point at a gadget','See what it earns'],['Point at a cable','See what it earns and unplug it'],['Right-click a cable','Unplug it'],['Ctrl+Z','Put the last cable back'],['Drag empty space','Move around, also WASD (one finger on touch)'],['Right-drag','Turn the room (two fingers on touch)'],['Scroll, pinch','Zoom'],['T','Open or close the skill tree (right-click also closes it)'],['1, 2','Buy a cable or the next gadget'],['3 to 9','Upgrade a gadget'],['R','Reset the view'],['C','Cat View: follow the cat and drive it with WASD'],['J, K, L','Previous song, pause, skip'],['P, O','Open the playlist, turn shuffle on or off'],['B','Blend book'],['M','Mute'],['Esc, or click outside','Close what is open']]]]};
+ Controls:[['keys',[['Drag a gadget','Plug a cable into another gadget'],['Click something golden','Pick up a surprise'],['Drag a cable','Bend it'],['Point at a gadget','See what it earns'],['Point at a cable','See what it earns and unplug it'],['Right-click a cable','Unplug it'],['Ctrl+Z','Put the last cable back'],['Drag empty space','Move around, also WASD (one finger on touch)'],['Right-drag','Turn the room (two fingers on touch)'],['Scroll, pinch','Zoom'],['T','Open or close the skill tree (right-click also closes it)'],['1, 2','Buy a cable or the next gadget'],['3 to 9','Upgrade a gadget'],['R','Reset the view'],['C','Cat View: follow the cat and drive it with WASD'],['J, K, L','Previous song, pause, skip'],['P, O','Open the playlist, turn shuffle on or off'],['B','Blend book'],['M','Mute'],['Esc, or click outside','Close what is open']]]]};
 let tab='Sound';const unit={};
 const btns=(l,at)=>l.map(([n,v])=>`<button data-${at}="${v}">${L(n)}</button>`).join('');
 const safe=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -1643,7 +1649,7 @@ $('tabs').onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
 $('page').oninput=e=>{const k=e.target.dataset.s;if(!k)return;P[k]=e.target.type==='checkbox'?e.target.checked:+e.target.value;if($('o-'+k))$('o-'+k).textContent=P[k]+unit[k];apply();keep()};
 $('page').onchange=e=>{if(e.target.dataset.s==='vol')snd(500,900,.12);if(e.target.dataset.s==='sigVol')taste()};
 let sure=0;const hasBackup=()=>{try{return!!localStorage.getItem(BACKUP())}catch(e){return false}};const wipe=()=>{S=fresh();SHOW=0;begin()};
-function begin(){setPlace();view.enter();view.calm();pulses=[];sel=gsel=-1;gone.length=0;dirty=true;view.devs();view.props();view.stage();solve();shop(true);save()}
+function begin(){setPlace();view.enter();view.calm();pulses=[];surp=null;surpT=SURP[0];goldT=0;sel=gsel=-1;gone.length=0;dirty=true;view.devs();view.props();view.stage();solve();shop(true);save()}
 $('page').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.closest('[data-seg]'),a=b.dataset.act;
  if(g){P[g.dataset.seg]=b.dataset.v;for(const x of g.children)x.setAttribute('aria-pressed',x===b);if(g.dataset.seg==='sig')taste();if(g.dataset.seg==='quality')picked=true;if(g.dataset.seg==='lang'){relabel();fullText();view.hush();noteT=foundT=0;page();$('page').querySelector(`[data-seg=lang] [data-v=${P.lang}]`).focus()}apply();keep()}
  else if(a==='tut'){menu(false);tutGo(1)}else if(a?.startsWith('cam:'))view.look(a.slice(4));else if(a?.startsWith('zoom:'))view.zoom(+a.slice(5));
@@ -1651,7 +1657,7 @@ $('page').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.
  else if(a==='restore'){let o=null;try{o=clean(JSON.parse(localStorage.getItem(BACKUP())))}catch(x){}if(o){S=o;begin()}put('codeMsg',L(o?'Loaded.':'That backup can’t be read.'))}
  else if(a==='load'){let o=null;try{o=clean(JSON.parse(atob($('code').value.trim())))}catch(x){}if(o){S=o;begin();put('codeMsg',L('Loaded.'))}else put('codeMsg',L('That code doesn’t work. Check that you copied all of it.'))}
  else if(a==='wipe'){if(Date.now()-sure<4000){sure=0;wipe();b.textContent=L('Start over');put('codeMsg',L('Fresh room.'))}else{sure=Date.now();b.textContent=L('Erase this room? Press again');setTimeout(()=>b.textContent=L('Start over'),4000)}}};
-$('defaults').onclick=()=>{P={...DEF,tut:P.tut,song:P.song,shuf:P.shuf,lang:P.lang,seen:P.seen,user:P.user,uid:P.uid,adm:P.adm};page();apply();keep()};
+$('defaults').onclick=()=>{P={...DEF,tut:P.tut,surp:P.surp,song:P.song,shuf:P.shuf,lang:P.lang,seen:P.seen,user:P.user,uid:P.uid,adm:P.adm};page();apply();keep()};
 $('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){$('full').textContent=L('Not available here')}};
 const fullText=()=>$('full').textContent=L(document.fullscreenElement?'Exit full screen':'Full screen');document.addEventListener('fullscreenchange',fullText);
 const typing=e=>e.target.matches?.('input,textarea');
@@ -1762,7 +1768,7 @@ $('topB').onclick=()=>board();$('topX').onclick=()=>board(false);
 $('topMe').onsubmit=async e=>{e.preventDefault();const n=$('topN').value.trim().replace(/\s+/g,' '),was=P.user;if(!/^[\p{L}\p{N}_ -]{3,16}$/u.test(n))return put('topMsg',L('Use 3 to 16 letters, numbers, spaces, - or _.'));P.user=n;try{if(obey(await ask('POST',{...card(),join:true})))obey(await ask('POST',card()));sentV=Math.floor(S.total);keep();await topLoad();put('topMsg',L('You are on the board as {0}.',n))}catch(x){P.user=was;put('topMsg',L(x.t))}topDraw()};
 $('topOut').onclick=async()=>{try{await ask('DELETE',{id:uid()});P.user='';sentV=-1;rankMe=0;keep();await topLoad();put('topMsg',L('Your entry was deleted.'))}catch(x){put('topMsg',L(x.t))}topDraw()};
 let foundT=0;
-let view={cables(){},devs(){},props(){},paid(){},found(){},apply(){},look(){},cat(){},zoom(){},talk(){},stage(){},untag(){},evolved(){},enter(){},pull(f){f()},bump(){},say(){},hush(){},calm(){},rush(){}};
+let view={cables(){},devs(){},props(){},paid(){},found(){},apply(){},look(){},cat(){},zoom(){},talk(){},stage(){},untag(){},evolved(){},enter(){},pull(f){f()},bump(){},say(){},hush(){},calm(){},rush(){},tax(){},lucky(){},picked(){}};
 
 // ================= 3D ROOM =================
 // without a graphics card the browser draws everything itself: keep it light unless the player picks a quality
@@ -2129,9 +2135,9 @@ function world(){
  // crossing labels: crisp text on their own layer over the picture. In a pile only as many as fit side by side
  const xCv=document.createElement('canvas'),xC=xCv.getContext('2d');xCv.id='xCv';R.domElement.after(xCv);let xEmpty=true;
  const xDraw=()=>{const on=P.mults&&cross.length&&!suck&&!pulling;if(!on&&xEmpty)return;const w=stage.clientWidth,h=stage.clientHeight,q=Math.min(2,devicePixelRatio||1),W=Math.round(w*q),H=Math.round(h*q);if(xCv.width!==W||xCv.height!==H){xCv.width=W;xCv.height=H}
-  xC.setTransform(q,0,0,q,0,0);xC.clearRect(0,0,w,h);xEmpty=!on;if(!on)return;const z=Math.round(18*Math.max(.78,Math.min(1.1,U))),used=[];xC.font=z+'px VT323,monospace';xC.textAlign='center';xC.textBaseline='middle';xC.lineJoin='round';xC.lineWidth=3.5;xC.strokeStyle='#07050f';
+  xC.setTransform(q,0,0,q,0,0);xC.clearRect(0,0,w,h);xEmpty=!on;if(!on)return;const z=Math.round(18*Math.max(.78,Math.min(1.1,U))),used=[];xC.font=z+'px VT323,monospace';xC.textAlign='left';xC.textBaseline='middle';xC.lineJoin='round';xC.lineWidth=3.5;xC.strokeStyle='#07050f';
   // good ones above their crossing, grey ones below it, so a pile shows both. Round 0 gives every pile one x0.5 for sure
-  for(const round of[0,1,2])cross.forEach(x=>{const g=!x.off&&x.w>=CROWD;if(g!==(round===1))return;v.set(x.X,(x.Y||.46)+.2,x.Z).project(cam);if(v.z>1)return;const X=(v.x+1)/2*w,Y=(1-v.y)/2*h+(g?-z*.55:z*1.05);if(round?used.some(o=>Math.abs(o[0]-X)<z*(g&&o[2]?1:1.5)&&Math.abs(o[1]-Y)<z*.7):used.some(o=>Math.hypot(o[0]-X,o[1]-Y)<z*4))return;used.push([X,Y,g]);const t=x.off?'x0':g?'x2':'x'+dec('0.5');xC.strokeText(t,X,Y);xC.fillStyle=g?'#ffffff':'#b3abd8';xC.fillText(t,X,Y)})};
+  for(const round of[0,1,2])cross.forEach(x=>{const g=!x.off&&x.w>=CROWD;if(g!==(round===1))return;v.set(x.X,(x.Y||.46)+.2,x.Z).project(cam);if(v.z>1)return;const X=(v.x+1)/2*w,Y=(1-v.y)/2*h+(g?-z*.55:z*1.05);if(round?used.some(o=>Math.abs(o[0]-X)<z*(g&&o[2]?1:1.5)&&Math.abs(o[1]-Y)<z*.7):used.some(o=>Math.hypot(o[0]-X,o[1]-Y)<z*4))return;used.push([X,Y,g]);const t=x.off?'0':g?'2':dec('0.5'),a=xC.measureText('x').width,l=X-(a+xC.measureText(t).width)/2;xC.strokeText('x'+t,l,Y);xC.fillStyle=DEV[x.ta].c;xC.fillText('x',l,Y);xC.fillStyle=DEV[x.tb].c;xC.fillText(t,l+a,Y)})};
  const knots=[];const KG=new T.OctahedronGeometry(.15,0);
  const ball=new T.SphereGeometry(.13,16,12),pm=[],handles=[];
  const whiteH=toon('#fffefa');
@@ -2156,12 +2162,15 @@ function world(){
  const cableAt=e=>{const r=el.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;let b={d:1e9};rt.forEach((c,i)=>c.v&&c.p.forEach((p,k)=>{v.set(p[0],p[2]||BASE,p[1]).project(cam);if(v.z>1)return;const d=Math.hypot((v.x+1)/2*r.width-X,(1-v.y)/2*r.height-Y);if(d<b.d)b={d,i,k}}));return b};
  // she is in front of whatever she drives past
  const onCat=e=>{ray.setFromCamera(ndc(e),cam);const h=ray.intersectObject(catHit)[0];if(!h)return false;const d=ray.intersectObjects(hit.filter((_,i)=>own(i)))[0];return!d||h.distance<d.distance};
+ // the golden surprise: a small parcel on the floor
+ const gem=Gr(sc);Bx(gem,'plas','#e0a526',.5,.4,.5,0,0,0,.05);Bx(gem,'plas','#fff1c2',.52,.42,.12,0,0,0,.02);Bx(gem,'plas','#fff1c2',.12,.42,.52,0,0,0,.02);Bx(gem,'plas','#f7c948',.56,.12,.56,0,.2,0,.03);for(const q of[-1,1]){const b=Bx(gem,'plas','#fff1c2',.24,.07,.13,q*.13,.32,0,.03);if(b)b.rotation.z=q*.5}gem.scale.setScalar(1.45);gem.visible=false;
+ const onSurp=e=>{if(!surp||!gem.visible)return false;v.copy(gem.position).project(cam);if(v.z>1)return false;const q=el.getBoundingClientRect();return Math.hypot((v.x+1)/2*q.width-(e.clientX-q.left),(1-v.y)/2*q.height-(e.clientY-q.top))<(e.pointerType==='touch'?30:22)};
  let ghost=null;const setGhost=pts=>{if(!ghost){ghost=new T.Mesh(undefined,glow('#ffffff'));ghost.add(new T.Mesh(undefined,selInk));ghost.children[0].visible=false;sc.add(ghost)}ghost.visible=!!pts;if(pts){ghost.geometry.dispose();ghost.geometry=ghost.children[0].geometry=tube(pts)}};
  el.addEventListener('pointerdown',e=>{if(act||e.button||!e.isPrimary||covered())return;const c=cableAt(e),d=devAt(e),tol=e.pointerType==='touch'?24:14;
-  if(S.paid&&tug.visible&&!big.in&&ray.intersectObject(tugHit).length)act={k:'tug',y0:tugIn.position.y};else if(onCat(e))act={k:'cat'};else if(c.d<tol&&(d<0||c.d<8)){const H=S.cables[c.i].h;let k=0,best=9;H.forEach((_,i)=>{const q=Math.abs((i+1)/(H.length+1)-c.k/N);if(q<best){best=q;k=i}});const g=ground(e)||[0,0];const now=drift(S.cables[c.i],c.i)[k];act={k:'bend',c:S.cables[c.i],i:c.i,h:k,o:[now[0]-g[0],now[1]-g[1]]}}
+  if(S.paid&&tug.visible&&!big.in&&ray.intersectObject(tugHit).length)act={k:'tug',y0:tugIn.position.y};else if(onSurp(e))act={k:'surp'};else if(onCat(e))act={k:'cat'};else if(c.d<tol&&(d<0||c.d<8)){const H=S.cables[c.i].h;let k=0,best=9;H.forEach((_,i)=>{const q=Math.abs((i+1)/(H.length+1)-c.k/N);if(q<best){best=q;k=i}});const g=ground(e)||[0,0];const now=drift(S.cables[c.i],c.i)[k];act={k:'bend',c:S.cables[c.i],i:c.i,h:k,o:[now[0]-g[0],now[1]-g[1]]}}
   else if(d>=0)act={k:'plug',d};else{sel=gsel=-1;return}
   act.x=e.clientX;act.y=e.clientY;act.id=e.pointerId;ctl.enabled=false;el.setPointerCapture(e.pointerId);el.style.cursor='var(--c-hold)'},true);
- el.addEventListener('pointermove',e=>{if(!act){if(e.pointerType==='mouse'&&!e.buttons){const d=devAt(e),c=cableAt(e);over=d;lead=portAt(e);if(lead){hov=lead.c;wait=null}else hover(e,c,d);el.style.cursor=c.d<14||d>=0||onCat(e)?'var(--c-point)':'var(--c-grab)'}return}if(e.pointerId!==act.id)return;if(!act.mv&&Math.hypot(e.clientX-act.x,e.clientY-act.y)<7)return;act.mv=1;const g=ground(e);
+ el.addEventListener('pointermove',e=>{if(!act){if(e.pointerType==='mouse'&&!e.buttons){const d=devAt(e),c=cableAt(e);over=d;lead=portAt(e);if(lead){hov=lead.c;wait=null}else hover(e,c,d);el.style.cursor=c.d<14||onCat(e)||onSurp(e)?'var(--c-point)':'var(--c-grab)'}return}if(e.pointerId!==act.id)return;if(!act.mv&&Math.hypot(e.clientX-act.x,e.clientY-act.y)<7)return;act.mv=1;const g=ground(e);
   if(act.k==='bend'&&g){sel=-1;tag=null;const D=drift(act.c,act.i)[act.h],B=act.c.h[act.h],tight=bend(act.c,act.h,g[0]+act.o[0]-(D[0]-B[0]),g[1]+act.o[1]-(D[1]-B[1]));if(tight&&!act.t){act.t=1;say(L('That’s as far as it stretches. Stretchier cable reaches further.'))}S.bent++}
   if(act.k==='tug'){if(S.paid&&!big.in&&act.y0)bigMove(e);return}
   if(act.k==='plug'){if(stock()<1){if(!act.t){act.t=1;say(L('No spare cables. Buy one, or unplug one.'))}return}const to=devAt(e);over=to;const A=port(act.d),Q=to>=0&&to!==act.d?port(to):g;if(Q){const x=Math.max(-10.4,Math.min(10.4,Q[0])),z=Math.max(-8,Math.min(8,Q[1]));ghostC=DEV[act.d].c;const n=24;setGhost(lift(Array.from({length:n+1},(_,i)=>{const t=i/n;return[A[0]+(x-A[0])*t,A[1]+(z-A[1])*t,BASE+Math.sin(t*Math.PI)*.35+(to<0?t*t*.5:0)]}),[freeSlot(act.d)>=0?[act.d,freeSlot(act.d)]:null,to>=0&&to!==act.d&&freeSlot(to)>=0?[to,freeSlot(to)]:null]));ghost.material=glow(ghostC)}}});
@@ -2180,9 +2189,8 @@ function world(){
  $('unplug').onclick=()=>{const i=tag?S.cables.indexOf(tag.c):-1;tag=null;held=false;if(i>=0)remove(i)};
  let rc=null;el.addEventListener('pointerdown',e=>{rc=e.button===2?[e.clientX,e.clientY]:null},true);el.addEventListener('pointerup',e=>{if(e.button!==2||!rc||act)return;const m=Math.hypot(e.clientX-rc[0],e.clientY-rc[1]);rc=null;const c=cableAt(e);if(!covered()&&m<6&&c.d<16)remove(c.i)});
  let ghostC='#fff',over=-1;
- const end=(e,drop)=>{if(!act||e.pointerId!==act.id)return;if(act.k==='plug'){if(act.mv&&drop&&stock()>0){const to=devAt(e);if(to>=0&&to!==act.d){const m=connect(act.d,to);if(m)say(m);else{devs[to].b=1;devs[act.d].b=1;sel=-1}}}else if(!act.mv&&drop)poke(act.d)}else if(act.k==='tug'){big.y=null;big.x=0;if(!act.mv){say(L('Drag the big plug down into the socket.'));noteT=6}}else if(act.k==='cat'){if(!act.mv)meow()}else if(!act.mv){sel=sel===act.i?-1:act.i;gsel=-1;tag=sel<0?null:{c:act.c,k:cableAt(e).k}}act=null;setGhost(null);ctl.enabled=!cv.on;el.style.cursor='var(--c-grab)';shop(true)};
+ const end=(e,drop)=>{if(!act||e.pointerId!==act.id)return;if(act.k==='plug'){if(act.mv&&drop&&stock()>0){const to=devAt(e);if(to>=0&&to!==act.d){const m=connect(act.d,to);if(m)say(m);else{devs[to].b=1;devs[act.d].b=1;sel=-1}}}else if(!act.mv)sel=gsel=-1}else if(act.k==='surp'){if(!act.mv&&drop)pickUp()}else if(act.k==='tug'){big.y=null;big.x=0;if(!act.mv){say(L('Drag the big plug down into the socket.'));noteT=6}}else if(act.k==='cat'){if(!act.mv)meow()}else if(!act.mv){sel=sel===act.i?-1:act.i;gsel=-1;tag=sel<0?null:{c:act.c,k:cableAt(e).k}}act=null;setGhost(null);ctl.enabled=!cv.on;el.style.cursor='var(--c-grab)';shop(true)};
  el.addEventListener('pointerleave',()=>{wait=hov=lead=null;if(!act)over=-1});el.addEventListener('pointerup',e=>{end(e,true);if(e.pointerType!=='mouse')over=-1});el.addEventListener('pointercancel',e=>end(e,false));
- let last=0;const poke=d=>{devs[d].b=1;const now=performance.now();if(now-last<180)return;last=now;let n=0;S.cables.forEach((c,i)=>{if(c.a===d){send(i,TAP());n++}});snd([900,500,180,620,240,760,420,140][d],[1800,900,420,1240,130,1100,1300,300][d],.14);gsel=d;sel=-1;if(!n)say(S.cables.some(c=>c.b===d)?L('This is where the signal lands. Tap the gadget it comes from.'):L('Drag from here to another gadget to plug in a cable: {0}.',L(DEV[d].n)))};
  ctl=new T.OrbitControls(cam,el);Object.assign(ctl,{enableDamping:!still,dampingFactor:.1,autoRotateSpeed:.6,minDistance:3.5,maxDistance:62,maxPolarAngle:1.5,screenSpacePanning:false,zoomSpeed:.9});
  let goal=null;const LOOK={top:[0,36,.4],front:[0,7.5,31],corner:[-18,13.5,23]};
  // --- cat view: the camera rides along behind the cat. Steer it, or let it drive
@@ -2238,7 +2246,7 @@ function world(){
  const CATS=['mrow.','I am the router now','drive faster','no.','I pressed a button. do not ask which one.','you may pet me. twice. not three times.','I am not lost. I am patrolling.','this vacuum has never vacuumed anything','I chewed the red one. it was spicy.','have you tried turning me off? you cannot.','I accept payment in tuna','my other car is a cardboard box','bug? I ate it.','I have nine lives and zero backups','404: patience not found','that was not a purr. that was the motor.','tidy cables are a dog thing','I sat on enter. it is live now.','the red dot is still out there','your chair is warm. it is mine now.','I reviewed your code. I knocked it off the table.','beep beep. royalty coming through.','I do not have a licence for this','wake me when it is dinner. or now. dinner is now.','mouse? the wireless kind is disappointing.','again. but behind the ear this time.','I run this network. you just pay for it.','I saw nothing. I also did it.'];
  // never the same line twice in a row
  let catWas='';const catLine=l=>{const t=any(l.filter(x=>x!==catWas));catWas=t;catSay(t)};
- const meow=()=>{cat.b=1;snd(620,980,.2,.08);setTimeout(()=>snd(980,520,.28,.07),150);const v=taxCat();if(v){float('+$'+f(v),vac.position.x,2,vac.position.z,'#ffc63f');catLine(['tax season','a pleasure doing business','I will be back','that is one tuna, exactly'])}else catLine(K('cat')&&Math.random()<.25?['not yet. a minute, human','I am counting']:CATS)};
+ const meow=()=>{cat.b=1;snd(620,980,.2,.08);setTimeout(()=>snd(980,520,.28,.07),150);catLine(CATS)};
  const drawBubs=dt=>{if(P.talk!=='off'&&S.cables.length&&(chatT-=dt)<0){chatT=P.talk==='lots'?2+Math.random()*5:15+Math.random()*22;chatter()}const W=stage.clientWidth,H=stage.clientHeight,box=[];for(let i=bubs.length;i--;){const b=bubs[i];b.t+=dt;if(b.t>b.life||P.talk==='off'){b.d.remove();b.w.remove();bubs.splice(i,1);continue}}
   for(const b of bubs){const n=still?b.text.length:Math.min(b.text.length,Math.floor(b.t*30));if(n!==b.n){b.n=n;b.d.querySelector('p span').textContent=b.text.slice(0,n);}v.copy(b.p);if(b.o)b.o.localToWorld(v);v.project(cam);const ax=(v.x+1)/2*W,ay=(1-v.y)/2*H,w=b.d.offsetWidth,h=b.d.offsetHeight;let bx=Math.max(10,Math.min(W-w-10,ax-w/2+b.side*w*.42)),by=Math.max(120,ay-h-46*U);for(const q of box)if(bx<q[0]+q[2]+8&&bx+w+8>q[0]&&by<q[1]+q[3]+8&&by+h+8>q[1])by=q[1]+q[3]+12;by=Math.min(by,H-h-150);box.push([bx,by,w,h]);const vis=v.z<1&&ax>-60&&ax<W+60,out=Math.min(1,(b.life-b.t)*5);b.d.style.cssText=`--c:${b.d.style.getPropertyValue('--c')};transform:translate(${bx}px,${by}px);opacity:${vis?out:0}`;
    const sx=Math.max(bx+16,Math.min(bx+w-16,ax)),below=by+h<ay-8,sy=below?by+h:by,m=below?Math.max(14,(ay-sy)*.6):-20,d=`M${sx} ${sy}C${sx} ${sy+m} ${ax} ${ay-m} ${ax} ${ay}`;b.w.style.opacity=vis?out:0;b.w.children[0].setAttribute('d',d);b.w.children[1].setAttribute('d',d);b.w.children[2].setAttribute('transform',`translate(${ax} ${ay})`)}};
@@ -2477,7 +2485,7 @@ const r0=i=>{const v=Math.sin(i*127.1+3.7)*43758.5;return v-Math.floor(v)};
   if(!suck)return;suckT+=dt/2.5;const t=suckT,q=Math.min(1,t/.62);devs.forEach((d,i)=>{const e=Math.max(0,Math.min(1,(q-i*.05)/.6)),k=e*e*e;d.g.position.set(DEV[i].x*(1-k),k*2.2,DEV[i].z*(1-k)+.6*k);d.g.rotation.y=DEV[i].r+k*7;d.g.scale.setScalar(Math.max(.01,1-k*.93))});vac.position.multiplyScalar(1-Math.max(0,q-.3));const e=Math.max(0,(t-.5)/.5);if(e>0){const k=Math.min(1,e*e*e);sc.scale.setScalar(Math.max(.004,1-k));sc.rotation.y=k*9}
   if(t>=1){suck=0;devs.forEach((d,i)=>{d.g.position.set(DEV[i].x,0,DEV[i].z);d.g.rotation.y=DEV[i].r});sc.scale.setScalar(1);sc.rotation.y=0;const f=done0;done0=null;f()}};
  view={cables:drawCables,enter(){goPlace(PLACE())},pull:pullIn,arrive(){if(!still)grow=0},apply:setup,look,cat(){catGo(!cv.on)},zoom:dolly,
-  devs(pop){devs.forEach((d,i)=>{const on=own(i)||SHOW>0;d.g.visible=on;if(pop&&i===ORDER[S.devs-1]){d.in=0;setTimeout(()=>{if(own(i))talk(i)},700)}})},rush(){devs[RACK].b=1;snd(300,1200,.3,.04);if(Math.random()<.5)kevin(any(['ESPRESSO.','cannot. stop. running.','I can hear colours','legs? what legs']))},calm(){while(fls.length)fls.pop().d.remove()},talk,hush(){for(const b of bubs)b.t=b.life+1},untag(){tag=wait=hov=lead=null;held=false},
+  devs(pop){devs.forEach((d,i)=>{const on=own(i)||SHOW>0;d.g.visible=on;if(pop&&i===ORDER[S.devs-1]){d.in=0;setTimeout(()=>{if(own(i))talk(i)},700)}})},rush(){devs[RACK].b=1;snd(300,1200,.3,.04);if(Math.random()<.5)kevin(any(['ESPRESSO.','cannot. stop. running.','I can hear colours','legs? what legs']))},calm(){while(fls.length)fls.pop().d.remove()},talk,hush(){for(const b of bubs)b.t=b.life+1},untag(){tag=wait=hov=lead=null;held=false},tax(v){float('+$'+f(v),vac.position.x,2,vac.position.z,'#ffc63f');if(Math.random()<.3)catLine(['tax season','a pleasure doing business','I will be back','that is one tuna, exactly'])},lucky(){gem.position.set(surp.x,.42,surp.z);snd(700,1050,.3,.04);if(!P.surp){P.surp=1;keep();say(L('Something golden is lying on the floor. Click it whenever you like, it waits for you.'));noteT=9}},picked(q,v){snd(520,1560,.35,.08);if(v)float('+$'+f(v),q.x,.9,q.z,'#ffc63f')},
   bump(i){devs[i].b=1},
   stage(pop,only){devs.forEach((d,i)=>{const st=SHOW||form(i);d.st=st;d.parts.forEach((p,k)=>{const on=k<st;if(on&&!p.u.visible&&pop)p.in=0;p.u.visible=on});const{u,own:m}=d.fin;u.rk.value=[0,.35,.7,1][st];u.rb.value=st===3?.75:0;for(const k of['matte','plas'])m[k].metalness=(k==='plas'?.05:0)+[0,.1,.35,.45][st];m.plas.roughness=[.34,.28,.2,.16][st];if(pop&&(only===undefined||only===i))d.b=1})},
   evolved(i,q){const e=$('found');e.hidden=true;void e.offsetWidth;e.innerHTML=`${L(DEV[i].n)} ${MK[q]}<b>${L(FORMS[i][q])}</b>${L('Signals worth {0}× more',dec(K('stick')?2.5:2))}${q===2?L(', and one more port'):''}`;e.hidden=false;foundT=3.6;setTimeout(()=>talk(i,NEWS()[i][q-1]),900);snd(260,1900,.6,.12);waves.push({t:0,m:(()=>{const m=new T.Mesh(new T.TorusGeometry(1,.05,8,60),new T.MeshBasicMaterial({color:DEV[i].c,transparent:true}));m.rotation.x=PI/2;m.position.set(DEV[i].x,.15,DEV[i].z);sc.add(m);return m})()})},
@@ -2512,6 +2520,7 @@ const r0=i=>{const v=Math.sin(i*127.1+3.7)*43758.5;return v-Math.floor(v)};
   dust.visible=Q()!=='low';cat.b=Math.max(0,cat.b-dt*1.6);ct.position.y=.24+Math.abs(Math.sin(cat.b*PI*2))*.22;{const c=still?0:clock;cat.h.rotation.y=Math.sin(c*.55)*.7;cat.h.rotation.z=Math.sin(c*.9)*.08;cat.tail.forEach((t,i)=>{const k=i/21,w=Math.sin(c*1.8-k*3.6)*.16*k;t.position.set(w+.4*k*k,.18+k*k*.75,-.42-Math.sin(k*2.4)*.3)})}
   if(!here0)bl.rotation.z-=dt*(still?0:6+FAN()*2);
   const hot=cross.length>COOL();
+  if(gem.visible=!!surp){gem.position.set(surp.x,.42+(still?0:Math.sin(clock*2)*.06),surp.z);gem.rotation.y=still?.5:clock*.8;if(cv.on&&cv.idle===0&&Math.hypot(vac.position.x-surp.x,vac.position.z-surp.z)<1)pickUp()}
   cross.forEach((x,i)=>{x.z=Math.max(0,(x.z||0)-dt*3);const k=knots[i];if(k){k.rotation.y+=dt*2;k.scale.setScalar(.7*(x.off?.55:(.5+.5*x.w)*(1+x.z*1.1)));if(x.off)k.material=glow(Math.sin(clock*31+i*7)>.75?'#fff3c0':'#2a3a44');k.position.y=(x.Y||.46)+(still?0:Math.sin(clock*3+i)*.04)+x.z*.15}});
   smoke.forEach((m,i)=>{m.visible=hot&&cross.length>0;if(!m.visible)return;m.userData.t+=dt*.6;if(m.userData.t>1){m.userData.t=0;m.userData.c=cross[Math.floor(Math.random()*cross.length)]}const c=m.userData.c||cross[0],t=m.userData.t;m.position.set(c.X+Math.sin(t*5+i)*.12,.6+t*1.4,c.Z);m.scale.setScalar(.4+Math.sin(t*Math.PI)*1.1)});
   pulses.forEach((p,i)=>{if(!pm[i]){pm[i]=new T.Mesh(ball,glow('#ffffff'));sc.add(pm[i])}const m=pm[i],r=rt[p.i],pts=r?.v;m.visible=!!pts&&p.t<1;if(!m.visible)return;const e=.07,q=p.t<e?p.t/e*(PRE+e*N):p.t>1-e?PRE+N+PRE-(1-p.t)/e*(PRE+e*N):PRE+p.t*N,k=Math.min(pts.length-2,Math.floor(q));m.position.copy(pts[k]).lerp(pts[k+1],q-k);m.material=glow(p.g?'#ffe9a0':DEV[S.cables[p.i].a].c);m.scale.setScalar(.68*Math.min(2,.95+p.k*.13)*(p.g?1.6:1))});for(let i=pulses.length;i<pm.length;i++)pm[i].visible=false;
@@ -2551,7 +2560,7 @@ const watch=()=>{const look=async()=>{if(document.hidden)return;try{const v=(awa
 $('upd').onclick=()=>{save();location.replace(location.pathname+'?v='+encodeURIComponent($('upd').dataset.v))};
 setInterval(save,3000);addEventListener('pagehide',save);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-window.crosstalk={steps,GOALS,met,goalsMet,buyPlug,PLUG,NRANK,wayAt,clue,tutGo,baked,music,snd,blip,get master(){return master},SONGS,pl,piece,songLen,posNow,skip,pause,seek,SPRINT,away,AWAY,get noteT(){return noteT},get view(){return view},PL,PERK,knotOf,perks3,doPull,pullCard,board,clean,CS,VS,get pulling(){return pulling},SIG,mkBus,note:tone,P,get ac(){return ac},get sigAt(){return sigAt},noDE,FORMS,MK,ORDER,formCost,upgrade,undo,own,get S(){return S},get cross(){return cross},get airy(){return airy},get rt(){return rt},gRate,DEV,TREE,step,solve,connect,unplug,bend,buyCable,buyDev,buySkill,level,gCost,cCost,skCost,skOpen,skMax,form,plugsOf,rate,stock,used,COOL,K,GAD,MIX,tree,mark(){dirty=true}};
+window.crosstalk={get surp(){return surp},soon(){surpT=0},pickUp,get goldT(){return goldT},GAP,get pulses(){return pulses},steps,GOALS,met,goalsMet,buyPlug,PLUG,NRANK,wayAt,clue,tutGo,baked,music,snd,blip,get master(){return master},SONGS,pl,piece,songLen,posNow,skip,pause,seek,SPRINT,away,AWAY,get noteT(){return noteT},get view(){return view},PL,PERK,knotOf,perks3,doPull,pullCard,board,clean,CS,VS,get pulling(){return pulling},SIG,mkBus,note:tone,P,get ac(){return ac},get sigAt(){return sigAt},noDE,FORMS,MK,ORDER,formCost,upgrade,undo,own,get S(){return S},get cross(){return cross},get airy(){return airy},get rt(){return rt},gRate,DEV,TREE,step,solve,connect,unplug,bend,buyCable,buyDev,buySkill,level,gCost,cCost,skCost,skOpen,skMax,form,plugsOf,rate,stock,used,COOL,K,GAD,MIX,tree,mark(){dirty=true}};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
