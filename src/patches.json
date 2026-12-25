@@ -1,5 +1,23 @@
 [
   {
+    "v": "1.1.0",
+    "at": "2026-12-25T22:29Z",
+    "en": [
+      "Space station: a small moon follows the ring on the floor. Crossings in its shadow count x3",
+      "Deep-sea lab: little fish rest on calm crossings. They count x3, and after a while x4",
+      "Both rooms have a skill of their own: Full moon makes the shadow bigger, Fish food brings more fish",
+      "The gadgets stand in different places in every room",
+      "Prices in these two rooms went up, because you earn more there"
+    ],
+    "de": [
+      "Raumstation: Ein kleiner Mond folgt dem Ring auf dem Boden. Kreuzungen in seinem Schatten zählen x3",
+      "Tiefseelabor: Kleine Fische ruhen sich auf ruhigen Kreuzungen aus. Die zählen x3 und nach einer Weile x4",
+      "Beide Räume haben einen eigenen Skill: Vollmond macht den Schatten größer, Fischfutter bringt mehr Fische",
+      "Die Gadgets stehen in jedem Raum woanders",
+      "Die Preise in diesen zwei Räumen sind gestiegen, weil du dort mehr verdienst"
+    ]
+  },
+  {
     "v": "1.0.0",
     "at": "2026-12-25T22:14Z",
     "en": [
