@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.8.2",
+    "at": "2026-12-25T19:09Z",
+    "en": [
+      "The labels on crossings have one color each and their dark outline again"
+    ],
+    "de": [
+      "Die Anzeige an Kreuzungen hat jetzt jeweils nur eine Farbe und wieder einen dunklen Rand"
+    ]
+  },
+  {
     "v": "0.8.1",
     "at": "2026-12-25T19:07Z",
     "en": [
