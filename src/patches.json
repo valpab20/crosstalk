@@ -1,5 +1,21 @@
 [
   {
+    "v": "1.2.0",
+    "at": "2026-12-25T23:18Z",
+    "en": [
+      "All gadgets earn 40% less, so everything brings in less money. The modem starts at $6, the PC at $12",
+      "Everything costs about 27% more",
+      "Numbers are easier to read: $1,000,000 instead of $1,000k",
+      "The names and prices in the skill tree have a dark background, so no wire runs through them"
+    ],
+    "de": [
+      "Alle Gadgets bringen 40% weniger, dadurch kommt überall weniger Geld rein. Das Modem startet mit $6, der Computer mit $12",
+      "Alles kostet etwa 27% mehr",
+      "Zahlen sind leichter zu lesen: $1 000 000 statt $1 000k",
+      "Namen und Preise im Skilltree haben einen dunklen Hintergrund, damit kein Kabel mehr durchläuft"
+    ]
+  },
+  {
     "v": "1.1.2",
     "at": "2026-12-25T23:12Z",
     "en": [

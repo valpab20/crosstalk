@@ -160,7 +160,7 @@ aside{background:var(--sun);border-left:1px solid var(--edge);padding:16px 14px;
 .nd{isolation:isolate}.nd .chip{z-index:1}.nd::before{content:"";position:absolute;z-index:0;left:50%;margin-left:-48px;width:96px;top:7px;height:60px;background:repeating-linear-gradient(#cfd6d2 0 6px,#0000 6px 12px);opacity:.75}.nd.core::before{margin-left:-67px;width:134px;top:-12px;height:98px}
 .nd .chip::after{content:"";position:absolute;left:6px;top:6px;width:7px;height:7px;border-radius:50%;background:#3a3458}
 .nd .i{width:36px;height:36px}
-.nd b{font:600 15px/1.15 var(--hand);text-shadow:0 0 5px #041713,0 0 3px #041713,0 1px 2px #041713;margin-top:5px}.nd em{font:400 21px/1 "VT323",monospace;color:#9fc9bb;text-shadow:0 0 4px #041713}
+.nd b{font:600 15px/1.15 var(--hand);margin-top:5px}.nd em{font:400 21px/1 "VT323",monospace;color:#9fc9bb}.nd b:not(:empty),.nd em:not(:empty){position:relative;z-index:1;background:#07261f;border-radius:4px;padding:2px 7px}
 .pips{position:absolute;bottom:5px;display:flex;gap:3px}.pips i{width:8px;height:5px;background:#0006;outline:1px solid #6a628f}.pips .y{background:#ffc95a;outline-color:#ffc95a}
 .nd.on .chip{color:#ffd98a;border-color:#c9973a;background:linear-gradient(145deg,#4a3320,#1c1220)}.nd.on .chip::after{background:#5ef2c0;box-shadow:none}
 .nd.full .chip{border-color:#ffd98a;background:linear-gradient(145deg,#c98a2a,#6b3f12);color:#fff6d6;box-shadow:0 5px 0 #03100d}
@@ -1163,9 +1163,9 @@ const dec=s=>de()?String(s).replace(/[.,]/g,c=>c==='.'?',':'.'):String(s); // 1,
 // text that sits in the page from the start: remember the English, then swap
 const fixed=[],labels=[];for(const root of document.querySelectorAll('main,aside,#tree,#tut')){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const t=n.data.trim();if(Object.hasOwn(DE,t))fixed.push([n,n.data,t])}for(const e of[root,...root.querySelectorAll('[aria-label]')])if(e.hasAttribute('aria-label'))labels.push([e,e.getAttribute('aria-label')])}
 const relabel=()=>{document.documentElement.lang=P.lang;for(const[n,raw,t]of fixed)n.data=raw.replace(t,()=>L(t));for(const[e,t]of labels)e.setAttribute('aria-label',L(t))};relabel();
-// whole numbers only. Big ones keep at least three digits in front of the unit: 1,234k instead of 1.23M
+// whole numbers only. Written out up to 9,999,999, then with a unit: 12M, 1B, 1,234M
 const UNIT=['','k','M','B','T','Qa','Qi','Sx','Sp'];
-const fEN=(n,R=Math.round)=>{if(n<1e5||P.fmt==='full'&&n<1e15)return R(n).toLocaleString('en');const e=Math.floor(Math.log10(n)+1e-9);let g=Math.floor(e/3);if(P.fmt==='sci'||g>8)return R(n/10**(e-2))+'e'+(e-2);if(n/1e3**g<99.9999)g--;return R(n/1e3**g+1e-6).toLocaleString('en')+UNIT[g]};
+const fEN=(n,R=Math.round)=>{const sci=P.fmt==='sci';if(n<(sci?1e5:1e7)||P.fmt==='full'&&n<1e15)return R(n).toLocaleString('en');const e=Math.floor(Math.log10(n)+1e-9);let g=Math.floor(e/3);if(sci||g>8)return R(n/10**(e-2))+'e'+(e-2);const v=n/1e3**g;if(v<9.9995&&Math.abs(v-Math.round(v))>1e-9)g--;return R(n/1e3**g+1e-6).toLocaleString('en')+UNIT[g]};
 const f=(n,R=Math.round)=>de()?fEN(n,R).replace(/,/g,'\u00a0'):fEN(n,R),fHave=n=>f(n,Math.floor); // fHave never shows more money than there is
 
 // ================= DATA AND BALANCE =================
@@ -1182,7 +1182,7 @@ const DEV=[
 // doubling at every crossing makes income climb fast, so prices climb along: cheap things stay cheap, late ones cost far more
 const STEEP=1.34,climb=p=>p>100?100*(p/100)**STEEP:p;
 // every price is a round, whole number
-const nice=x=>{const m=10**Math.max(0,Math.floor(Math.log10(x)+1e-9)-1);return Math.round(x/m)*m},PRICE=5.5,priceOf=(p,less=1)=>nice(PRICE*climb(p)*CS()*less);
+const nice=x=>{const m=10**Math.max(0,Math.floor(Math.log10(x)+1e-9)-1);return Math.round(x/m)*m},PRICE=7,priceOf=(p,less=1)=>nice(PRICE*climb(p)*CS()*less);
 const devCost=()=>priceOf(DEV[ORDER[S.devs]].cost);
 const RACK=7,GAD=7,ORDER=[0,1,2,3,4,6,5],rank=i=>ORDER.indexOf(i); // the rack is yours from the start; the other seven are bought in order
 const own=i=>i===RACK||rank(i)<S.devs;
@@ -1271,7 +1271,7 @@ const SPOTS=DEV.map(d=>[d.x,d.z,d.r]),SEATS=[[0,1,2,3,4,5,6,7],[3,5,1,6,0,7,2,4]
 const setPlace=()=>{const p=PL[PLACE()];DEV.forEach((d,i)=>[d.x,d.z,d.r]=SPOTS[SEATS[PLACE()][i]]);PL[0].hints=PL[0].hints||[...HINTS];p.dev.forEach((d,i)=>{DEV[i].n=d.n;DEV[i].say=d.say});p.forms.forEach((a,i)=>FORMS[i]=a);Object.assign(MIX,p.mix);p.hints.forEach((h,i)=>HINTS[i]=h);made=''};
 
 const GBASE=[15,30,150,4000,180000,45000000,6000000,300];
-const form=i=>formOf(S.gl[i]),val=i=>VS()*10*DEV[i].v*1.155**S.gl[i]*(K('stick')?3:2)**form(i)*GAIN();
+const form=i=>formOf(S.gl[i]),val=i=>VS()*6*DEV[i].v*1.155**S.gl[i]*(K('stick')?3:2)**form(i)*GAIN();
 const lvCost=(i,l)=>priceOf(GBASE[i]*1.62**l,(1-.1*K('duck'))*.9**PK('cheap')),gCost=i=>lvCost(i,S.gl[i]);
 // the price of every level still missing until the next form; 0 once a gadget has its final form
 const formCost=i=>{const to=FORM[form(i)];let c=0;if(to)for(let l=S.gl[i];l<to;l++)c+=lvCost(i,l);return c};
@@ -1309,7 +1309,7 @@ function clean(o){if(!o||![1,2,3,4,5].includes(o.v)||!o.lv||!Array.isArray(o.cab
  refund=0;if(o.v<3){const b=.8**n(o.sk?.bulk,0,3);for(let l=CMAX;l<Math.min(23,Math.floor(n(o.lv.cable,0,23)));l++)refund+=8*2.15**l*b;if(o.sk?.sock===2)refund+=810000*14.4;refund=Math.round(refund);z.money+=refund}
  if(o.v===1){const c=refund;refund=0;for(const[k,b,g]of[['leak',24,1.9],['speed',25,1.75],['cool',35,1.8],['slack',20,2.1],['bend',150,14]])for(let i=0,l=Math.floor(n(o.lv[k],0,60));i<l;i++)refund+=b*g**i;refund=Math.round(refund);z.money+=refund;refund+=c}
  else{if(o.sk?.night&&!o.sk.cof)o.sk={...o.sk,cof:o.sk.night};for(const t of TREE)if(t.id!=='core'&&o.sk&&Number.isFinite(o.sk[t.id]))z.sk[t.id]=Math.floor(n(o.sk[t.id],0,t.id==='room'?z.stage%3?4:0:t.max));if(Array.isArray(o.gl))z.gl=z.gl.map((_,i)=>Math.floor(n(o.gl[i],0,500)))}
- if(o.u!==1){z.money*=PRICE;refund*=PRICE}z.money=Math.round(z.money);refund=Math.round(refund);
+ if(o.u!==1){z.money*=5.5;refund*=5.5}z.money=Math.round(z.money);refund=Math.round(refund);
  z.found=[...new Set(Array.isArray(o.found)?o.found:[])].filter(k=>typeof k==='string'&&Object.hasOwn(MIX,k));z.won=z.found.length>=NMIX;z.paid=o.paid===true;
  const B=(z.sk.be1||0)+(z.sk.be2||0),use=Array(DEV.length).fill(0);for(const c of o.cables){if(!c||z.cables.length>z.lv.cable||!(Number.isInteger(c.a)&&Number.isInteger(c.b)&&c.a!==c.b&&Math.min(c.a,c.b)>=0&&[c.a,c.b].every(d=>d===RACK||rank(d)<z.devs))||use[c.a]>=plugsOf(c.a,z)||use[c.b]>=plugsOf(c.b,z))continue;use[c.a]++;use[c.b]++;
   const h=Array.isArray(c.h)&&c.h.length===1+B&&c.h.every(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1]))?c.h.map(p=>{const k=o.v<4?1.3:1;/* the room grew in version 4 */return[n(p[0]*k,-ROOM.x,ROOM.x),n(p[1]*k,-ROOM.z,ROOM.z)]}):null;z.cables.push({a:c.a,b:c.b,h:h||Array.from({length:1+B},(_,i)=>{const q=(i+1)/(2+B),A=DEV[c.a],E=DEV[c.b];return[(A.x+(E.x-A.x)*q)*.8,(A.z+(E.z-A.z)*q)*.8]}),w:n(c.w,0,1),s:Array.isArray(c.s)?[c.s[0],c.s[1]]:[],...(c.p&&z.stage%3===1&&z.cables.filter(q=>q.p).length<PINS?{p:1}:{})})}seat(z);return z}
@@ -1397,7 +1397,7 @@ function upgrade(i){const to=FORM[form(i)];if(P.qty==='form'&&to){if(S.money<for
 const gain=v=>{v=Math.round(v);S.money+=v;S.earned+=v;S.total+=v};
 // a blend is a pair of gadgets that had a cable between them at least once. The direction does not matter
 function blends(){for(const c of S.cables){const k=Math.min(c.a,c.b)+'-'+Math.max(c.a,c.b);if(S.found.includes(k)||!Object.hasOwn(MIX,k))continue;const was=wayAt();S.found.push(k);wayNews(was);
- const gift=Math.max(30*VS(),rate()*5*(K('gift')?5:1));gain(gift);view.found(k,gift);if(S.found.length>=NMIX&&!S.won){S.won=true;setTimeout(()=>book(true),2600)}}}
+ const gift=Math.max(18*VS(),rate()*5*(K('gift')?5:1));gain(gift);view.found(k,gift);if(S.found.length>=NMIX&&!S.won){S.won=true;setTimeout(()=>book(true),2600)}}}
 function step(dt){if(PLACE()&&(driftT-=dt)<0){driftT=still?.5:DRIFT;dirty=true}if(dirty)solve();blends();S.t+=dt;S.pt+=dt;taxCat();luck(dt);if(PLACE()===2)swim(dt);const sp=slow(),d=dt*sp,sprint=SPRINT();if(sprint>1&&S.t%60<dt)view.rush();
  S.cables.forEach((c,i)=>{c.w=(c.w??0)+d/GAP()*sprint;if(c.w>=1){c.w%=1;send(i)}});
  const again=[];for(const p of pulses){const c=S.cables[p.i],r=rt[p.i],o=p.t;p.t+=d*(3.6+.15*SPD())/Math.max(1,r.len);
@@ -1622,8 +1622,8 @@ function hint(){if(noteT>0)return note;if(!P.hints||tutOn())return'';if(S.paid)r
  if(cross.length>5&&airy<cross.length*CROWD)return L('The grey crossings are too crowded and halve your signals. Spread the cables out for x2.');
  if(PLACE()===1&&S.pt%90>74)return L('The moon follows the ring on the floor. Crossings in its shadow count x3.');
  if(PLACE()===2&&S.pt%90>74)return L('A fish rests where the current moves a crossing only a little, for example close to a gadget. After a while it counts x4.');
- if(!ranks()&&S.money>=110*CS())return L('Open the skill tree and spend your first money there.');
- if(S.gl.every(l=>!l)&&S.money>=66*CS())return L('Upgrade a gadget in the workshop. At level 5 it changes form!');
+ if(!ranks()&&S.money>=140*CS())return L('Open the skill tree and spend your first money there.');
+ if(S.gl.every(l=>!l)&&S.money>=84*CS())return L('Upgrade a gadget in the workshop. At level 5 it changes form!');
  if(stock()>0&&S.t%16<8)return L('You have a spare cable. The gadget you drag from decides its data.');
  if(S.devs===3&&S.found.length<3)return L('Connect the newest gadget to the others to find new blends.');
  if(PLACE()===1&&S.pt%40<14&&!S.cables.some(c=>c.p))return L('Cables drift up here. Point at one and press Pin to hold it still.');
@@ -1645,7 +1645,7 @@ const PAGES={
  Sound:[['range','vol','Volume',[0,100,5,'%']],['check','fx','Sound effects','Blips for signals, blends and purchases'],['h','Packet sound'],['seg','sig',[['keys','Soft keys'],['drops','Water drops'],['box','Music box'],['wood','Wooden taps'],['pad','Warm pad'],['old','Old blips']]],['range','sigVol','Packet volume',[0,100,5,'%']],['h','Background'],['range','music','Music',[0,100,5,'%']],['range','hum','Room hum',[0,100,5,'%']]],
  View:[['h','Camera'],['acts',[['Default','cam:home'],['Top','cam:top'],['Front','cam:front'],['Corner','cam:corner'],['Zoom in','zoom:.8'],['Zoom out','zoom:1.25']]],['check','auto','Slow auto-turn','The room rotates by itself'],['range','fov','Field of view',[20,70,1,'°']],['h','Mouse and touch'],['range','turn','Turn and pan speed',[20,250,10,'%']],['range','zoom','Zoom speed',[20,250,10,'%']],['check','leftTurn','Turn with the left button','Off: left drag moves, right drag turns. On: the other way round.'],['check','invT','Invert turning'],['check','invZ','Invert zoom']],
  Graphics:[['h','Quality'],['seg','quality',[['low','Low'],['mid','Medium'],['high','High']]],['range','bright','Room brightness',[50,200,10,'%']],['h','On screen'],['check','nums','Income pop-ups','Shows +$ when a signal arrives'],['check','mults','Crossing labels','Shows what each crossing does to a signal: x2 with room, x0.5 when crowded'],['h','How chatty are the gadgets?'],['seg','talk',[['off','Silent'],['some','Now and then'],['lots','Nonstop']]],['check','knobs','Bend handles','The white dots on cables. You can still bend without them.'],['check','calm','Reduce motion','Stops idle movement and camera drift'],['check','fps','Frame rate'],['h','Last start'],['info']],
- Game:[['h','Language / Sprache'],['seg','lang',[['en','English'],['de','Deutsch']]],['h','Gameplay'],['check','hints','Hints','Tips at the bottom of the room'],['acts',[['Show the tutorial','tut']]],['check','pause','Pause while the menu is open'],['h','Large numbers'],['seg','fmt',[['short','12,300k'],['sci','123e5'],['full','12,300,000']]],['h','Your save'],['save']],
+ Game:[['h','Language / Sprache'],['seg','lang',[['en','English'],['de','Deutsch']]],['h','Gameplay'],['check','hints','Hints','Tips at the bottom of the room'],['acts',[['Show the tutorial','tut']]],['check','pause','Pause while the menu is open'],['h','Large numbers'],['seg','fmt',[['short','12M'],['sci','123e5'],['full','12,300,000']]],['h','Your save'],['save']],
  Versions:[],
  Controls:[['keys',[['Drag a gadget','Plug a cable into another gadget'],['Click something golden','Pick up a surprise'],['Drag a cable','Bend it'],['Point at a gadget','See what it earns'],['Point at a cable','See what it earns and unplug it'],['Right-click a cable','Unplug it'],['Ctrl+Z','Put the last cable back'],['Drag empty space','Move around, also WASD (one finger on touch)'],['Right-drag','Turn the room (two fingers on touch)'],['Scroll, pinch','Zoom'],['T','Open or close the skill tree (right-click also closes it)'],['1, 2','Buy a cable or the next gadget'],['3 to 9','Upgrade a gadget'],['R','Reset the view'],['C','Cat View: follow the cat and drive it with WASD'],['J, K, L','Previous song, pause, skip'],['P, O','Open the playlist, turn shuffle on or off'],['B','Blend book'],['M','Mute'],['Esc, or click outside','Close what is open']]]]};
 let tab='Sound';const unit={};
@@ -1767,7 +1767,7 @@ function pullCard(o=$('pull').hidden){if(o&&(!S.paid||pulling))return;$('pull').
 const perkDraw=()=>{$('perks').innerHTML=perks3().map(k=>`<button data-k="${k}" aria-pressed="${k===perkOn}"><b>${L(PERK[k][0])}</b><span>${L(PERK[k][1])}</span></button>`).join('');$('pullGo').setAttribute('aria-disabled',!perks3().includes(perkOn))};
 $('perks').onclick=e=>{const b=e.target.closest('button');if(b){perkOn=b.dataset.k;perkDraw();$('perks').querySelector('[aria-pressed=true]').focus();snd(500,900,.1)}};
 $('pullX').onclick=()=>pullCard(false);$('pullB').onclick=()=>pullCard(true);$('pullGo').onclick=()=>{if(perks3().includes(perkOn))doPull(perkOn);else snd(150,120,.1)};
-function nextRun(k,perk){const z=fresh();z.stage=S.stage+1;z.knots=[...S.knots,{...k,k:perk}];z.total=S.total;z.pt=S.pt;z.sd=S.sd;S=z;if(PK('start')){S.money=Math.round(330*CS())*PK('start');S.devs=3;S.lv.cable=Math.min(CMAX,2*PK('start'))}perkOn=''}
+function nextRun(k,perk){const z=fresh();z.stage=S.stage+1;z.knots=[...S.knots,{...k,k:perk}];z.total=S.total;z.pt=S.pt;z.sd=S.sd;S=z;if(PK('start')){S.money=Math.round(420*CS())*PK('start');S.devs=3;S.lv.cable=Math.min(CMAX,2*PK('start'))}perkOn=''}
 function doPull(perk){if(pulling||!S.paid)return;const k=knotOf();try{localStorage.setItem(BACKUP(),JSON.stringify(S))}catch(e){}pulling=true;$('pull').hidden=true;view.untag();sel=gsel=-1;snd(90,900,1.6,.12);
  // the new run is saved straight away, so closing the page halfway loses nothing
  const old=S;nextRun(k,perk);const neu=S;save();hold=true;S=old; // no autosave of the old room from here on
