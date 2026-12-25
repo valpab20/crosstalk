@@ -27,7 +27,7 @@ if (!single) {
     .replace(/<script src="(vendor\/[^"]+\.js)"/g, (_, f) => `<script src="${f}?h=${print(f)}"`) // the address changes only when the file does
     .replace(/<link[^>]*fonts\.googleapis[^>]*>/, '<link rel="stylesheet" href="vendor/fonts/fonts.css">')
     .replace(/<meta name="claude:search"[^>]*>\n?/, '')
-    .replace('<title>Crosstalk prototype</title>', `<title>Crosstalk</title>
+    .replace('<title>Crosstalk</title>', `<title>Crosstalk</title>
 <meta name="description" content="An incremental game about messy cables. Cross them, mix their data, and never tidy up.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e0c1f'/%3E%3Cpath d='M4 9C16 9 16 23 28 23' stroke='%235ef2c0' stroke-width='4' fill='none'/%3E%3Cpath d='M4 23C16 23 16 9 28 9' stroke='%23ff7ab8' stroke-width='4' fill='none'/%3E%3C/svg%3E">`);
   if (/https:\/\/(cdn|fonts)\./.test(page)) stop('something is still loaded from another site');

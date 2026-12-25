@@ -1,5 +1,25 @@
 [
   {
+    "v": "1.0.0",
+    "at": "2026-12-25T22:14Z",
+    "en": [
+      "The first full version of Crosstalk",
+      "Three rooms: the bedroom, the space station and the deep-sea lab",
+      "Messy cables pay: every crossing with enough room doubles a packet",
+      "No clicking needed: your cables earn on their own, and the cat collects her tax",
+      "Whole numbers everywhere, and gadgets show what they add per cable",
+      "A skill tree, blends to find, golden surprises, four songs and a leaderboard"
+    ],
+    "de": [
+      "Die erste volle Version von Crosstalk",
+      "Drei Räume: das Schlafzimmer, die Raumstation und das Tiefseelabor",
+      "Kabelsalat lohnt sich: Jede Kreuzung mit genug Platz verdoppelt ein Paket",
+      "Kein Klicken nötig: Deine Kabel verdienen von selbst, und die Katze holt sich ihre Steuer",
+      "Überall ganze Zahlen, und Gadgets zeigen, was sie pro Kabel dazugeben",
+      "Ein Skilltree, Mixe zum Finden, goldene Überraschungen, vier Lieder und eine Rangliste"
+    ]
+  },
+  {
     "v": "0.10.1",
     "at": "2026-12-25T22:11Z",
     "en": [
