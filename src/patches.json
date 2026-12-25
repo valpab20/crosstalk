@@ -1,5 +1,25 @@
 [
   {
+    "v": "0.10.0",
+    "at": "2026-12-25T21:59Z",
+    "en": [
+      "New values: everything is a whole number now, no more decimals",
+      "The modem starts at $10 per packet, the PC at $20. What two gadgets show adds up exactly to what their cable pays",
+      "Prices grew along with the values and are round numbers. Your money was converted",
+      "Gadgets show $ / packet sent",
+      "Big numbers look like 1,234k instead of 1.23M",
+      "Go-faster stickers: new forms multiply value by 3 instead of 2.5"
+    ],
+    "de": [
+      "Neue Werte: Alles ist jetzt eine ganze Zahl, keine Kommazahlen mehr",
+      "Das Modem startet mit $10 pro Paket, der Computer mit $20. Was zwei Gadgets anzeigen, ergibt zusammen genau das, was ihr Kabel bringt",
+      "Die Preise sind mitgewachsen und jetzt runde Zahlen. Dein Geld wurde umgerechnet",
+      "Gadgets zeigen $ / gesendetes Paket",
+      "Große Zahlen sehen jetzt so aus: 1 234k statt 1,23M",
+      "Der Skill für neue Formen gibt 3× Wert statt 2,5×"
+    ]
+  },
+  {
     "v": "0.9.2",
     "at": "2026-12-25T21:52Z",
     "en": [

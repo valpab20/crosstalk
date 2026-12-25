@@ -903,7 +903,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Signals that pass two different kinds of data pay 30% more":"Signale, die zwei verschiedene Datenarten kreuzen, bringen 30% mehr",
 "Swirl before transmitting.":"Vor dem Senden schwenken.",
 "Go-faster stickers":"Rennstreifen",
-"New gadget forms multiply value by 2.5 instead of 2":"Neue Gadget-Formen geben 2,5× Wert statt 2×",
+"New gadget forms multiply value by 3 instead of 2":"Neue Gadget-Formen geben 3× Wert statt 2×",
 "Scientifically proven, by the toaster.":"Wissenschaftlich bewiesen. Vom Toaster.",
 "Rubber soul":"Gummiseele",
 "Cables stretch further":"Kabel lassen sich weiter dehnen",
@@ -1041,7 +1041,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Upgrade a gadget in the workshop. At level 5 it changes form!":"Upgrade ein Gadget in der Werkstatt. Auf Level 5 ändert es seine Form!",
 "You have a spare cable. The gadget you drag from decides its data.":"Du hast noch ein Kabel übrig. Das Gadget, von dem du ziehst, bestimmt die Daten.",
 "Cross the toaster’s cable with the others to find new blends.":"Kreuze das Kabel vom Toaster mit den anderen, um neue Mixe zu finden.",
-"Level {0}, {1} of {2} ports free.":"Level {0}, {1} von {2} Ports frei.","${0} a signal":"${0}/Signal",
+"Level {0}, {1} of {2} ports free.":"Level {0}, {1} von {2} Ports frei.","${0} / packet sent":"${0} / gesendetes Paket","Signals per minute":"Signale pro Minute",
 "{0} at level {1}.":"{0} ab Level {1}.",
 "Final form.":"Letzte Form.",
 "{0} for ${1}":"{0} für ${1}",
@@ -1163,8 +1163,10 @@ const dec=s=>de()?String(s).replace(/[.,]/g,c=>c==='.'?',':'.'):String(s); // 1,
 // text that sits in the page from the start: remember the English, then swap
 const fixed=[],labels=[];for(const root of document.querySelectorAll('main,aside,#tree,#tut')){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const t=n.data.trim();if(Object.hasOwn(DE,t))fixed.push([n,n.data,t])}for(const e of[root,...root.querySelectorAll('[aria-label]')])if(e.hasAttribute('aria-label'))labels.push([e,e.getAttribute('aria-label')])}
 const relabel=()=>{document.documentElement.lang=P.lang;for(const[n,raw,t]of fixed)n.data=raw.replace(t,()=>L(t));for(const[e,t]of labels)e.setAttribute('aria-label',L(t))};relabel();
-const fEN=n=>P.fmt==='full'&&n>=10&&n<1e15?Math.round(n).toLocaleString('en'):P.fmt!=='short'&&n>=1e4?n.toExponential(2).replace('+',''):n<100&&Math.round(n*10)%10?n.toFixed(1):n<1e4?Math.round(n).toLocaleString('en'):n<1e6?(n/1e3).toFixed(1)+'k':n<1e9?(n/1e6).toFixed(2)+'M':n<1e12?(n/1e9).toFixed(2)+'B':n<1e15?(n/1e12).toFixed(2)+'T':n<1e27?(e=>(n/10**e).toFixed(2)+{15:'Qa',18:'Qi',21:'Sx',24:'Sp'}[e])(Math.floor(Math.log10(n)/3+1e-9)*3):n.toExponential(2).replace('+','');
-const f=n=>dec(fEN(n)),fHave=n=>{const q=n<100?10:1;return f(n<1e4||P.fmt==='full'?Math.floor(n*q+1e-6)/q:n)}; // fHave never shows more money than there is
+// whole numbers only. Big ones keep at least three digits in front of the unit: 1,234k instead of 1.23M
+const UNIT=['','k','M','B','T','Qa','Qi','Sx','Sp'];
+const fEN=(n,R=Math.round)=>{if(n<1e5||P.fmt==='full'&&n<1e15)return R(n).toLocaleString('en');const e=Math.floor(Math.log10(n)+1e-9);let g=Math.floor(e/3);if(P.fmt==='sci'||g>8)return R(n/10**(e-2))+'e'+(e-2);if(n/1e3**g<99.9999)g--;return R(n/1e3**g+1e-6).toLocaleString('en')+UNIT[g]};
+const f=(n,R=Math.round)=>de()?fEN(n,R).replace(/,/g,'\u00a0'):fEN(n,R),fHave=n=>f(n,Math.floor); // fHave never shows more money than there is
 
 // ================= DATA AND BALANCE =================
 // x,z = place in the room; r = facing; v = value of one signal
@@ -1178,8 +1180,10 @@ const DEV=[
  {n:'Arcade',c:'#ff7ab8',v:110,x:9.3,z:3.4,r:-Math.PI/2,cost:80000000,q:'Accepts coins, cables and souls',say:['INSERT CABLE','HI SCORE: not you','pew pew','continue? 9… 8…']},
  {n:'Server rack',c:'#a6ff4d',x:-1.6,z:-7.1,r:0,q:'Grows with every upgrade',say:['i am fine','please do not touch the duck','the hamster unionised','uptime: yes','who unplugged port 7'],get v(){return (1+ranks())*(K('pot')?2:1)}}];
 // doubling at every crossing makes income climb fast, so prices climb along: cheap things stay cheap, late ones cost far more
-const STEEP=1.3,climb=p=>p>100?100*(p/100)**STEEP:p;
-const devCost=()=>Math.round(climb(DEV[ORDER[S.devs]].cost)*CS());
+const STEEP=1.34,climb=p=>p>100?100*(p/100)**STEEP:p;
+// every price is a round, whole number
+const nice=x=>{const m=10**Math.max(0,Math.floor(Math.log10(x)+1e-9)-1);return Math.round(x/m)*m},PRICE=5.5,priceOf=(p,less=1)=>nice(PRICE*climb(p)*CS()*less);
+const devCost=()=>priceOf(DEV[ORDER[S.devs]].cost);
 const RACK=7,GAD=7,ORDER=[0,1,2,3,4,6,5],rank=i=>ORDER.indexOf(i); // the rack is yours from the start; the other seven are bought in order
 const own=i=>i===RACK||rank(i)<S.devs;
 const MIX={'0-1':'Cat pictures','0-2':'Burnt emails','0-3':'Lag','0-4':'Cold calls','0-5':'Phishing','0-6':'High-score spam','0-7':'Packet storm','1-2':'Toast notifications','1-3':'Homework excuses','1-4':'Frozen screens','1-5':'Screensavers','1-6':'Pixel art','1-7':'Blue screens','2-3':'Speedrun snacks','2-4':'Lukewarm takes','2-5':'Fish fingers','2-6':'Hot streaks','2-7':'Hot swaps','3-4':'Cooldown timers','3-5':'Fishing minigames','3-6':'Boss fights','3-7':'Dedicated servers','4-5':'Sushi','4-6':'Ice levels','4-7':'Cold storage','5-6':'Water levels','5-7':'Data lakes','6-7':'Coin mining'};
@@ -1202,7 +1206,7 @@ const TREE=[
  ['tap',2.5,2.1,['bl1'],'Extra hands','hand',4,1700,7.2,()=>'Every cable sends more signals per second','Nobody asked whose hands.'],
  ['gift',3.15,.8,['bl1'],'Gift wrap','gift',1,600000,1,()=>'New blends pay out five times as much cash','It is a cable. It is always a cable.'],
  ['con',4.5,.8,['gift'],'Connoisseur','flask',1,67000000,1,()=>'Signals that pass two different kinds of data pay 30% more','Swirl before transmitting.'],
- ['stick',5.8,0,['knot','con'],'Go-faster stickers','star',1,1500000000,1,()=>'New gadget forms multiply value by 2.5 instead of 2','Scientifically proven, by the toaster.'],
+ ['stick',5.8,0,['knot','con'],'Go-faster stickers','star',1,1500000000,1,()=>'New gadget forms multiply value by 3 instead of 2','Scientifically proven, by the toaster.'],
  ['sl1',0,1.45,['core'],'Rubber soul','stretch',4,20,3.6,()=>'Cables stretch further','Boing.'],
  ['bulk',1.1,2.7,['sl1'],'Bulk order','box',4,39000,7.2,()=>'New cables get cheaper','Arrives in one box inside nine boxes.'],
  ['be1',0,2.75,['sl1'],'Yoga for cables','bend',1,8200,1,()=>'Every cable gets a second bend','Downward-facing ethernet.'],
@@ -1223,7 +1227,7 @@ const TREE=[
 ].map(a=>({id:a[0],x:a[1],y:a[2],par:a[3],n:a[4],ic:a[5],max:a[6],base:a[7],g:a[8],d:a[9],q:a[10]}));
 const SK=Object.fromEntries(TREE.map(t=>[t.id,t])),K=id=>S.sk[id]||0;
 const ranks=()=>TREE.reduce((s,t)=>s+(t.id==='core'?0:K(t.id)),0);
-const skOpen=t=>t.par.some(p=>p==='core'||K(p)>0),skCost=t=>Math.round(CS()*climb(t.base*t.g**K(t.id))),skMax=t=>t.id==='core'||K(t.id)>=t.max;
+const skOpen=t=>t.par.some(p=>p==='core'||K(p)>0),skCost=t=>priceOf(t.base*t.g**K(t.id)),skMax=t=>t.id==='core'||K(t.id)>=t.max;
 // Kevin's sprint: the first seconds of every minute, for all cables
 const SPRINT=()=>S.t%60<10*K('cof')?2:1;
 const SPD=()=>K('sp1')+K('sp2')+K('tap'),SLK=()=>K('sl1')+K('sl2')*1.4,BND=()=>K('be1')+K('be2'),FAN=()=>K('co1')+K('co2');
@@ -1262,18 +1266,18 @@ for(const p of[1,2]){const d=PL[p].dev;PL[p].dev=[d[0],d[1],d[2],d[3],d[6],d[4],
 const setPlace=()=>{const p=PL[PLACE()];PL[0].hints=PL[0].hints||[...HINTS];p.dev.forEach((d,i)=>{DEV[i].n=d.n;DEV[i].say=d.say});p.forms.forEach((a,i)=>FORMS[i]=a);Object.assign(MIX,p.mix);p.hints.forEach((h,i)=>HINTS[i]=h);made=''};
 
 const GBASE=[15,30,150,4000,180000,45000000,6000000,300];
-const form=i=>formOf(S.gl[i]),val=i=>VS()*1.8*DEV[i].v*1.155**S.gl[i]*(K('stick')?2.5:2)**form(i)*GAIN();
-const lvCost=(i,l)=>Math.round(CS()*climb(GBASE[i]*1.62**l)*(1-.1*K('duck'))*.9**PK('cheap')),gCost=i=>lvCost(i,S.gl[i]);
+const form=i=>formOf(S.gl[i]),val=i=>VS()*10*DEV[i].v*1.155**S.gl[i]*(K('stick')?3:2)**form(i)*GAIN();
+const lvCost=(i,l)=>priceOf(GBASE[i]*1.62**l,(1-.1*K('duck'))*.9**PK('cheap')),gCost=i=>lvCost(i,S.gl[i]);
 // the price of every level still missing until the next form; 0 once a gadget has its final form
 const formCost=i=>{const to=FORM[form(i)];let c=0;if(to)for(let l=S.gl[i];l<to;l++)c+=lvCost(i,l);return c};
 const planCost=i=>P.qty==='form'&&formCost(i)||gCost(i);
 const plugsOf=(i,s=S)=>3+(s.sk.sock||0)+(formOf(s.gl[i])>=2?1:0);
-const CMAX=11,cCost=()=>Math.round(CS()*8*3**S.lv.cable*.8**K('bulk'));
+const CMAX=11,cCost=()=>nice(PRICE*CS()*8*3**S.lv.cable*.8**K('bulk'));
 
 // what a skill changes, read from the same formulas the game runs on: [name of the stat, its value right now]
-const p1=x=>dec(+(100*x).toFixed(1))+'%',STAT={sp1:['Signals per second',()=>dec((1/GAP()).toFixed(2))],gold:['Golden signals',()=>p1(GLD())],echo:['Free reruns',()=>p1(.08*K('echo'))],lk1:['Gadget values',()=>'×'+dec(GAIN().toFixed(2))],kin:['Same form on both ends',()=>K('kin')?'150%':'100%'],
+const p1=pct,STAT={sp1:['Signals per minute',()=>Math.round(60/GAP())],gold:['Golden signals',()=>p1(GLD())],echo:['Free reruns',()=>p1(.08*K('echo'))],lk1:['Gadget values',()=>'+'+pct(GAIN()-1)],kin:['Same form on both ends',()=>K('kin')?'150%':'100%'],
  res:['Pay at 5+ crossings',()=>K('res')?'150%':'100%'],knot:['Income per extra crossing',()=>K('knot')?'+1%':'+0%'],bl1:['Income per blend',()=>`+${BLD()}%`],gift:['Cash for a new blend',()=>K('gift')?'5×':'1×'],
- con:['Pay with two data kinds',()=>K('con')?'130%':'100%'],stick:['Value per new form',()=>K('stick')?dec('2.5')+'×':'2×'],sl1:['Cable stretch',()=>'+'+p1(.2*SLK())],bulk:['Cable prices',()=>p1(.8**K('bulk'))],be1:['Bends per cable',()=>1+BND()],sock:['Ports per gadget',()=>3+K('sock')],
+ con:['Pay with two data kinds',()=>K('con')?'130%':'100%'],stick:['Value per new form',()=>K('stick')?'3×':'2×'],sl1:['Cable stretch',()=>'+'+p1(.2*SLK())],bulk:['Cable prices',()=>p1(.8**K('bulk'))],be1:['Bends per cable',()=>1+BND()],sock:['Ports per gadget',()=>3+K('sock')],
  ham:['Hamster income',()=>`+${15*K('ham')}%`],cat:['Cat pays',()=>K('cat')?L('20 s of income'):L('nothing')],duck:['Upgrade prices',()=>p1(1-.1*K('duck'))],pot:['Main machine value',()=>K('pot')?'2×':'1×'],cof:['Sprint per minute',()=>10*K('cof')+' s'],co1:['Cooled crossings',()=>COOL()],
  hot:['Speed at double heat',()=>p1(.5**(K('hot')?.7:1)).replace(/[.,]\d/,'')],siren:['Pay while overheated',()=>K('siren')?'140%':'100%'],omega:['All income',()=>K('omega')?'3×':'1×']};
 {const h=STAT.hot;STAT.hot=null;Object.defineProperty(STAT,'hot',{get:()=>PLACE()===2?['Crossings that short out',()=>K('hot')?'60%':'100%']:h})}
@@ -1287,7 +1291,7 @@ const PATCHES=/*PATCHES*/[]/*END*/,SITE=/*SITE*/false/*END*/,VER=PATCHES[0]?.v||
 const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
 const SAVEV=5,BACKUP=()=>KEY+'-backup';let locked=false,hold=false,seenAt=Date.now(); // SAVEV goes up when the save format changes; clean() then has to understand the older ones
 
-const RUN=2,fresh=()=>({v:5,run:RUN,money:0,devs:2,cables:[],lv:{cable:0},sk:{},gl:DEV.map(()=>0),found:[],t:0,won:false,paid:false,bent:0,earned:0,last:0,cat:0,stage:0,knots:[],total:0,pt:0,sd:1+Math.floor(Math.random()*1e9)});
+const RUN=2,fresh=()=>({v:5,u:1,run:RUN,money:0,devs:2,cables:[],lv:{cable:0},sk:{},gl:DEV.map(()=>0),found:[],t:0,won:false,paid:false,bent:0,earned:0,last:0,cat:0,stage:0,knots:[],total:0,pt:0,sd:1+Math.floor(Math.random()*1e9)});
 let S=fresh();const KEY='crosstalk-proto-2';
 const stock=()=>1+S.lv.cable-S.cables.length;
 const save=()=>{if(locked||hold)return;S.last=seenAt;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -1299,6 +1303,7 @@ function clean(o){if(!o||![1,2,3,4,5].includes(o.v)||!o.lv||!Array.isArray(o.cab
  refund=0;if(o.v<3){const b=.8**n(o.sk?.bulk,0,3);for(let l=CMAX;l<Math.min(23,Math.floor(n(o.lv.cable,0,23)));l++)refund+=8*2.15**l*b;if(o.sk?.sock===2)refund+=810000*14.4;refund=Math.round(refund);z.money+=refund}
  if(o.v===1){const c=refund;refund=0;for(const[k,b,g]of[['leak',24,1.9],['speed',25,1.75],['cool',35,1.8],['slack',20,2.1],['bend',150,14]])for(let i=0,l=Math.floor(n(o.lv[k],0,60));i<l;i++)refund+=b*g**i;refund=Math.round(refund);z.money+=refund;refund+=c}
  else{if(o.sk?.night&&!o.sk.cof)o.sk={...o.sk,cof:o.sk.night};for(const t of TREE)if(t.id!=='core'&&o.sk&&Number.isFinite(o.sk[t.id]))z.sk[t.id]=Math.floor(n(o.sk[t.id],0,t.max));if(Array.isArray(o.gl))z.gl=z.gl.map((_,i)=>Math.floor(n(o.gl[i],0,500)))}
+ if(o.u!==1){z.money*=PRICE;refund*=PRICE}z.money=Math.round(z.money);refund=Math.round(refund);
  z.found=[...new Set(Array.isArray(o.found)?o.found:[])].filter(k=>typeof k==='string'&&Object.hasOwn(MIX,k));z.won=z.found.length>=NMIX;z.paid=o.paid===true;
  const B=(z.sk.be1||0)+(z.sk.be2||0),use=Array(DEV.length).fill(0);for(const c of o.cables){if(!c||z.cables.length>z.lv.cable||!(Number.isInteger(c.a)&&Number.isInteger(c.b)&&c.a!==c.b&&Math.min(c.a,c.b)>=0&&[c.a,c.b].every(d=>d===RACK||rank(d)<z.devs))||use[c.a]>=plugsOf(c.a,z)||use[c.b]>=plugsOf(c.b,z))continue;use[c.a]++;use[c.b]++;
   const h=Array.isArray(c.h)&&c.h.length===1+B&&c.h.every(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1]))?c.h.map(p=>{const k=o.v<4?1.3:1;/* the room grew in version 4 */return[n(p[0]*k,-ROOM.x,ROOM.x),n(p[1]*k,-ROOM.z,ROOM.z)]}):null;z.cables.push({a:c.a,b:c.b,h:h||Array.from({length:1+B},(_,i)=>{const q=(i+1)/(2+B),A=DEV[c.a],E=DEV[c.b];return[(A.x+(E.x-A.x)*q)*.8,(A.z+(E.z-A.z)*q)*.8]}),w:n(c.w,0,1),s:Array.isArray(c.s)?[c.s[0],c.s[1]]:[],...(c.p&&z.stage%3===1&&z.cables.filter(q=>q.p).length<PINS?{p:1}:{})})}seat(z);return z}
@@ -1347,18 +1352,19 @@ function solve(){dirty=false;const was=cross;rt=S.cables.map((c,i)=>{const p=spl
 // ================= RULES =================
 const isHot=()=>cross.length>COOL();
 const mult=()=>knotPay()*(1+BLD()/100*S.found.length)*(1+.15*K('ham'))*(K('knot')?1+.01*Math.max(0,Math.min(airy,COOL())-10):1)*(K('omega')?3:1)*(K('siren')&&isHot()?1.4:1);
-// a signal starts with what both gadgets of its cable are worth. Every crossing with room doubles it, every crowded one halves it, whatever the other cable is
-const both=c=>(val(c.a)+val(c.b))*(K('kin')&&form(c.a)===form(c.b)?1.5:1),pays=k=>k.w<CROWD?.5:2;
+// a signal starts with what both gadgets of its cable give, in whole numbers. Every crossing with room doubles it, every crowded one halves it, whatever the other cable is
+const gSig=i=>Math.max(1,Math.round(val(i)*mult())),pays=k=>k.w<CROWD?.5:2;
+const sigVal=(c,x,n,kinds)=>Math.max(1,Math.round((gSig(c.a)+gSig(c.b))*(K('kin')&&form(c.a)===form(c.b)?1.5:1)*x*bonus(n,kinds)));
 const bonus=(n,kinds)=>(K('res')&&n>=5?1.5:1)*(K('con')&&kinds>=2?1.3:1);
-const worth=i=>{const a=S.cables[i].a,x=rt[i].x;return x.reduce((s,e)=>s*pays(e[1]),both(S.cables[i]))*bonus(x.reduce((s,e)=>s+e[1].w,0),new Set(x.map(e=>e[2]).filter(b=>b!==a)).size)*mult()};
+const worth=i=>{const c=S.cables[i],x=rt[i].x;return sigVal(c,x.reduce((s,e)=>s*pays(e[1]),1),x.reduce((s,e)=>s+e[1].w,0),new Set(x.map(e=>e[2]).filter(b=>b!==c.a)).size)};
 const slow=()=>PLACE()===2?1:Math.min(1,COOL()/Math.max(1,cross.length))**(K('hot')?1.5:2);
 const flow=()=>slow()/GAP()*SPRINT()*(1+9*GLD())/(1-.08*K('echo')),rate=()=>rt.reduce((s,_,i)=>s+(S.cables[i]?worth(i):0),0)*flow();
 const used=i=>S.cables.filter(c=>c.a===i||c.b===i).length;
 function connect(a,b){if(a===b)return'';if(stock()<1)return L('No spare cables. Buy one, or unplug one.');for(const d of[a,b])if(used(d)>=plugsOf(d))return L('All {0} ports are taken: {1}.',plugsOf(d),L(DEV[d].n))+(form(d)<2?L(' Form III opens another one.'):'');const c={a,b,h:[],w:1};S.cables.push(c);seat();c.h=newHandles(c,1+BND());dirty=true;snd(200,520,.12);return''}
 function unplug(i){S.cables.splice(i,1);pulses=pulses.filter(p=>p.i!==i);pulses.forEach(p=>{if(p.i>i)p.i--});dirty=true;snd(420,150,.14)}
-const send=i=>{if(pulses.length<260){const g=goldT>0||Math.random()<GLD();pulses.push({i,t:0,v:both(S.cables[i]),k:0,m:0,x:g?10:1,g,s:Math.random()})}};
+const send=i=>{if(pulses.length<260){const g=goldT>0||Math.random()<GLD();pulses.push({i,t:0,v:1,k:0,m:0,x:g?10:1,g,s:Math.random()})}};
 // what a gadget puts into every signal, bonuses included. The two ends of a cable add up to what a signal pays before crossings
-const gSig=i=>val(i)*mult(),gSigT=i=>L('${0} a signal',f(gSig(i)));
+const gSigT=i=>L('${0} / packet sent',f(gSig(i)));
 // what a gadget earns: its share of every signal on its cables. All gadgets together add up to the total
 const gRate=i=>S.cables.reduce((t,c,k)=>t+((c.a===i||c.b===i)&&rt[k]?worth(k)*val(i)/(val(c.a)+val(c.b)):0),0)*flow();
 // ---- unplugging, with undo
@@ -1372,15 +1378,15 @@ function buySkill(id){const t=SK[id];if(!t||skMax(t)||!skOpen(t)||!spend(skCost(
  dirty=true;view.props(true);shop(true);return true}
 function level(i,quiet){if(!own(i)||!spend(gCost(i)))return false;const was=form(i);S.gl[i]++;const now=form(i);if(!quiet||now>was)snd(300+40*Math.min(20,S.gl[i]),900+60*Math.min(20,S.gl[i]),.14);if(now>was){view.stage(true,i);view.evolved(i,now)}else view.bump(i);dirty=true;shop(true);return true}
 function upgrade(i){const to=FORM[form(i)];if(P.qty==='form'&&to){if(S.money<formCost(i)){snd(150,120,.1);return}while(S.gl[i]<to&&level(i,true));}else many(()=>level(i))}
-const gain=v=>{S.money+=v;S.earned+=v;S.total+=v};
+const gain=v=>{v=Math.round(v);S.money+=v;S.earned+=v;S.total+=v};
 // a blend is a pair of gadgets that had a cable between them at least once. The direction does not matter
 function blends(){for(const c of S.cables){const k=Math.min(c.a,c.b)+'-'+Math.max(c.a,c.b);if(S.found.includes(k)||!Object.hasOwn(MIX,k))continue;const was=wayAt();S.found.push(k);wayNews(was);
- const gift=Math.max(5*VS(),rate()*5*(K('gift')?5:1));gain(gift);view.found(k,gift);if(S.found.length>=NMIX&&!S.won){S.won=true;setTimeout(()=>book(true),2600)}}}
+ const gift=Math.max(30*VS(),rate()*5*(K('gift')?5:1));gain(gift);view.found(k,gift);if(S.found.length>=NMIX&&!S.won){S.won=true;setTimeout(()=>book(true),2600)}}}
 function step(dt){if(PLACE()&&(driftT-=dt)<0){driftT=still?.5:DRIFT;dirty=true}if(dirty)solve();blends();S.t+=dt;S.pt+=dt;taxCat();luck(dt);const sp=slow(),d=dt*sp,sprint=SPRINT();if(sprint>1&&S.t%60<dt)view.rush();
  S.cables.forEach((c,i)=>{c.w=(c.w??0)+d/GAP()*sprint;if(c.w>=1){c.w%=1;send(i)}});
  const again=[];for(const p of pulses){const c=S.cables[p.i],r=rt[p.i],o=p.t;p.t+=d*(3.6+.15*SPD())/Math.max(1,r.len);
   for(const e of r.x)if(e[0]>o&&e[0]<=p.t){p.v*=pays(e[1]);p.k+=e[1].w;if(c.a!==e[2])p.m|=1<<e[2];e[1].z=1;}
-  if(p.t>=1){p.dead=1;const v=p.v*p.x*bonus(p.k,p.m.toString(2).replace(/0/g,'').length)*mult();gain(v);view.paid(c.b,v,p);blip(c.b);if(Math.random()<.08*K('echo'))again.push(p.i)}}
+  if(p.t>=1){p.dead=1;const v=sigVal(c,p.v,p.k,p.m.toString(2).replace(/0/g,'').length)*p.x;gain(v);view.paid(c.b,v,p);blip(c.b);if(Math.random()<.08*K('echo'))again.push(p.i)}}
  if(pulses.some(p=>p.dead))pulses=pulses.filter(p=>!p.dead);again.forEach(i=>send(i))}
 // ---- surprises: now and then something golden lies on the floor. It waits as long as it takes, and the next one only comes after it
 const SURP=[100,210];let surp=null,surpT=SURP[0],goldT=0;
@@ -1542,8 +1548,8 @@ let made='';
 function paintRow(id,title,tag,desc,c,done,inc){const b=$(id),ok=!done&&S.money>=c,[,n,pr,d,eta,bar]=b.children;bar.style.width=done?0:Math.min(100,S.money/c*100)+'%';const e=done||ok?'':inc>0?span((c-S.money)/inc):'';if(eta.textContent!==e)eta.textContent=e;const k=[title,tag,desc,ok,c,done,P.fmt,P.lang].join('|');if(b.dataset.k===k)return;b.dataset.k=k;b.setAttribute('aria-disabled',!ok);n.textContent=title;if(tag){const i=document.createElement('i');i.textContent=tag;n.append(i)}pr.textContent=done?L('Done'):'$'+f(c);d.textContent=desc}
 // what all the skills add up to right now; one-off skills appear once you own them
 const less=x=>`−${Math.round(x*100)}%`;
-function statsDraw(){const l=[['Signals per second',L('{0} per cable',dec((1/GAP()).toFixed(2)))],['Gadget values','×'+dec(GAIN().toFixed(2))],['Cooling',L('{0} crossings',COOL())],cross.some(k=>k.w<CROWD)&&['Crowded crossings',''+cross.filter(k=>k.w<CROWD).length],['Blend bonus',`+${BLD()*S.found.length}%`],['Bends per cable',1+BND()],
- K('sl1')+K('sl2')&&['Cable stretch',`+${pct(.2*SLK())}`],K('sock')&&['Extra ports',`+${K('sock')}`],GLD()&&['Golden signals',L('{0}%, pay 10×',dec(+(100*GLD()).toFixed(1)))],K('echo')&&['Signals run again',`${8*K('echo')}%`],K('cat')&&['Cat tax',L('20 s of income a minute')],K('kin')&&['Same form on both ends','+50%'],K('res')&&['5+ crossings','+50%'],K('con')&&['Two data kinds','+30%'],K('knot')&&['Knot theory',`+${Math.max(0,Math.min(airy,COOL())-10)}%`],K('ham')&&['Hamster',`+${15*K('ham')}%`],K('siren')&&['While too hot','+40%'],K('cof')&&['Kevin sprints',L('{0} s a minute',10*K('cof'))],K('stick')&&['New forms',L('{0}× value',dec('2.5'))],K('omega')&&['Grand tangle','3×'],K('duck')&&['Gadget prices',less(.1*K('duck'))],K('bulk')&&['Cable prices',less(1-.8**K('bulk'))],['While away',L('{0}% income',Math.round(100*AWAY()))],S.knots.length&&['Knots',`×${dec(knotPay().toFixed(2))}`],PLACE()===1&&['Magnets',`${S.cables.filter(c=>c.p).length} / ${PINS}`],['Income multiplier',`×${dec(mult().toFixed(2))}`]].filter(Boolean).map(([a,b])=>`<div><dt>${L(a)}</dt><dd>${b}</dd></div>`).join('');const e=$('stats');if(e.dataset.k!==l){e.dataset.k=l;e.innerHTML=l}}
+function statsDraw(){const l=[['Signals per minute',L('{0} per cable',Math.round(60/GAP()))],['Gadget values','+'+pct(GAIN()-1)],['Cooling',L('{0} crossings',COOL())],cross.some(k=>k.w<CROWD)&&['Crowded crossings',''+cross.filter(k=>k.w<CROWD).length],['Blend bonus',`+${BLD()*S.found.length}%`],['Bends per cable',1+BND()],
+ K('sl1')+K('sl2')&&['Cable stretch',`+${pct(.2*SLK())}`],K('sock')&&['Extra ports',`+${K('sock')}`],GLD()&&['Golden signals',L('{0}%, pay 10×',Math.round(100*GLD()))],K('echo')&&['Signals run again',`${8*K('echo')}%`],K('cat')&&['Cat tax',L('20 s of income a minute')],K('kin')&&['Same form on both ends','+50%'],K('res')&&['5+ crossings','+50%'],K('con')&&['Two data kinds','+30%'],K('knot')&&['Knot theory',`+${Math.max(0,Math.min(airy,COOL())-10)}%`],K('ham')&&['Hamster',`+${15*K('ham')}%`],K('siren')&&['While too hot','+40%'],K('cof')&&['Kevin sprints',L('{0} s a minute',10*K('cof'))],K('stick')&&['New forms',L('{0}× value',3)],K('omega')&&['Grand tangle','3×'],K('duck')&&['Gadget prices',less(.1*K('duck'))],K('bulk')&&['Cable prices',less(1-.8**K('bulk'))],['While away',L('{0}% income',Math.round(100*AWAY()))],S.knots.length&&['Knots',`${f(100*knotPay())}%`],PLACE()===1&&['Magnets',`${S.cables.filter(c=>c.p).length} / ${PINS}`],['Income multiplier',`${f(100*mult())}%`]].filter(Boolean).map(([a,b])=>`<div><dt>${L(a)}</dt><dd>${b}</dd></div>`).join('');const e=$('stats');if(e.dataset.k!==l){e.dataset.k=l;e.innerHTML=l}}
 function shop(){const inc=rate(),m=S.devs+P.lang+S.stage;if(made!==m){made=m;const D=S.devs<GAD&&DEV[ORDER[S.devs]];$('shop').innerHTML=`<h3>${L('Supplies')}</h3>`+row('b-cable','cable')+(D?row('b-dev','gift'):'')+`<h3>${L('Your gadgets')}</h3><div class="gl">`+order().map(i=>row('g-'+i,GI[i],DEV[i].c)).join('')+`</div><h3>${L('Your stats')}</h3><dl id="stats"></dl>`}
  paintRow('b-cable',L('Another cable'),'',L('{0} spare right now',stock()),cCost(),S.lv.cable>=CMAX,inc);if(S.devs<GAD){const D=DEV[ORDER[S.devs]];paintRow('b-dev',L('Next gadget'),'',L(HINTS[ORDER[S.devs]]),devCost(),false,inc)}
  for(const i of order()){paintRow('g-'+i,L(DEV[i].n),`${MK[form(i)]} lv${S.gl[i]}`,gSigT(i),planCost(i),false,inc);const nx=FORM[form(i)],e=$('g-'+i),lo=FORM[form(i)-1]||0,t=nx?`lv${nx}`:L('max'),w=nx?Math.round((S.gl[i]-lo)/(nx-lo)*100):100;let q=e.querySelector('.nx');if(!q){q=document.createElement('span');q.className='nx';q.innerHTML='<i><u></u></i><s></s>';e.append(q)}if(q.dataset.k!==t+w){q.dataset.k=t+w;q.classList.toggle('full',!nx);q.style.setProperty('--n',nx?nx-lo:1);q.querySelector('u').style.width=w+'%';q.querySelector('s').textContent=t;q.title=nx?L('{0} of {1} levels to {2}',S.gl[i]-lo,nx-lo,L(FORMS[i][form(i)+1])):L('Final form')}}
@@ -1598,8 +1604,8 @@ function hint(){if(noteT>0)return note;if(!P.hints||tutOn())return'';if(S.paid)r
  if(PLACE()===2&&cross.length>COOL())return L('Too hot! Some crossings short out and stop doubling. Get more cooling in the skill tree or untangle a bit.');
  if(cross.length>COOL())return L('Too hot! Signals are getting a lot slower. Get more cooling in the skill tree or untangle a bit.');
  if(cross.length>5&&airy<cross.length*CROWD)return L('The grey crossings are too crowded and halve your signals. Spread the cables out for x2.');
- if(!ranks()&&S.money>=20*CS())return L('Open the skill tree and spend your first money there.');
- if(S.gl.every(l=>!l)&&S.money>=12*CS())return L('Upgrade a gadget in the workshop. At level 5 it changes form!');
+ if(!ranks()&&S.money>=110*CS())return L('Open the skill tree and spend your first money there.');
+ if(S.gl.every(l=>!l)&&S.money>=66*CS())return L('Upgrade a gadget in the workshop. At level 5 it changes form!');
  if(stock()>0&&S.t%16<8)return L('You have a spare cable. The gadget you drag from decides its data.');
  if(S.devs===3&&S.found.length<3)return L('Connect the newest gadget to the others to find new blends.');
  if(PLACE()===1&&S.pt%40<14&&!S.cables.some(c=>c.p))return L('Cables drift up here. Point at one and press Pin to hold it still.');
@@ -1621,7 +1627,7 @@ const PAGES={
  Sound:[['range','vol','Volume',[0,100,5,'%']],['check','fx','Sound effects','Blips for signals, blends and purchases'],['h','Packet sound'],['seg','sig',[['keys','Soft keys'],['drops','Water drops'],['box','Music box'],['wood','Wooden taps'],['pad','Warm pad'],['old','Old blips']]],['range','sigVol','Packet volume',[0,100,5,'%']],['h','Background'],['range','music','Music',[0,100,5,'%']],['range','hum','Room hum',[0,100,5,'%']]],
  View:[['h','Camera'],['acts',[['Default','cam:home'],['Top','cam:top'],['Front','cam:front'],['Corner','cam:corner'],['Zoom in','zoom:.8'],['Zoom out','zoom:1.25']]],['check','auto','Slow auto-turn','The room rotates by itself'],['range','fov','Field of view',[20,70,1,'°']],['h','Mouse and touch'],['range','turn','Turn and pan speed',[20,250,10,'%']],['range','zoom','Zoom speed',[20,250,10,'%']],['check','leftTurn','Turn with the left button','Off: left drag moves, right drag turns. On: the other way round.'],['check','invT','Invert turning'],['check','invZ','Invert zoom']],
  Graphics:[['h','Quality'],['seg','quality',[['low','Low'],['mid','Medium'],['high','High']]],['range','bright','Room brightness',[50,200,10,'%']],['h','On screen'],['check','nums','Income pop-ups','Shows +$ when a signal arrives'],['check','mults','Crossing labels','Shows what each crossing does to a signal: x2 with room, x0.5 when crowded'],['h','How chatty are the gadgets?'],['seg','talk',[['off','Silent'],['some','Now and then'],['lots','Nonstop']]],['check','knobs','Bend handles','The white dots on cables. You can still bend without them.'],['check','calm','Reduce motion','Stops idle movement and camera drift'],['check','fps','Frame rate'],['h','Last start'],['info']],
- Game:[['h','Language / Sprache'],['seg','lang',[['en','English'],['de','Deutsch']]],['h','Gameplay'],['check','hints','Hints','Tips at the bottom of the room'],['acts',[['Show the tutorial','tut']]],['check','pause','Pause while the menu is open'],['h','Large numbers'],['seg','fmt',[['short','12.3M'],['sci','1.23e7'],['full','12,300,000']]],['h','Your save'],['save']],
+ Game:[['h','Language / Sprache'],['seg','lang',[['en','English'],['de','Deutsch']]],['h','Gameplay'],['check','hints','Hints','Tips at the bottom of the room'],['acts',[['Show the tutorial','tut']]],['check','pause','Pause while the menu is open'],['h','Large numbers'],['seg','fmt',[['short','12,300k'],['sci','123e5'],['full','12,300,000']]],['h','Your save'],['save']],
  Versions:[],
  Controls:[['keys',[['Drag a gadget','Plug a cable into another gadget'],['Click something golden','Pick up a surprise'],['Drag a cable','Bend it'],['Point at a gadget','See what it earns'],['Point at a cable','See what it earns and unplug it'],['Right-click a cable','Unplug it'],['Ctrl+Z','Put the last cable back'],['Drag empty space','Move around, also WASD (one finger on touch)'],['Right-drag','Turn the room (two fingers on touch)'],['Scroll, pinch','Zoom'],['T','Open or close the skill tree (right-click also closes it)'],['1, 2','Buy a cable or the next gadget'],['3 to 9','Upgrade a gadget'],['R','Reset the view'],['C','Cat View: follow the cat and drive it with WASD'],['J, K, L','Previous song, pause, skip'],['P, O','Open the playlist, turn shuffle on or off'],['B','Blend book'],['M','Mute'],['Esc, or click outside','Close what is open']]]]};
 let tab='Sound';const unit={};
@@ -1633,7 +1639,7 @@ const news=()=>`<div id="news">${PATCHES.map(p=>`<h3>Version ${p.v}<small>${when
 function page(){put('ver',L('Version {0}, patch notes',VER));$('tabs').innerHTML=Object.keys(PAGES).map(t=>`<button role="tab" id="tab-${t}" data-t="${t}" aria-selected="${t===tab}">${L(t)}</button>`).join('');
  $('page').innerHTML=tab==='Versions'?news():PAGES[tab].map(([k,id,label,o])=>{
   if(k==='h')return`<h3>${L(id)}</h3>`;if(k==='info'){const q=x=>dec((x/1000).toFixed(1))+' s';return`<p>${L('Files {0}, room {1}, first picture {2}',q(steps.files),q(steps.room),q(steps.first))}<br>${safe(steps.gpu||'?')}</p>`}if(k==='acts')return`<div class="seg">${btns(id,'act')}</div>`;
-  if(k==='seg')return`<div class="seg" data-seg="${id}">${label.map(([v,n])=>`<button data-v="${v}" aria-pressed="${P[id]===v}">${id==='fmt'?dec(n):L(n)}</button>`).join('')}</div>`;
+  if(k==='seg')return`<div class="seg" data-seg="${id}">${label.map(([v,n])=>`<button data-v="${v}" aria-pressed="${P[id]===v}">${id==='fmt'?de()?n.replace(/,/g,'\u00a0'):n:L(n)}</button>`).join('')}</div>`;
   if(k==='keys')return`<dl>${id.map(([a,b])=>`<dt>${L(a)}</dt><dd>${L(b)}</dd>`).join('')}</dl>`;
   if(k==='save')return`<p>${L('Copy this code to move your room to another browser, or paste one here and load it.')}</p><textarea id="code" aria-label="${L('Save code')}" spellcheck="false"></textarea><div class="seg"><button data-act="copy">${L('Copy my save')}</button><button data-act="load">${L('Load code')}</button></div>${hasBackup()?`<div class="seg"><button data-act="restore">${L('Bring back the save from before the last update')}</button></div>`:''}<p id="codeMsg" role="status"></p><div class="seg"><button data-act="wipe">${L('Start over')}</button></div>`;
   if(k==='range'){unit[id]=o[3];return`<div class="row"><label for="s-${id}">${L(label)}</label><output id="o-${id}">${P[id]}${o[3]}</output><input type="range" id="s-${id}" data-s="${id}" min="${o[0]}" max="${o[1]}" step="${o[2]}" value="${P[id]}"></div>`}
@@ -1720,7 +1726,7 @@ const CLUE=[['You miss your old bed.','Someone left the light on at home.','Thro
  ['Water is dripping out of the wires.','Something hums, far below you.','A very large eye just looked through the crack.','It is dark, wet, and the current pulls on everything.']];
 const wayAt=()=>{const q=S.found.length/NMIX;return q<.3?0:q<.55?1:q<.8?2:3},wayTo=()=>(S.stage+1)%3,clue=()=>L(CLUE[wayTo()][wayAt()]);
 // what a room asks for before the next one opens: [text, how far, is it done]. A gadget counts as finished at level 25, its last form
-const FULL=25,NRANK=TREE.reduce((t,q)=>t+(q.id==='core'?0:q.max),0),PLUG=()=>CS()*climb(1e13);
+const FULL=25,NRANK=TREE.reduce((t,q)=>t+(q.id==='core'?0:q.max),0),PLUG=()=>priceOf(1e13);
 const GOALS=[
  {n:'Find all blends',v:()=>[S.found.length,NMIX],go:()=>book()},
  {n:'All gadgets at level 25',v:()=>[S.gl.filter((l,i)=>own(i)&&l>=FULL).length,GAD+1],part:()=>S.gl.reduce((t,l,i)=>t+(own(i)?Math.min(FULL,l):0),0)/FULL/(GAD+1)},
@@ -1743,7 +1749,7 @@ function pullCard(o=$('pull').hidden){if(o&&(!S.paid||pulling))return;$('pull').
 const perkDraw=()=>{$('perks').innerHTML=perks3().map(k=>`<button data-k="${k}" aria-pressed="${k===perkOn}"><b>${L(PERK[k][0])}</b><span>${L(PERK[k][1])}</span></button>`).join('');$('pullGo').setAttribute('aria-disabled',!perks3().includes(perkOn))};
 $('perks').onclick=e=>{const b=e.target.closest('button');if(b){perkOn=b.dataset.k;perkDraw();$('perks').querySelector('[aria-pressed=true]').focus();snd(500,900,.1)}};
 $('pullX').onclick=()=>pullCard(false);$('pullB').onclick=()=>pullCard(true);$('pullGo').onclick=()=>{if(perks3().includes(perkOn))doPull(perkOn);else snd(150,120,.1)};
-function nextRun(k,perk){const z=fresh();z.stage=S.stage+1;z.knots=[...S.knots,{...k,k:perk}];z.total=S.total;z.pt=S.pt;z.sd=S.sd;S=z;if(PK('start')){S.money=60*CS()*PK('start');S.devs=3;S.lv.cable=Math.min(CMAX,2*PK('start'))}perkOn=''}
+function nextRun(k,perk){const z=fresh();z.stage=S.stage+1;z.knots=[...S.knots,{...k,k:perk}];z.total=S.total;z.pt=S.pt;z.sd=S.sd;S=z;if(PK('start')){S.money=Math.round(330*CS())*PK('start');S.devs=3;S.lv.cable=Math.min(CMAX,2*PK('start'))}perkOn=''}
 function doPull(perk){if(pulling||!S.paid)return;const k=knotOf();try{localStorage.setItem(BACKUP(),JSON.stringify(S))}catch(e){}pulling=true;$('pull').hidden=true;view.untag();sel=gsel=-1;snd(90,900,1.6,.12);
  // the new run is saved straight away, so closing the page halfway loses nothing
  const old=S;nextRun(k,perk);const neu=S;save();hold=true;S=old; // no autosave of the old room from here on
@@ -2570,7 +2576,7 @@ const watch=()=>{const look=async()=>{if(document.hidden)return;try{const v=(awa
 $('upd').onclick=()=>{save();location.replace(location.pathname+'?v='+encodeURIComponent($('upd').dataset.v))};
 setInterval(save,3000);addEventListener('pagehide',save);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-window.crosstalk={gSig,f,fHave,get surp(){return surp},soon(){surpT=0},pickUp,get goldT(){return goldT},GAP,get pulses(){return pulses},steps,GOALS,met,goalsMet,buyPlug,PLUG,NRANK,wayAt,clue,tutGo,baked,music,snd,blip,get master(){return master},SONGS,pl,piece,songLen,posNow,skip,pause,seek,SPRINT,away,AWAY,get noteT(){return noteT},get view(){return view},PL,PERK,knotOf,perks3,doPull,pullCard,board,clean,CS,VS,get pulling(){return pulling},SIG,mkBus,note:tone,P,get ac(){return ac},get sigAt(){return sigAt},noDE,FORMS,MK,ORDER,formCost,upgrade,undo,own,get S(){return S},get cross(){return cross},get airy(){return airy},get rt(){return rt},gRate,DEV,TREE,step,solve,connect,unplug,bend,buyCable,buyDev,buySkill,level,gCost,cCost,devCost,skCost,skOpen,skMax,form,plugsOf,rate,stock,used,COOL,K,GAD,MIX,tree,mark(){dirty=true}};
+window.crosstalk={mult,gSig,f,fHave,get surp(){return surp},soon(){surpT=0},pickUp,get goldT(){return goldT},GAP,get pulses(){return pulses},steps,GOALS,met,goalsMet,buyPlug,PLUG,NRANK,wayAt,clue,tutGo,baked,music,snd,blip,get master(){return master},SONGS,pl,piece,songLen,posNow,skip,pause,seek,SPRINT,away,AWAY,get noteT(){return noteT},get view(){return view},PL,PERK,knotOf,perks3,doPull,pullCard,board,clean,CS,VS,get pulling(){return pulling},SIG,mkBus,note:tone,P,get ac(){return ac},get sigAt(){return sigAt},noDE,FORMS,MK,ORDER,formCost,upgrade,undo,own,get S(){return S},get cross(){return cross},get airy(){return airy},get rt(){return rt},gRate,DEV,TREE,step,solve,connect,unplug,bend,buyCable,buyDev,buySkill,level,gCost,cCost,devCost,skCost,skOpen,skMax,form,plugsOf,rate,stock,used,COOL,K,GAD,MIX,tree,mark(){dirty=true}};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
