@@ -1041,7 +1041,7 @@ const DE={"Espresso for Kevin":"Espresso für Kevin",
 "Upgrade a gadget in the workshop. At level 5 it changes form!":"Upgrade ein Gadget in der Werkstatt. Auf Level 5 ändert es seine Form!",
 "You have a spare cable. The gadget you drag from decides its data.":"Du hast noch ein Kabel übrig. Das Gadget, von dem du ziehst, bestimmt die Daten.",
 "Cross the toaster’s cable with the others to find new blends.":"Kreuze das Kabel vom Toaster mit den anderen, um neue Mixe zu finden.",
-"Level {0}, {1} of {2} ports free.":"Level {0}, {1} von {2} Ports frei.","${0} / packet sent":"${0} / gesendetes Paket","Signals per minute":"Signale pro Minute",
+"Level {0}, {1} of {2} ports free.":"Level {0}, {1} von {2} Ports frei.","+${0} per cable":"+${0} pro Kabel","Adds ${0} to every packet on each of its cables.":"Gibt jedem Paket auf jedem seiner Kabel ${0} dazu.","Signals per minute":"Signale pro Minute",
 "{0} at level {1}.":"{0} ab Level {1}.",
 "Final form.":"Letzte Form.",
 "{0} for ${1}":"{0} für ${1}",
@@ -1364,7 +1364,7 @@ function connect(a,b){if(a===b)return'';if(stock()<1)return L('No spare cables. 
 function unplug(i){S.cables.splice(i,1);pulses=pulses.filter(p=>p.i!==i);pulses.forEach(p=>{if(p.i>i)p.i--});dirty=true;snd(420,150,.14)}
 const send=i=>{if(pulses.length<260){const g=goldT>0||Math.random()<GLD();pulses.push({i,t:0,v:1,k:0,m:0,x:g?10:1,g,s:Math.random()})}};
 // what a gadget puts into every signal, bonuses included. The two ends of a cable add up to what a signal pays before crossings
-const gSigT=i=>L('${0} / packet sent',f(gSig(i)));
+const gSigT=i=>L('+${0} per cable',f(gSig(i)));
 // what a gadget earns: its share of every signal on its cables. All gadgets together add up to the total
 const gRate=i=>S.cables.reduce((t,c,k)=>t+((c.a===i||c.b===i)&&rt[k]?worth(k)*val(i)/(val(c.a)+val(c.b)):0),0)*flow();
 // ---- unplugging, with undo
@@ -1614,7 +1614,7 @@ const put=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t};
 function hud(){put('money','$'+fHave(S.money));put('rate',`+$${f(rate())}/s`);const c=COOL(),h=cross.length;put('heatT',`${h} / ${c}`);$('heat').className=h>c?'hot':'';$('heatB').firstChild.style.width=Math.min(100,h/c*100)+'%';
  {const d=PLACE()===2,e=$('speedT').parentNode.firstElementChild,t=L(d?'Shorted out':'Speed');if(e.textContent!==t)e.textContent=t}put('speedT',PLACE()===2?''+cross.filter(k=>k.off).length:Math.round(slow()*100)+'%');$('speedT').parentNode.className=h>c?'hot':'';put('spareT',''+stock());put('bookN',`${S.found.length}/${NMIX}`);
  const on=sel>=0&&S.cables[sel]&&rt[sel],gd=!on&&gsel>=0&&own(gsel),t=gd?(noteT>0?note:''):hint();put('hint',t);$('hint').hidden=!t;$('sel').hidden=!gd;$('lvl').hidden=!gd;if(on)gsel=-1;
- if(gd){const i=gsel,q=form(i),nx=FORM[q],k=[i,S.gl[i],used(i),plugsOf(i),f(gSig(i)),P.lang].join();if($('selT').dataset.k!==k||!$('stg')){$('selT').dataset.k=k;$('selT').innerHTML=`<b>${L(DEV[i].n)} ${MK[q]}: ${L(FORMS[i][q])}<em>${gSigT(i)}</em></b>${L('Level {0}, {1} of {2} ports free.',S.gl[i],plugsOf(i)-used(i),plugsOf(i))} ${nx?L('{0} at level {1}.',L(FORMS[i][q+1]),nx):L('Final form.')}<span id="stg">${FORM.map(x=>`<i class="${S.gl[i]>=x?'y':''}"></i>`).join('')}</span>`}{const c=planCost(i),nf=P.qty==='form'&&FORM[form(i)];put('lvl',nf?L('{0} for ${1}',L(FORMS[i][form(i)+1]),f(c)):L('Upgrade for ${0}',f(c)));$('lvl').setAttribute('aria-disabled',S.money<c)}}shop()}
+ if(gd){const i=gsel,q=form(i),nx=FORM[q],k=[i,S.gl[i],used(i),plugsOf(i),f(gSig(i)),P.lang].join();if($('selT').dataset.k!==k||!$('stg')){$('selT').dataset.k=k;$('selT').innerHTML=`<b>${L(DEV[i].n)} ${MK[q]}: ${L(FORMS[i][q])}<em>${gSigT(i)}</em></b>${L('Adds ${0} to every packet on each of its cables.',f(gSig(i)))} ${L('Level {0}, {1} of {2} ports free.',S.gl[i],plugsOf(i)-used(i),plugsOf(i))} ${nx?L('{0} at level {1}.',L(FORMS[i][q+1]),nx):L('Final form.')}<span id="stg">${FORM.map(x=>`<i class="${S.gl[i]>=x?'y':''}"></i>`).join('')}</span>`}{const c=planCost(i),nf=P.qty==='form'&&FORM[form(i)];put('lvl',nf?L('{0} for ${1}',L(FORMS[i][form(i)+1]),f(c)):L('Upgrade for ${0}',f(c)));$('lvl').setAttribute('aria-disabled',S.money<c)}}shop()}
 function book(won){menu(false);$('top').hidden=$('pull').hidden=true;$('book').hidden=false;$('bookT').textContent=L(won?'Every blend found!':'Blend book');$('bookP').textContent=S.won?L('You found all {0} blends in {1} minutes. That is one of five things the next room asks for. The workshop shows the rest.',NMIX,Math.floor(S.t/60)):L('Connect two gadgets with a cable once, and their blend counts for good. Each one adds {0}% to all income.',BLD());
  $('blends').innerHTML=Object.entries(MIX).map(([k,n])=>{const[a,b]=k.split('-'),ok=S.found.includes(k);return`<li class="${ok?'':'no'}"><b>${L(ok?n:'Not found yet')}</b>${own(+a)?L(DEV[a].n):'?'} + ${own(+b)?L(DEV[b].n):'?'}</li>`}).join('');$('bookX').focus({preventScroll:true});$('book').firstElementChild.scrollTop=0}
 const shut=()=>{$('book').hidden=true;$('bookB').focus()};
