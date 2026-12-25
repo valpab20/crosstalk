@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.9.2",
+    "at": "2026-12-25T21:52Z",
+    "en": [
+      "Gadgets show what they put into every signal instead of $ per second. Add up both ends of a cable and double it for every x2 crossing",
+      "On phones, long prices no longer cover the level of a gadget"
+    ],
+    "de": [
+      "Gadgets zeigen jetzt, wie viel sie zu jedem Signal beitragen, statt $ pro Sekunde. Zähl beide Enden eines Kabels zusammen und verdopple für jede x2-Kreuzung",
+      "Am Handy verdecken lange Preise nicht mehr das Level eines Gadgets"
+    ]
+  },
+  {
     "v": "0.9.1",
     "at": "2026-12-25T21:50Z",
     "en": [
