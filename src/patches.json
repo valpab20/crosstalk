@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.9.1",
+    "at": "2026-12-25T21:50Z",
+    "en": [
+      "Small amounts are rounded correctly now: a signal worth $12.96 shows as $13 instead of $12"
+    ],
+    "de": [
+      "Kleine Beträge werden jetzt richtig gerundet: Ein Signal mit $12,96 zeigt $13 statt $12"
+    ]
+  },
+  {
     "v": "0.9.0",
     "at": "2026-12-25T21:26Z",
     "en": [
